@@ -201,6 +201,11 @@ export default function Home() {
           </div>
         </section>
 
+        <nav className="container reading-app-links" aria-label="Okuma ve dinleme">
+          <a className="btn secondary" href="/oku">22 Reader · E-Kitap Oku <b>→</b></a>
+          <a className="btn secondary" href="/dinle">22 Audio · Sesli Kitap Dinle <b>→</b></a>
+        </nav>
+
         <section id="hizmetler" className="section services figan-services-showcase">
           <div className="container">
             <header className="figan-services-header">

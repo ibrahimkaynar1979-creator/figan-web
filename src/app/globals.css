@@ -6328,3 +6328,23 @@ body:has(.author-platform-shell) .contact-float{display:none!important}
 body.reader-route{padding-bottom:0!important;overflow:hidden}
 body.reader-route .mobile-dock{display:none!important}
 body.reader-route .contact-float{display:none!important}
+
+.reading-app-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-block: 16px 24px;
+}
+
+.reading-app-links .btn {
+  justify-content: center;
+  min-height: 44px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .reading-app-links .btn {
+    flex: 1 1 100%;
+  }
+}
