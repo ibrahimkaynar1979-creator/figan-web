@@ -433,7 +433,7 @@ export default function BirSifacininKanadiPlayer() {
       <section className={styles.stage}>
         <header className={styles.topbar}>
           <a href="/" className={styles.logo} aria-label="22 Yayınevi ana sayfa">
-            <img src="/22_yayinevi_logo_1.png" alt="22 Yayınevi" />
+            <img src="/22_yayinevi_logo_1.webp" alt="22 Yayınevi" />
           </a>
           <button className={styles.menuButton} onClick={()=>setChaptersOpen(true)} aria-label="Bölümler">⋮</button>
         </header>
