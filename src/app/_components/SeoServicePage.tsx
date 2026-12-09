@@ -1,5 +1,6 @@
 import Image from "next/image";
 import InnerPageShell from "./InnerPageShell";
+import styles from "./SeoServicePage.module.css";
 
 type ServicePageProps = {
   eyebrow: string;
@@ -7,6 +8,8 @@ type ServicePageProps = {
   lead: string;
   bullets: string[];
   image: string;
+  readerHref?: string;
+  audioPreview?: { href: string; title: string };
   audience?: string[];
   process?: string[];
   outputs?: string[];
@@ -33,6 +36,8 @@ export default function SeoServicePage({
   lead,
   bullets,
   image,
+  readerHref,
+  audioPreview,
   audience = [
     "Dosyasını profesyonel yayına hazırlamak isteyen yazarlar",
     "Basılı ve dijital yayın seçeneklerini birlikte değerlendirenler",
@@ -84,8 +89,16 @@ export default function SeoServicePage({
             <h1>{premiumReference && heroAccent && title.endsWith(heroAccent) ? <>{title.slice(0, -heroAccent.length)}<em>{heroAccent}</em></> : title}</h1>
             <p className="seo-service-lead">{lead}</p>
             <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer">Bilgi Alın <b>→</b></a>
+            {readerHref && <a className="btn secondary" href={readerHref}>22 Reader’ı Aç <b>→</b></a>}
           </div>
-          <div className="seo-service-visual"><Image src={image} alt="" width={1200} height={900} priority sizes="(max-width: 760px) calc(100vw - 16px), 46vw"/></div>
+          {audioPreview ? (
+            <section className={styles.audioPreview} aria-label="22 Audio dinleme örneği">
+              <iframe src={audioPreview.href} title={audioPreview.title} loading="lazy" />
+              <a className="btn secondary" href={audioPreview.href}>22 Audio’yu Tam Ekran Aç <b>→</b></a>
+            </section>
+          ) : (
+            <div className="seo-service-visual"><Image src={image} alt="" width={1200} height={900} priority sizes="(max-width: 760px) calc(100vw - 16px), 46vw"/></div>
+          )}
         </div>
       </section>
 
