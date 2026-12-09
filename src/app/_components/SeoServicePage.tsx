@@ -7,6 +7,7 @@ type ServicePageProps = {
   lead: string;
   bullets: string[];
   image: string;
+  sample?: { href: string; label: string };
   audience?: string[];
   process?: string[];
   outputs?: string[];
@@ -31,6 +32,7 @@ export default function SeoServicePage({
   lead,
   bullets,
   image,
+  sample,
   audience = [
     "Dosyasını profesyonel yayına hazırlamak isteyen yazarlar",
     "Basılı ve dijital yayın seçeneklerini birlikte değerlendirenler",
@@ -80,6 +82,7 @@ export default function SeoServicePage({
             <h1>{title}</h1>
             <p className="seo-service-lead">{lead}</p>
             <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer">Bilgi Alın <b>→</b></a>
+            {sample && <a className="btn" href={sample.href}>{sample.label} <b>→</b></a>}
           </div>
           <div className="seo-service-visual"><Image src={image} alt="" width={1200} height={900} priority sizes="(max-width: 760px) calc(100vw - 16px), 46vw"/></div>
         </div>

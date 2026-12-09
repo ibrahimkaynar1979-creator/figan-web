@@ -28,6 +28,7 @@ export default function Page(){
       title="Hikâyeniz yalnızca okunsun değil, dinlensin."
       lead="Metninizi seslendirme yapısına hazırlıyor; anlatım tonu, kayıt düzeni, bölümleme ve mastering süreçlerini birlikte planlayarak profesyonel bir dinleme deneyimine dönüştürüyoruz."
       image="/figan-hizmet-sesli-kitap.webp"
+      sample={{ href: "/dinle/bir-sifacinin-kanadi", label: "22 Audio’da Dinle" }}
       scopeTitle="Bir metinden,"
       scopeAccent="dinlenen bir esere."
       scopeStepTitles={["Metin Hazırlığı","Anlatım & Ses","Kayıt & Mastering","Platform Teslimi"]}

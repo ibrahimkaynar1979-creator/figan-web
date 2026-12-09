@@ -28,6 +28,16 @@ export default function Page(){
       title="E-kitabınız, yalnızca PDF olmasın. Her ekranda doğru görünsün."
       lead="Eserinizi dijital okuma standartlarına göre hazırlıyor; EPUB yapısı, kapak, metadata ve cihaz uyumluluğunu birlikte ele alarak platformlara yüklemeye hazır bir yayın paketine dönüştürüyoruz."
       image="/figan-hizmet-e-kitap.webp"
+      sample={{ href: "/oku", label: "22 Reader’ı Aç" }}
+      scopeStepTitles={["Dosya Kontrolü", "EPUB Hazırlığı", "Kapak ve Kitap Bilgileri", "Cihaz Uyumluluğu"]}
+      audienceTitle="Kitabını dijitalde"
+      audienceAccent="okuruyla buluşturmak isteyenler için."
+      audienceIntro="Eserini telefon, tablet ve e-okuyucularda okunabilir biçimde yayımlamak isteyen yazarlar için."
+      noteTitle="Metin ekrana uyum sağlar."
+      noteText="Yeniden akışkan EPUB, okurun ekranına ve yazı boyutu tercihine göre metni yeniden düzenler. Bölüm bağlantıları da kitap içinde gezinmeyi kolaylaştırır."
+      processTitle="E-kitap nasıl hazırlanır?"
+      processStepTitles={["Dosya Analizi", "EPUB Dönüşümü", "Kapak ve Navigasyon", "Cihaz Testi"]}
+      outputTitles={["EPUB Dosyası", "Kapak ve Kitap Bilgileri", "Dijital Dağıtım Paketi"]}
       bullets={[
         "Kaynak dosyanın ve mevcut mizanpajın dijital yayın açısından kontrolü",
         "EPUB ve yeniden akışkan dijital format yapısının hazırlanması",
