@@ -24,13 +24,17 @@ export default function DigitalExperiences() {
   return (
     <section className={styles.section} aria-label="22 Yayınevi dijital deneyimleri">
       <div className={styles.stage}>
-        <img
-          src="/22-yayinevi-dijital-deneyimler-3lu-telefon-vitrini-v1.png"
-          alt="22 Yayınevi Reader, Figen Yavuz yazar sitesi ve 22 Audio üçlü dijital deneyim vitrini"
-          className={styles.artwork}
-          loading="lazy"
-          decoding="async"
-        />
+        <div className={styles.deviceGallery}>
+          <Link href="/oku/bir-sifacinin-kanadi" aria-label="22 Reader’ı aç">
+            <img src="/ekosistem-reader.webp" alt="" loading="lazy" decoding="async" />
+          </Link>
+          <Link href="/yazarlar/figen-yavuz" className={styles.authorDevice} aria-label="Figen Yavuz’un sitesini aç">
+            <img src="/figen-yavuz-hero-mobile.png" alt="" loading="lazy" decoding="async" />
+          </Link>
+          <Link href="/dinle/bir-sifacinin-kanadi" aria-label="22 Audio’yu aç">
+            <img src="/ekosistem-audio-transparent.webp" alt="" loading="lazy" decoding="async" />
+          </Link>
+        </div>
 
         <div className={styles.topCopy}>
           <p className={styles.eyebrow}><span />22 YAYINEVİ<span /></p>

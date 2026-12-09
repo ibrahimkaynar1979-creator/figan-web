@@ -1433,3 +1433,22 @@
     border-top:1px solid rgba(135,80,39,.10);
   }
 }
+
+.collectionPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  color: #4c2b18;
+  background: radial-gradient(ellipse at center, #fff7e9, #e7cfad);
+  font: 500 clamp(24px, 3vw, 44px) var(--font-editorial), Georgia, serif;
+}
+
+.collectionPlaceholder img {
+  width: min(65%, 180px);
+  height: auto;
+}

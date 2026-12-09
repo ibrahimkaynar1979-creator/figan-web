@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import recovered from "./HomepageArtwork.module.css";
 import FiFooter from "./_components/FiFooter";
 import PublishingReels from "./_components/PublishingReels";
 import DigitalExperiences from "./_components/DigitalExperiences";
@@ -98,7 +99,7 @@ const authors: readonly AuthorCard[] = [
     name:"Figen Yavuz",
     kicker:"22 YAYINEVİ YAZARI",
     description:"“Arayışın Yolculuğu” ile insanın kendine, hayata ve varoluşa dair içsel yolculuğuna eşlik eden bir eser.",
-    image:"/figen_hero_22yayinevi/yazar_figen_yavuz.png",
+    image:"/figen-yavuz-hero-mobile.png",
     initials:"FY",
     href:"/yazarlar/figen-yavuz",
     published:true,
@@ -107,7 +108,7 @@ const authors: readonly AuthorCard[] = [
     name:"İbrahim Kaynar",
     kicker:"22 YAYINEVİ YAZARI",
     description:"“İçimdeki İbrahim – Âsaf Hâlet Çelebi’yi Ararken” ile şiir, hafıza ve edebiyatın izinde kişisel bir yolculuk.",
-    image:"/figen_hero_22yayinevi/yazar_ibrahim_kaynar.png",
+    image:"/ibrahim-author-site.png",
     initials:"İK",
     href:"/yazarlar/ibrahim-kaynar",
     published:true,
@@ -185,11 +186,11 @@ export default function Home() {
       <main id="top" className="home-page-main">
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
 
-        <section className="homepage-image-hero" aria-label="22 Yayınevi 360 derece yayıncılık ekosistemi">
+        <section className={`homepage-image-hero ${recovered.hero}`} aria-label="22 Yayınevi 360 derece yayıncılık ekosistemi">
           <picture className="homepage-image-hero-picture">
-            <source media="(max-width: 767px)" srcSet="/22-yayinevi-hero-mobile.png" />
+            <source media="(max-width: 767px)" srcSet="/figan-hero-mobile-final.webp" />
             <img
-              src="/22-yayinevi-hero-desktop.png"
+              src="/figan-hero-mobile-cropped.webp"
               alt="22 Yayınevi - Basılı kitap, e-kitap, sesli kitap ve yazar sitesiyle 360 derece yayıncılık ekosistemi"
               fetchPriority="high"
               decoding="async"

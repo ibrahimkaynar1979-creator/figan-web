@@ -93,13 +93,7 @@ export default function FiFooter() {
             <div className={styles.naribo}>
               <span className={styles.nariboLabel}>Tasarım ve Yazılım</span>
               <div className={styles.nariboLink}>
-                <img
-                  src="/naribo-creative-agency.png"
-                  alt="Naribo Creative Agency"
-                  className={styles.nariboLogo}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <span>Naribo Creative Agency</span>
               </div>
             </div>
 

@@ -1,0 +1,20 @@
+.hero {
+  background: #ead9c4;
+}
+
+@media (min-width: 768px) {
+  .hero :global(.homepage-image-hero-picture) {
+    left: 42% !important;
+    width: 58% !important;
+  }
+
+  .hero :global(.homepage-image-hero-picture img) {
+    object-position: center 54% !important;
+  }
+
+  .hero::after {
+    background:
+      linear-gradient(180deg, rgb(28 16 10 / 68%), transparent 18%),
+      linear-gradient(90deg, #ead9c4 39%, rgb(234 217 196 / 70%) 45%, transparent 59%) !important;
+  }
+}

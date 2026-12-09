@@ -359,3 +359,42 @@
     font-size: 46px;
   }
 }
+
+.deviceGallery {
+  position: absolute;
+  inset: 17% 23% 14%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.3vw, 26px);
+}
+
+.deviceGallery a {
+  display: block;
+  width: 29%;
+}
+
+.deviceGallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.deviceGallery .authorDevice {
+  width: 30%;
+  overflow: hidden;
+  border: 5px solid #221810;
+  border-radius: clamp(10px, 2vw, 32px);
+  box-shadow: 0 18px 36px rgb(45 25 14 / 20%);
+}
+
+@media (max-width: 760px) {
+  .stage {
+    height: clamp(420px, 112vw, 650px);
+  }
+
+  .deviceGallery {
+    inset: 19% 5% 15%;
+  }
+}
