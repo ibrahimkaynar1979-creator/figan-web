@@ -414,3 +414,17 @@
 .divider span:last-child{background:linear-gradient(90deg,rgba(255,192,175,.72),transparent)!important}
 .legalLinks a:not(:last-child)::after{background-color:rgba(233,248,243,.40)!important}
 .footerLink:hover,.contactLink:hover,.legalLinks a:hover,.footerLink:hover .fiBullet,.contactLink:hover .contactIcon{color:#ffc0af!important}
+
+/* V3: alt menüde küçük yazılar kaldırılır. */
+.brandLine,.footerLink,.contactLink,.location{font-size:15px;line-height:1.5}
+.column h2{font-size:23px;line-height:1.2}
+.nariboLabel{font-size:11px;line-height:1.4;letter-spacing:.11em}
+.copyright,.legalLinks a{font-size:13px;line-height:1.5}
+@media(min-width:701px) and (max-width:1150px){
+ .top{grid-template-columns:1fr;gap:1.5rem}
+ .brandArea{border-right:0;border-bottom:1px solid rgba(233,248,243,.30);padding:0 0 1rem;min-height:0}
+ .bottom{grid-template-columns:minmax(0,1fr);text-align:center}
+ .legalArea{align-items:center;text-align:center}
+ .legalLinks{justify-content:center}
+ .naribo{justify-self:center}
+}

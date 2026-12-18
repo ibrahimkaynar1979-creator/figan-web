@@ -1453,3 +1453,32 @@
 .journeyItem{background:radial-gradient(circle at 14% 8%,#fff,transparent 46%),linear-gradient(145deg,#fff,#edf9f5)!important;border-color:#ccebe4!important}
 .iconDisc{background:linear-gradient(145deg,#fff,#e9f8f3)!important;color:#0b6267!important;border-color:#afdcd1!important}
 .stepCopy span,.journeyFooter>span{color:#b44536!important}
+
+/* V3: kurucu yazar, dokuz adım ve alt açıklamalar. */
+.eyebrow,.kicker,.journeyHeader .eyebrow,.journeyHeader .kicker{font-size:12px;line-height:1.35;letter-spacing:.13em}
+.founderCopy h2,.journeyHeader h2{line-height:1.08}
+.statement,.journeyHeader .statement{font-size:16px;line-height:1.35}
+.lead,.journeyIntro{font-size:16px;line-height:1.5}
+.collectionLine,.journeyMeta{font-size:14px;line-height:1.45}
+.primaryCta,.journeyCta{font-size:14px;line-height:1.35;min-height:44px;white-space:normal;text-align:center;padding-top:8px;padding-bottom:8px}
+.benefit strong{font-size:14px;line-height:1.35}
+.benefit small{font-size:13px;line-height:1.4}
+.stepCopy span{font-size:11px;line-height:1.3}
+.stepCopy strong{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.stepCopy small{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.founderPanel,.journeyPanel{height:auto;min-height:0}
+.founderMain{min-height:0}
+.founderBenefits,.journeyBenefits{flex:0 0 auto;min-height:80px}
+.journeyGrid{height:auto;min-height:0;grid-template-rows:auto;grid-auto-rows:auto;align-content:start}
+.journeyItem,.journeyItem:nth-child(3n+2),.journeyItem:nth-child(3n+3),.journeyItem:nth-child(n+4),.journeyItem:nth-child(9){min-height:94px;height:auto;overflow:visible;align-items:start}
+@media(min-width:1181px){
+ .founderMain{grid-template-columns:42% 58%;align-items:stretch}
+ .journeyMain{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+ .journeyHeader{grid-column:1;grid-row:1;border-right:0}
+ .journeyGrid{grid-column:1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:auto}
+}
+@media(max-width:760px){
+ .lead,.journeyIntro{font-size:16px}
+ .stepCopy strong{font-size:16px}
+ .stepCopy small{font-size:14px}
+}

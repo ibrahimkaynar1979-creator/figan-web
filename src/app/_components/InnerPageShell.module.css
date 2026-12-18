@@ -114,3 +114,11 @@
 }
 
 .cta{background:#c84a3c;color:#fff}.cta:hover{background:#b33d31;color:#fff}
+
+/* V3: ortak iç sayfa gezinmesi. */
+.nav a{font-size:15px;line-height:1.4}
+.cta{font-size:14px;line-height:1.35;min-height:44px}
+@media(max-width:760px){
+ .nav a{font-size:14px;line-height:1.4}
+ .cta{font-size:13px;min-height:40px}
+}
