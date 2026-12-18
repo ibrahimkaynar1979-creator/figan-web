@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bodoni_Moda, Cormorant_Garamond, Inter, Manrope } from "next/font/google";
 import "./globals.css";
+import "./yavuz-v5.css";
 
 const editorial = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],

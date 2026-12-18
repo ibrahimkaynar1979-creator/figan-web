@@ -1,6 +1,6 @@
 .footer {
   padding: 1rem 0 0.65rem;
-  background: #fbfdfc;
+  background: #ffffff;
 }
 
 .container {
@@ -10,7 +10,7 @@
 
 .panel {
   overflow: hidden;
-  border: 1px solid rgba(186,118,104, 0.26);
+  border: 1px solid rgba(0,108,114,0.26);
   border-radius: 1.2rem;
   background: #ffffff;
   box-shadow: none;
@@ -30,7 +30,7 @@
   justify-content: center;
   min-height: 5.4rem;
   padding-bottom: .85rem;
-  border-bottom: 1px solid rgba(186,118,104,.24);
+  border-bottom: 1px solid rgba(0,108,114,.24);
   text-align: center;
 }
 
@@ -63,7 +63,7 @@
 
 .column h2 {
   margin: 0;
-  color: #c06755;
+  color: #006c72;
   font-family: var(--font-editorial), Georgia, serif;
   font-size: 1.3rem;
   font-weight: 600;
@@ -76,7 +76,7 @@
   width: 2rem;
   height: 1px;
   margin-top: .65rem;
-  background: #ba7668;
+  background: #14b5a6;
 }
 
 .columnLinks {
@@ -131,7 +131,7 @@
 .contactIcon {
   display: grid;
   place-items: center;
-  color: #c06755;
+  color: #006c72;
 }
 
 .contactIcon svg {
@@ -156,16 +156,16 @@
   gap: .6rem;
   margin: 0;
   padding: 0 1rem;
-  color: #ba7668;
+  color: #14b5a6;
 }
 
 .divider span {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(186,118,104,.75));
+  background: linear-gradient(90deg, transparent, rgba(0,108,114,.75));
 }
 
 .divider span:last-child {
-  background: linear-gradient(90deg, rgba(186,118,104,.75), transparent);
+  background: linear-gradient(90deg, rgba(0,108,114,.75), transparent);
 }
 
 .divider svg {
@@ -202,7 +202,7 @@
   justify-content: center;
   gap: .72rem;
   width: 100%;
-  color: #c06755;
+  color: #006c72;
   font-family: var(--font-ui), Arial, sans-serif;
   font-size: .54rem;
   font-weight: 700;
@@ -216,7 +216,7 @@
   content: "";
   width: 2.25rem;
   height: 1px;
-  background: #ba7668;
+  background: #14b5a6;
 }
 
 .nariboLink {
@@ -287,7 +287,7 @@
   right: 0;
   width: 1px;
   height: .8rem;
-  background: rgba(186,118,104,.52);
+  background: rgba(0,108,114,.52);
   transform: translateY(-50%);
 }
 
@@ -314,7 +314,7 @@
   .brandArea {
     min-height: 11rem;
     padding: 0 2.4rem 0 0;
-    border-right: 1px solid rgba(186,118,104,.28);
+    border-right: 1px solid rgba(0,108,114,.28);
     border-bottom: 0;
   }
 
@@ -391,29 +391,29 @@
 }
 .footerLink:hover .fiBullet,
 .contactLink:hover .contactIcon{
-  color:#c06755;
+  color:#006c72;
 }
 .brandLink:focus-visible,
 .footerLink:focus-visible,
 .contactLink:focus-visible,
 .legalLinks a:focus-visible{
-  outline:2px solid rgba(216,91,73,.5);
+  outline:2px solid rgba(0,108,114,.5);
   outline-offset:3px;
 }
 
 /* Renk V2: petrol alt menü. Logoların orijinal görselleri korunur. */
-.footer{background-color:#fbfdfc!important}
-.panel{background-color:#0c4d56!important;border-color:#0b6267!important}
+.footer{background-color:#ffffff!important}
+.panel{background-color:#064857!important;border-color:#006c72!important}
 .brandArea{border-color:rgba(233,248,243,.30)!important}
 .brandLink,.brandLine,.footerLink,.contactLink,.location,.contactLink strong,.copyright,.legalLinks a{color:#f4fcf9!important}
 .footerBrandLogo,.nariboLogo{background-color:#fff!important}
-.column h2,.nariboLabel{color:#ffc0af!important}
-.columnAccent,.nariboLabel::before,.nariboLabel::after{background-color:#ef6b58!important}
-.fiBullet,.contactIcon,.divider{color:#ffc0af!important}
+.column h2,.nariboLabel{color:#ffdb92!important}
+.columnAccent,.nariboLabel::before,.nariboLabel::after{background-color:#14b5a6!important}
+.fiBullet,.contactIcon,.divider{color:#ffdb92!important}
 .divider span{background:linear-gradient(90deg,transparent,rgba(255,192,175,.72))!important}
 .divider span:last-child{background:linear-gradient(90deg,rgba(255,192,175,.72),transparent)!important}
 .legalLinks a:not(:last-child)::after{background-color:rgba(233,248,243,.40)!important}
-.footerLink:hover,.contactLink:hover,.legalLinks a:hover,.footerLink:hover .fiBullet,.contactLink:hover .contactIcon{color:#ffc0af!important}
+.footerLink:hover,.contactLink:hover,.legalLinks a:hover,.footerLink:hover .fiBullet,.contactLink:hover .contactIcon{color:#ffdb92!important}
 
 /* V3: alt menüde küçük yazılar kaldırılır. */
 .brandLine,.footerLink,.contactLink,.location{font-size:15px;line-height:1.5}
@@ -428,3 +428,14 @@
  .legalLinks{justify-content:center}
  .naribo{justify-self:center}
 }
+
+/* V5: same colors and legible typography as the public homepage. */
+.footer{background:#fff!important}
+.container{width:min(1600px,calc(100% - 64px))!important}
+.panel{background:linear-gradient(135deg,#09233e,#064857)!important;border-color:#006c72!important;border-radius:23px!important}
+.column h2{font-family:var(--font-ui),Arial,sans-serif!important;line-height:1.2!important;font-weight:700!important;color:#ffdb92!important;font-size:21px!important}
+.brandLine,.footerLink,.contactLink,.location,.copyright,.legalLinks a{font-family:var(--font-panel-ui),Arial,sans-serif!important;font-size:15px!important;line-height:1.55!important}
+.copyright,.legalLinks a{font-size:13px!important}
+.divider span{background:linear-gradient(90deg,transparent,rgba(255,219,146,.72))!important}
+.divider span:last-child{background:linear-gradient(90deg,rgba(255,219,146,.72),transparent)!important}
+@media(max-width:760px){.container{width:calc(100% - 28px)!important}}

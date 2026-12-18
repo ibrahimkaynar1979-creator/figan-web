@@ -1,7 +1,7 @@
 .section{
   background:#f2f7f6;
-  border-top:1px solid rgba(132,62,48,.10);
-  border-bottom:1px solid rgba(132,62,48,.12);
+  border-top:1px solid rgba(0,108,114,.10);
+  border-bottom:1px solid rgba(0,108,114,.12);
 }
 
 .shell{
@@ -23,7 +23,7 @@
   display:flex;
   flex-direction:column;
   background:#f8fcfb;
-  border-right:1px solid rgba(132,62,48,.13);
+  border-right:1px solid rgba(0,108,114,.13);
 }
 
 .founderMain{
@@ -49,12 +49,12 @@
   top:30px;
   bottom:30px;
   width:1px;
-  background:linear-gradient(180deg,transparent,rgba(159,78,62,.24),transparent);
+  background:linear-gradient(180deg,transparent,rgba(0,108,114,.24),transparent);
 }
 
 .eyebrow{
   margin:0 0 10px;
-  color:#9b5345;
+  color:#006c72;
   font-size:11px;
   font-weight:800;
   letter-spacing:.23em;
@@ -62,7 +62,7 @@
 
 .kicker{
   margin:0 0 12px;
-  color:#b5483c;
+  color:#006c72;
   font-size:11px;
   font-weight:850;
   letter-spacing:.20em;
@@ -94,7 +94,7 @@
   font-family:var(--font-poetic),var(--font-editorial),Georgia,serif;
   font-style:normal;
   font-weight:400;
-  color:#b5483c;
+  color:#006c72;
 }
 
 .statement{
@@ -115,8 +115,8 @@
 .collectionLine{
   margin-top:9px;
   padding-top:9px;
-  border-top:1px solid rgba(146,65,49,.17);
-  color:#81473b;
+  border-top:1px solid rgba(0,108,114,.17);
+  color:#006962;
   font-family:var(--font-editorial),Georgia,serif;
   font-size:12px;
   line-height:1.42;
@@ -124,7 +124,7 @@
 
 .collectionLine span{
   padding:0 4px;
-  color:#b87365;
+  color:#007c80;
 }
 
 .primaryCta{
@@ -137,7 +137,7 @@
   gap:10px;
   border-radius:999px;
   background:#132c2e;
-  color:#fffcfa;
+  color:#ffffff;
   text-decoration:none;
   font-size:11px;
   font-weight:850;
@@ -195,8 +195,8 @@
   flex:0 0 66px;
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  background:#fffcfa;
-  border-top:1px solid rgba(130,58,44,.12);
+  background:#ffffff;
+  border-top:1px solid rgba(0,108,114,.12);
 }
 
 .benefit{
@@ -208,7 +208,7 @@
 }
 
 .benefit + .benefit{
-  border-left:1px solid rgba(130,58,44,.10);
+  border-left:1px solid rgba(0,108,114,.10);
 }
 
 .benefit > span{
@@ -217,8 +217,8 @@
   display:grid;
   place-items:center;
   border-radius:50%;
-  border:1px solid rgba(160,72,54,.22);
-  color:#9f4a39;
+  border:1px solid rgba(0,108,114,.22);
+  color:#006962;
   background:#ffffff;
   font-size:9px;
   font-weight:850;
@@ -251,7 +251,7 @@
   column-gap:22px;
   padding:26px 26px 18px;
   background:
-    radial-gradient(circle at 92% 10%,rgba(201,109,91,.15),transparent 30%),
+    radial-gradient(circle at 92% 10%,rgba(0,108,114,.15),transparent 30%),
     radial-gradient(circle at 4% 94%,rgba(255,255,255,.70),transparent 34%),
     linear-gradient(145deg,#f4faf8 0%,#dbece7 100%);
 }
@@ -261,7 +261,7 @@
   position:absolute;
   right:8px;
   bottom:-58px;
-  color:rgba(146,65,49,.038);
+  color:rgba(0,108,114,.038);
   font-family:var(--font-editorial),Georgia,serif;
   font-size:210px;
   line-height:1;
@@ -279,7 +279,7 @@
   align-items:flex-start;
   gap:14px;
   padding:6px 22px 6px 4px;
-  border-right:1px solid rgba(140,67,52,.16);
+  border-right:1px solid rgba(0,108,114,.16);
 }
 
 .journeyHeader h2{
@@ -289,7 +289,7 @@
 }
 
 .journeyHeader h2 em{
-  color:#b5483c;
+  color:#006c72;
 }
 
 .journeyIntro{
@@ -321,7 +321,7 @@
   gap:10px;
   padding:12px 12px;
   overflow:hidden;
-  border:1px solid rgba(146,65,49,.20);
+  border:1px solid rgba(0,108,114,.20);
   border-radius:18px;
   background:
     radial-gradient(circle at 14% 8%,rgba(255,255,255,1),transparent 46%),
@@ -350,7 +350,7 @@
 
 .journeyItem:hover{
   transform:translateY(-5px);
-  border-color:rgba(157,63,44,.34);
+  border-color:rgba(0,108,114,.34);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,1),
     0 18px 34px rgba(34,75,78,.10);
@@ -366,9 +366,9 @@
   display:grid;
   place-items:center;
   border-radius:50%;
-  border:1px solid rgba(162,73,55,.22);
+  border:1px solid rgba(0,108,114,.22);
   background:linear-gradient(145deg,#fcfefd,#ddeee8);
-  color:#9d4837;
+  color:#006c72;
   box-shadow:0 7px 15px rgba(38,94,98,.06);
   transition:transform .28s ease,box-shadow .28s ease;
 }
@@ -381,7 +381,7 @@
 .stepCopy span{
   display:block;
   margin-bottom:2px;
-  color:#a44e3d;
+  color:#006962;
   font-size:7px;
   font-weight:850;
   letter-spacing:.14em;
@@ -414,7 +414,7 @@
   justify-content:space-between;
   gap:14px;
   padding-top:8px;
-  border-top:1px solid rgba(140,67,52,.14);
+  border-top:1px solid rgba(0,108,114,.14);
 }
 
 .journeyFooter > span{
@@ -548,7 +548,7 @@
 
   .benefit + .benefit{
     border-left:0;
-    border-top:1px solid rgba(130,58,44,.10);
+    border-top:1px solid rgba(0,108,114,.10);
   }
 
   .journeyPanel{
@@ -561,7 +561,7 @@
     display:block;
     padding:0 0 16px;
     border-right:0;
-    border-bottom:1px solid rgba(140,67,52,.16);
+    border-bottom:1px solid rgba(0,108,114,.16);
   }
 
   .journeyHeader h2{
@@ -658,7 +658,7 @@
     gap:11px;
     padding:13px 14px;
     border-radius:16px;
-    border:1px solid rgba(145,66,50,.14);
+    border:1px solid rgba(0,108,114,.14);
     background:
       linear-gradient(135deg,rgba(255,254,251,.98) 0%,rgba(244,250,248,.96) 55%,rgba(228,241,237,.94) 100%);
     box-shadow:
@@ -679,7 +679,7 @@
 
   .journeyItem:hover{
     transform:translateY(-3px);
-    border-color:rgba(157,63,44,.28);
+    border-color:rgba(0,108,114,.28);
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,1),
       0 15px 28px rgba(34,75,78,.08);
@@ -719,7 +719,7 @@
 
   .journeyFooter{
     padding-top:10px;
-    border-top:1px solid rgba(140,67,52,.11);
+    border-top:1px solid rgba(0,108,114,.11);
   }
 
   .journeyFooter > span{
@@ -745,7 +745,7 @@
     column-gap:0;
     padding:0;
     background:
-      radial-gradient(circle at 88% 12%,rgba(204,115,97,.13),transparent 30%),
+      radial-gradient(circle at 88% 12%,rgba(0,108,114,.13),transparent 30%),
       linear-gradient(145deg,#f6faf9 0%,#deeee8 100%);
   }
 
@@ -755,7 +755,7 @@
     justify-content:flex-start;
     gap:0;
     padding:26px 26px 20px 36px;
-    border-right:1px solid rgba(140,67,52,.14);
+    border-right:1px solid rgba(0,108,114,.14);
     background:
       radial-gradient(circle at 0 0,rgba(255,255,255,.92),transparent 44%),
       linear-gradient(90deg,rgba(249,252,251,.90) 0%,rgba(243,248,247,.68) 100%);
@@ -783,7 +783,7 @@
 
   .journeyHeader h2 em{
     margin-top:4px;
-    color:#b5483c;
+    color:#006c72;
   }
 
   .journeyIntro{
@@ -820,11 +820,11 @@
 
   .journeyItem:nth-child(3n+2),
   .journeyItem:nth-child(3n+3){
-    border-left:1px solid rgba(140,67,52,.13);
+    border-left:1px solid rgba(0,108,114,.13);
   }
 
   .journeyItem:nth-child(n+4){
-    border-top:1px solid rgba(140,67,52,.13);
+    border-top:1px solid rgba(0,108,114,.13);
   }
 
   .journeyItem::before{
@@ -847,7 +847,7 @@
 
   .journeyItem:hover{
     transform:translateY(-2px);
-    border-color:rgba(140,67,52,.13);
+    border-color:rgba(0,108,114,.13);
     background:linear-gradient(145deg,rgba(255,255,255,.46),rgba(248,253,251,.22));
     box-shadow:none;
   }
@@ -861,7 +861,7 @@
     width:34px;
     height:34px;
     margin-top:2px;
-    border:1px solid rgba(160,72,54,.19);
+    border:1px solid rgba(0,108,114,.19);
     border-radius:50%;
     background:rgba(251,254,253,.70);
     box-shadow:none;
@@ -879,7 +879,7 @@
 
   .stepCopy span{
     margin-bottom:4px;
-    color:#a44e3d;
+    color:#006962;
     font-size:9px;
     font-weight:850;
     letter-spacing:.18em;
@@ -905,7 +905,7 @@
     grid-row:2;
     margin:0 22px;
     padding:11px 0 12px;
-    border-top:1px solid rgba(140,67,52,.14);
+    border-top:1px solid rgba(0,108,114,.14);
   }
 
   .journeyFooter > span{
@@ -967,7 +967,7 @@
     grid-row:1;
     justify-content:flex-start;
     padding:28px 28px 18px 36px;
-    border-right:1px solid rgba(140,67,52,.14);
+    border-right:1px solid rgba(0,108,114,.14);
     border-bottom:0;
   }
 
@@ -991,7 +991,7 @@
     font-size:9px;
     font-weight:850;
     letter-spacing:.18em;
-    border-top:1px solid rgba(140,67,52,.14);
+    border-top:1px solid rgba(0,108,114,.14);
     width:100%;
   }
 
@@ -1013,7 +1013,7 @@
     align-items:center;
     gap:12px;
     padding:12px 14px;
-    border:1px solid rgba(146,65,49,.15);
+    border:1px solid rgba(0,108,114,.15);
     border-radius:16px;
     background:
       radial-gradient(circle at 12% 10%,rgba(255,255,255,.98),transparent 42%),
@@ -1027,8 +1027,8 @@
   .journeyItem:nth-child(3n+2),
   .journeyItem:nth-child(3n+3),
   .journeyItem:nth-child(n+4){
-    border-left:1px solid rgba(146,65,49,.15);
-    border-top:1px solid rgba(146,65,49,.15);
+    border-left:1px solid rgba(0,108,114,.15);
+    border-top:1px solid rgba(0,108,114,.15);
   }
 
   .journeyItem:nth-child(9){
@@ -1073,7 +1073,7 @@
     margin:0;
     padding:0 28px 18px 36px;
     border-top:0;
-    border-right:1px solid rgba(140,67,52,.14);
+    border-right:1px solid rgba(0,108,114,.14);
     align-items:flex-end;
   }
 
@@ -1085,7 +1085,7 @@
     min-height:38px;
     padding:0 17px;
     font-size:10px;
-    background:#fffcfa;
+    background:#ffffff;
     border-color:rgba(113,55,43,.16);
     box-shadow:0 7px 16px rgba(34,74,77,.04);
   }
@@ -1143,7 +1143,7 @@
     align-items:flex-start;
     gap:0;
     padding:26px 26px 20px 36px;
-    border-right:1px solid rgba(140,67,52,.14);
+    border-right:1px solid rgba(0,108,114,.14);
   }
 
   .journeyHeader::after{
@@ -1184,8 +1184,8 @@
     width:100%;
     margin-top:9px;
     padding-top:9px;
-    border-top:1px solid rgba(146,65,49,.17);
-    color:#81473b;
+    border-top:1px solid rgba(0,108,114,.17);
+    color:#006962;
     font-family:var(--font-editorial),Georgia,serif;
     font-size:12px;
     line-height:1.42;
@@ -1193,7 +1193,7 @@
 
   .journeyMeta span{
     padding:0 4px;
-    color:#b87365;
+    color:#007c80;
   }
 
   .journeyCta{
@@ -1206,7 +1206,7 @@
     gap:10px;
     border-radius:999px;
     background:#132c2e;
-    color:#fffcfa;
+    color:#ffffff;
     text-decoration:none;
     font-size:11px;
     font-weight:850;
@@ -1248,8 +1248,8 @@
   .journeyMeta{
     margin-top:12px;
     padding-top:10px;
-    border-top:1px solid rgba(146,65,49,.17);
-    color:#81473b;
+    border-top:1px solid rgba(0,108,114,.17);
+    color:#006962;
     font-family:var(--font-editorial),Georgia,serif;
     font-size:12px;
   }
@@ -1263,7 +1263,7 @@
     gap:10px;
     border-radius:999px;
     background:#132c2e;
-    color:#fffcfa;
+    color:#ffffff;
     text-decoration:none;
     font-size:11px;
     font-weight:850;
@@ -1286,7 +1286,7 @@
     display:grid;
     grid-template-columns:35% 65%;
     background:
-      radial-gradient(circle at 100% 0,rgba(201,109,91,.12),transparent 30%),
+      radial-gradient(circle at 100% 0,rgba(0,108,114,.12),transparent 30%),
       linear-gradient(145deg,#f6faf9 0%,#deeee8 100%);
   }
 
@@ -1294,7 +1294,7 @@
     position:relative;
     display:block;
     padding:24px 24px 18px 32px;
-    border-right:1px solid rgba(132,62,48,.13);
+    border-right:1px solid rgba(0,108,114,.13);
     background:
       radial-gradient(circle at 0 0,rgba(255,255,255,.96),transparent 44%),
       linear-gradient(90deg,#f9fcfb 0%,#f3f8f7 100%);
@@ -1315,7 +1315,7 @@
 
   .journeyHeader h2 em{
     margin-top:4px;
-    color:#b5483c;
+    color:#006c72;
   }
 
   .journeyHeader .statement{
@@ -1338,14 +1338,14 @@
     width:100%;
     margin-top:9px;
     padding-top:9px;
-    border-top:1px solid rgba(146,65,49,.17);
-    color:#81473b;
+    border-top:1px solid rgba(0,108,114,.17);
+    color:#006962;
     font-family:var(--font-editorial),Georgia,serif;
     font-size:12px;
     line-height:1.42;
   }
 
-  .journeyMeta span{padding:0 4px;color:#b87365;}
+  .journeyMeta span{padding:0 4px;color:#007c80;}
 
   .journeyCta{
     min-height:36px;
@@ -1357,7 +1357,7 @@
     gap:10px;
     border-radius:999px;
     background:#132c2e;
-    color:#fffcfa;
+    color:#ffffff;
     text-decoration:none;
     font-size:11px;
     font-weight:850;
@@ -1380,7 +1380,7 @@
   .journeyItem:nth-child(9){
     grid-column:auto;
     min-height:0;
-    border:1px solid rgba(146,65,49,.14);
+    border:1px solid rgba(0,108,114,.14);
     border-radius:15px;
     padding:10px 11px;
     display:grid;
@@ -1407,12 +1407,12 @@
     flex:0 0 66px;
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    background:#fffcfa;
-    border-top:1px solid rgba(130,58,44,.12);
+    background:#ffffff;
+    border-top:1px solid rgba(0,108,114,.12);
   }
 
   .journeyBenefits .benefit + .benefit{
-    border-left:1px solid rgba(130,58,44,.10);
+    border-left:1px solid rgba(0,108,114,.10);
   }
 }
 
@@ -1421,8 +1421,8 @@
   .journeyBenefits{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    background:#fffcfa;
-    border-top:1px solid rgba(130,58,44,.12);
+    background:#ffffff;
+    border-top:1px solid rgba(0,108,114,.12);
   }
 }
 
@@ -1430,29 +1430,29 @@
   .journeyBenefits{grid-template-columns:1fr;}
   .journeyBenefits .benefit + .benefit{
     border-left:0;
-    border-top:1px solid rgba(130,58,44,.10);
+    border-top:1px solid rgba(0,108,114,.10);
   }
 }
 
-.primaryCta{background:#c84a3c;color:#fff}
-.primaryCta:hover{background:#b33d31;color:#fff}
+.primaryCta{background:#007c80;color:#fff}
+.primaryCta:hover{background:#005d62;color:#fff}
 
 /* Renk V2: kurucu yazar şeftali, yayın yolculuğu mint. */
-.section{background-color:#fff0eb!important;border-color:#f2d8d1!important}
-.founderPanel{background-color:#fffaf8!important;border-color:#f2d8d1!important}
-.founderCopy{background:radial-gradient(circle at 0 0,rgba(255,255,255,.96),transparent 44%),linear-gradient(90deg,#fff 0%,#fff0eb 100%)!important}
-.founderVisual{background-color:#0c4d56!important}
-.founderBenefits{background-color:#fffaf8!important;border-color:#f2d8d1!important}
-.eyebrow,.kicker,.collectionLine,.collectionLine span{color:#b44536!important}
-.founderCopy h2,.journeyHeader h2{color:#102a35!important}
-.founderCopy h2 em,.journeyHeader h2 em{color:#c84a3c!important}
-.primaryCta{background-color:#c84a3c!important;color:#fff!important}
-.primaryCta:hover{background-color:#af3e32!important;color:#fff!important}
-.benefit>span{background-color:#fff!important;color:#0b6267!important;border-color:#afdcd1!important}
-.journeyPanel{background:radial-gradient(circle at 92% 10%,rgba(11,98,103,.08),transparent 30%),radial-gradient(circle at 4% 94%,rgba(255,255,255,.70),transparent 34%),linear-gradient(145deg,#fff,#e9f8f3)!important}
-.journeyItem{background:radial-gradient(circle at 14% 8%,#fff,transparent 46%),linear-gradient(145deg,#fff,#edf9f5)!important;border-color:#ccebe4!important}
-.iconDisc{background:linear-gradient(145deg,#fff,#e9f8f3)!important;color:#0b6267!important;border-color:#afdcd1!important}
-.stepCopy span,.journeyFooter>span{color:#b44536!important}
+.section{background-color:#e2f6f3!important;border-color:#c9e6e2!important}
+.founderPanel{background-color:#f7fbfa!important;border-color:#c9e6e2!important}
+.founderCopy{background:radial-gradient(circle at 0 0,rgba(255,255,255,.96),transparent 44%),linear-gradient(90deg,#fff 0%,#e2f6f3 100%)!important}
+.founderVisual{background-color:#064857!important}
+.founderBenefits{background-color:#f7fbfa!important;border-color:#c9e6e2!important}
+.eyebrow,.kicker,.collectionLine,.collectionLine span{color:#006962!important}
+.founderCopy h2,.journeyHeader h2{color:#09233e!important}
+.founderCopy h2 em,.journeyHeader h2 em{color:#007c80!important}
+.primaryCta{background-color:#007c80!important;color:#fff!important}
+.primaryCta:hover{background-color:#005d62!important;color:#fff!important}
+.benefit>span{background-color:#fff!important;color:#006c72!important;border-color:#afdcd1!important}
+.journeyPanel{background:radial-gradient(circle at 92% 10%,rgba(11,98,103,.08),transparent 30%),radial-gradient(circle at 4% 94%,rgba(255,255,255,.70),transparent 34%),linear-gradient(145deg,#fff,#e2f6f3)!important}
+.journeyItem{background:radial-gradient(circle at 14% 8%,#fff,transparent 46%),linear-gradient(145deg,#fff,#edf9f5)!important;border-color:#c9e6e2!important}
+.iconDisc{background:linear-gradient(145deg,#fff,#e2f6f3)!important;color:#006c72!important;border-color:#afdcd1!important}
+.stepCopy span,.journeyFooter>span{color:#006962!important}
 
 /* V3: kurucu yazar, dokuz adım ve alt açıklamalar. */
 .eyebrow,.kicker,.journeyHeader .eyebrow,.journeyHeader .kicker{font-size:12px;line-height:1.35;letter-spacing:.13em}
@@ -1486,7 +1486,7 @@
 /* V4 — keep founder and journey content, with a real image and comfortable space. */
 .section{padding:24px 0!important}
 .shell{width:min(1700px,calc(100% - 64px))!important;margin:0 auto!important;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.founderPanel,.journeyPanel{overflow:hidden;border:1px solid #d3ebe6;border-radius:22px;min-width:0}
+.founderPanel,.journeyPanel{overflow:hidden;border:1px solid #c9e6e2;border-radius:22px;min-width:0}
 .founderMain{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;align-items:stretch}
 .founderCopy{padding:26px 18px 26px 24px!important;display:flex;flex-direction:column;justify-content:center}
 .founderCopy h2{font-size:clamp(32px,2.6vw,50px)!important}
@@ -1497,3 +1497,20 @@
 .journeyItem{gap:7px!important;padding:12px 9px!important}
 @media(max-width:1250px){.shell{grid-template-columns:1fr!important}.founderMain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.founderVisual{min-height:420px!important}.journeyGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:760px){.section{padding:16px 0!important}.shell{width:calc(100% - 28px)!important;gap:16px}.founderMain{display:flex!important;flex-direction:column!important}.founderCopy{padding:24px!important}.founderVisual{min-height:360px!important;aspect-ratio:1/1;height:auto!important}.founderBenefits{grid-template-columns:1fr!important}.journeyGrid{grid-template-columns:1fr!important}.journeyItem{min-height:76px!important}.journeyPanel{padding:0!important}.journeyHeader{padding:24px!important}}
+
+/* V5: navy and saturated petrol, with modern readable publishing typography. */
+.section{background:#fff!important;border-color:#d6e8e7!important;padding:28px 0!important}
+.shell{width:min(1600px,calc(100% - 64px))!important}
+.founderPanel,.journeyPanel{background:#f6fbfa!important;border-color:#d6e8e7!important}
+.founderCopy{background:#fff!important}
+.founderCopy h2,.journeyHeader h2{font-family:var(--font-ui),Arial,sans-serif!important;font-weight:700!important;letter-spacing:-.04em;color:#09233e!important;font-size:clamp(30px,2.55vw,44px)!important}
+.founderCopy h2 em,.journeyHeader h2 em{font-family:var(--font-ui),Arial,sans-serif!important;font-weight:700!important;color:#006c72!important;font-style:normal!important}
+.statement,.journeyHeader .statement,.lead,.journeyIntro{font-family:var(--font-panel-ui),Arial,sans-serif!important;color:#476175!important;line-height:1.6!important}
+.eyebrow,.kicker,.collectionLine,.collectionLine span,.stepCopy span{color:#006962!important}
+.primaryCta,.journeyCta{background:#006c72!important;color:#fff!important;border-radius:12px!important;font-weight:700!important}
+.primaryCta:hover,.journeyCta:hover{background:#005d62!important}
+.founderBenefits,.journeyBenefits{background:#fff!important;border-color:#d6e8e7!important}
+.benefit strong,.stepCopy strong{font-family:var(--font-ui),Arial,sans-serif!important;font-weight:700!important;color:#09233e!important}
+.benefit small,.stepCopy small{font-family:var(--font-panel-ui),Arial,sans-serif!important;color:#476175!important}
+.journeyPanel,.journeyItem{background:#effaf8!important;border-color:#c9e6e2!important}
+@media(max-width:760px){.shell{width:calc(100% - 28px)!important}.section{padding:16px 0!important}}

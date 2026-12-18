@@ -163,7 +163,7 @@ export default function Home() {
 
   return (
     <>
-      <header className={`site-header home-overlay-header ${scrolled?"is-scrolled":""}`}>
+      <header className={`site-header home-overlay-header v5-header ${scrolled?"is-scrolled":""}`}>
         <div className="container header-inner">
           <a href="#top" className="brand brand-fi brand-logo-image" aria-label="22 Yayınevi ana sayfa"><Image src={BRAND_ASSETS.publisherLogo} alt="22 Yayınevi" width={420} height={140} priority /></a>
           <nav className="desktop-nav">
@@ -171,7 +171,7 @@ export default function Home() {
           </nav>
           <div className="header-actions">
             <a className="header-cta" href="/kurucu-yazar">İlk 22’ye Başvur</a>
-            <button className="menu-btn" aria-label="Menüyü aç" onClick={()=>setOpen(!open)}>
+            <button className="menu-btn" aria-label={open?"Menüyü kapat":"Menüyü aç"} aria-expanded={open} onClick={()=>setOpen(!open)}>
               <span/><span/><span/>
             </button>
           </div>
@@ -182,78 +182,65 @@ export default function Home() {
         </div>
       </header>
 
-      <main id="top" className="home-page-main">
+      <main id="top" className="home-page-main v5-home">
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
 
-        <section className="homepage-image-hero" aria-label="22 Yayınevi 360 derece yayıncılık ekosistemi">
-          <picture className="homepage-image-hero-picture">
-            <source media="(max-width: 767px)" srcSet="/v4/hero-coral.webp" />
-            <img
-              src="/v4/hero-coral.webp"
-              alt="22 Yayınevi - Basılı kitap, e-kitap, sesli kitap ve yazar sitesiyle 360 derece yayıncılık ekosistemi"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
 
-          <div className="homepage-hero-overlay">
-            <div className="homepage-hero-positioning">
-              <p className="homepage-hero-first">TÜRKİYE’NİN İLK VE TEK</p>
-              <p className="homepage-hero-ecosystem">360° YAYINCILIK EKOSİSTEMİ</p>
+        <section className="v5-hero" aria-label="22 Yayınevi 360 derece yayıncılık ekosistemi">
+          <div className="v5-hero-panel">
+            <div className="v5-hero-copy">
+              <p className="v5-hero-kicker">TÜRKİYE’NİN İLK VE TEK · 360° YAYINCILIK EKOSİSTEMİ</p>
+              <h1>Bir yazar için her şey.<span>Tek çatı altında.</span></h1>
+              <p className="v5-hero-lead">Basılı kitap, e-kitap, sesli kitap ve yazar siteleri.</p>
+              <p className="v5-hero-description">Kitabınızı, sesinizi, dijital dünyanızı ve dağıtımınızı tek bir yayın ekosisteminde birleştiriyoruz.</p>
+              <div className="v5-hero-actions">
+                <a href="/kurucu-yazar" className="v5-hero-primary">Yayın Yolculuğunu Başlat <b aria-hidden="true">→</b></a>
+                <a href="#ekosistem" className="v5-hero-secondary">Ekosistemi Keşfet <b aria-hidden="true">↓</b></a>
+              </div>
             </div>
-            <h1>
-              <span>Bir yazar için</span>
-              <em>her şey.</em>
-            </h1>
-            <h2>Tek çatı altında.</h2>
-            <p className="homepage-hero-description">
-              Kitabınızı, sesinizi, dijital dünyanızı ve dağıtımınızı tek bir yayın ekosisteminde birleştiriyoruz.
-            </p>
-            <div className="homepage-hero-actions">
-              <a href="/kurucu-yazar" className="homepage-hero-primary">Yayın Yolculuğunu Başlat <b>→</b></a>
-              <a href="#ekosistem" className="homepage-hero-text-link">Ekosistemi keşfet <b>↓</b></a>
-            </div>
+            <picture className="v5-hero-picture">
+              <img src="/v5/yavuz-hero.webp" alt="Basılı kitaplar, e-kitap okuyucu ve sesli kitap deneyimi" fetchPriority="high" decoding="async" />
+            </picture>
           </div>
-
-          <div className="homepage-hero-service-band" aria-label="22 Yayınevi yayın hizmetleri">
-            <a href="/yazar-sitesi" className="homepage-hero-service-item">
-              <span className="homepage-hero-service-icon" aria-hidden="true">
+          <div className="v5-quick-band" aria-label="22 Yayınevi yayın hizmetleri">
+            <a href="/yazar-sitesi" className="v5-quick-item">
+              <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
               </span>
               <span>Yazar Sitesi</span>
             </a>
-            <a href="/e-kitap-yayini" className="homepage-hero-service-item">
-              <span className="homepage-hero-service-icon" aria-hidden="true">
+            <a href="/e-kitap-yayini" className="v5-quick-item">
+              <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 6h6M10 18h4"/></svg>
               </span>
               <span>E-Kitap</span>
             </a>
-            <a href="/sesli-kitap" className="homepage-hero-service-item">
-              <span className="homepage-hero-service-icon" aria-hidden="true">
+            <a href="/sesli-kitap" className="v5-quick-item">
+              <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M5 12h2a2 2 0 0 1 2 2v5H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2ZM19 12h-2a2 2 0 0 0-2 2v5h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></svg>
               </span>
               <span>Sesli Kitap</span>
             </a>
-            <a href="/dijital-dagitim" className="homepage-hero-service-item">
-              <span className="homepage-hero-service-icon" aria-hidden="true">
+            <a href="/dijital-dagitim" className="v5-quick-item">
+              <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7.5 10 10M17 7.5 14 10M7 16.5 10 14M17 16.5 14 14"/></svg>
               </span>
               <span>Dijital Dağıtım</span>
             </a>
-            <a href="/yabanci-dil-ceviri" className="homepage-hero-service-item">
-              <span className="homepage-hero-service-icon" aria-hidden="true">
+            <a href="/yabanci-dil-ceviri" className="v5-quick-item">
+              <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.2 2.4 3.4 5.4 3.4 9S14.2 18.6 12 21M12 3C9.8 5.4 8.6 8.4 8.6 12S9.8 18.6 12 21"/></svg>
               </span>
               <span>Çeviri</span>
             </a>
-            <a href="/basili-kitap-yayini" className="homepage-hero-service-item">
-              <span className="homepage-hero-service-icon" aria-hidden="true">
+            <a href="/basili-kitap-yayini" className="v5-quick-item">
+              <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 5.5c3.1-.8 5.7-.3 8 1.4v12c-2.3-1.7-4.9-2.2-8-1.4v-12ZM20 5.5c-3.1-.8-5.7-.3-8 1.4v12c2.3-1.7 4.9-2.2 8-1.4v-12Z"/></svg>
               </span>
               <span>Basılı Kitap</span>
             </a>
-            <a href="/basili-kitap-yayini" className="homepage-hero-service-item">
-              <span className="homepage-hero-service-icon" aria-hidden="true">
+            <a href="/basili-kitap-yayini" className="v5-quick-item">
+              <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
               </span>
               <span>Fizikî Dağıtım</span>
@@ -261,6 +248,41 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="hizmetler" className="v5-services">
+          <div className="container">
+            <header className="v5-services-header">
+              <h2>Tek kitap. <strong>Bütün yayın dünyası.</strong></h2>
+              <p className="v5-services-description">
+                Bir yazarın ihtiyaç duyduğu yayıncılık adımlarını birbirinden kopuk hizmetler olarak değil, tek bir 360° ekosistemin parçaları olarak yönetiyoruz.
+              </p>
+            </header>
+
+            <div className="v5-services-track" aria-label="22 Yayınevi yayın hizmetleri">
+              {services.map((service) => (
+                <article className="v5-service-card" key={service.no}>
+                  <a className="v5-service-link" href={service.href}>
+                    <div className="v5-service-photo">
+                      <img src={service.image} alt="" loading="lazy" decoding="async" />
+                    </div>
+
+                    <div className="v5-service-content">
+                      
+                      <div className="v5-service-title-row">
+                        <h3>{service.title}</h3>
+                        
+                      </div>
+                      <ul className="v5-service-traits" aria-label={`${service.title} özellikleri`}>
+                        {service.traits.map((trait) => <li key={trait}>{trait}</li>)}
+                      </ul>
+                      <p>{service.text}</p>
+                      <span className="v5-service-cta">Hizmeti İnceleyin <i>→</i></span>
+                    </div>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="homepage-vision-bridge" aria-label="22 Yayınevi kurucu vizyonu ve teknoloji yaklaşımı">
           <div className="homepage-vision-bridge-inner">
@@ -311,42 +333,6 @@ export default function Home() {
         </section>
 
         <FounderAuthors />
-
-        <section id="hizmetler" className="section services figan-services-showcase">
-          <div className="container">
-            <header className="figan-services-header">
-              <h2>Tek kitap.<br/><strong>Bütün yayın dünyası.</strong></h2>
-              <p className="figan-services-description">
-                Bir yazarın ihtiyaç duyduğu yayıncılık adımlarını birbirinden kopuk hizmetler olarak değil, tek bir 360° ekosistemin parçaları olarak yönetiyoruz.
-              </p>
-            </header>
-
-            <div className="figan-services-track" aria-label="22 Yayınevi yayın hizmetleri">
-              {services.map((service) => (
-                <article className="figan-service-card" key={service.no}>
-                  <a className="figan-service-link" href={service.href}>
-                    <div className="figan-service-photo">
-                      <img src={service.image} alt="" loading="lazy" decoding="async" />
-                    </div>
-
-                    <div className="figan-service-content">
-                      <span className="figan-service-emblem" aria-hidden="true">✦</span>
-                      <div className="figan-service-title-row">
-                        <h3>{service.title}</h3>
-                        <span className="figan-service-title-mark" aria-hidden="true">✦</span>
-                      </div>
-                      <ul className="figan-service-traits" aria-label={`${service.title} özellikleri`}>
-                        {service.traits.map((trait) => <li key={trait}>{trait}</li>)}
-                      </ul>
-                      <p>{service.text}</p>
-                      <span className="figan-service-cta">Hizmeti İnceleyin <i>→</i></span>
-                    </div>
-                  </a>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <PublishingReels home />
 
