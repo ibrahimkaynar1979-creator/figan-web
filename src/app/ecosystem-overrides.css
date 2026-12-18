@@ -5,8 +5,8 @@
     overflow: hidden;
     padding: 50px 0 28px;
     background:
-      radial-gradient(circle at 50% 44%, rgba(164,107,57,.08), transparent 34%),
-      linear-gradient(180deg,#f8f3eb 0%,#f4eadc 64%,#f8f3eb 100%);
+      radial-gradient(circle at 50% 44%, rgba(159,78,62,.08), transparent 34%),
+      linear-gradient(180deg,#f5faf8 0%,#eaf4f1 64%,#f5faf8 100%);
   }
 
   .ecosystemIntro {
@@ -20,7 +20,7 @@
     align-items: center;
     gap: 10px;
     margin: 0 0 18px;
-    color: #956139;
+    color: #904b3e;
     font-size: 9px;
     line-height: 1;
     letter-spacing: .24em;
@@ -29,11 +29,11 @@
   .ecosystemKicker i {
     width: 54px;
     height: 1px;
-    background: rgba(149,97,57,.55);
+    background: rgba(144,75,62,.55);
   }
 
   .ecosystemKicker b {
-    color: #21170f;
+    color: #111e1f;
     font-size: 13px;
     letter-spacing: .08em;
   }
@@ -46,14 +46,14 @@
   }
 
   .ecosystemIntro h2 em {
-    color: #9b6235;
+    color: #96493a;
     font-weight: 400;
   }
 
   .ecosystemIntro > p {
     margin: 18px 0 0;
     max-width: 450px;
-    color: #4e4136;
+    color: #334f51;
     font-size: 14px;
     line-height: 1.52;
   }
@@ -63,11 +63,11 @@
     margin-top: 30px;
     min-height: 560px;
     overflow: hidden;
-    border-top: 1px solid rgba(106,72,44,.08);
-    border-bottom: 1px solid rgba(106,72,44,.08);
+    border-top: 1px solid rgba(51,96,99,.08);
+    border-bottom: 1px solid rgba(51,96,99,.08);
     background:
       linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.05)),
-      radial-gradient(circle at 50% 70%,rgba(174,118,67,.12),transparent 38%);
+      radial-gradient(circle at 50% 70%,rgba(169,88,72,.12),transparent 38%);
   }
 
   .ecosystemSlideCopy {
@@ -83,14 +83,14 @@
   }
 
   .slideNo {
-    color: #a06a3b;
+    color: #9b4f40;
     font-size: 10px;
     letter-spacing: .18em;
   }
 
   .slideKicker {
     margin-top: 6px;
-    color: #322419;
+    color: #1c2e2f;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: .24em;
@@ -99,7 +99,7 @@
   .ecosystemSlideCopy h3 {
     margin: 10px auto 0;
     max-width: 390px;
-    color: #17100b;
+    color: #0c1516;
     font-family: var(--font-serif), "Times New Roman", Georgia, serif;
     font-size: 38px;
     line-height: .94;
@@ -108,14 +108,14 @@
   }
 
   .ecosystemSlideCopy h3 span:last-child {
-    color: #9b6235;
+    color: #96493a;
     font-style: italic;
   }
 
   .ecosystemSlideCopy p {
     margin: 14px auto 0;
     max-width: 350px;
-    color: #4e4035;
+    color: #334e50;
     font-family: var(--font-serif), "Times New Roman", Georgia, serif;
     font-size: 14px;
     line-height: 1.42;
@@ -166,10 +166,10 @@
     width: 38px;
     height: 38px;
     padding: 0;
-    border: 1px solid rgba(115,77,45,.42);
+    border: 1px solid rgba(112,59,49,.42);
     border-radius: 50%;
-    background: rgba(248,241,230,.84);
-    color: #6d4527;
+    background: rgba(243,249,247,.84);
+    color: #2f6265;
     font-size: 20px;
     line-height: 1;
     backdrop-filter: blur(10px);
@@ -194,13 +194,13 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: rgba(95,65,42,.25);
+    background: rgba(48,86,89,.25);
   }
 
   .sliderDots button.active {
     width: 20px;
     border-radius: 10px;
-    background: #9b6235;
+    background: #96493a;
   }
 
   .sliderProgress {
@@ -214,7 +214,7 @@
     gap: 9px;
     width: max-content;
     transform: translateX(-50%);
-    color: #70533c;
+    color: #764136;
     font-size: 9px;
     letter-spacing: .12em;
   }
@@ -224,14 +224,14 @@
     display: block;
     height: 1px;
     overflow: hidden;
-    background: rgba(112,83,60,.22);
+    background: rgba(118,65,54,.22);
   }
 
   .sliderProgress i b {
     position: absolute;
     inset: 0 auto 0 0;
     display: block;
-    background: #9b6235;
+    background: #96493a;
     transition: width .3s ease;
   }
 
@@ -253,7 +253,7 @@
   .ecosystemClosing strong {
     display: block;
     margin-top: 5px;
-    color: #9b6235;
+    color: #96493a;
     font-family: var(--font-serif), "Times New Roman", Georgia, serif;
     font-size: 24px;
     line-height: 1.13;
@@ -264,7 +264,7 @@
   .ecosystemClosing span {
     display: block;
     margin-top: 17px;
-    color: #956139;
+    color: #904b3e;
     font-size: 8px;
     line-height: 1.4;
     letter-spacing: .23em;

@@ -2,7 +2,7 @@
   width: 100%;
   overflow: hidden;
   padding: 0;
-  background: #f4e7d8;
+  background: #eef9f5;
 }
 
 .stage {
@@ -12,7 +12,7 @@
   transform: translateX(-50%);
   aspect-ratio: 1872 / 800;
   overflow: hidden;
-  background: #f4e7d8;
+  background: #eef9f5;
 }
 
 .artwork {
@@ -35,18 +35,18 @@
   pointer-events: none;
   background:
     linear-gradient(90deg,
-      rgba(247,238,226,.46) 0%,
-      rgba(247,238,226,.30) 10%,
-      rgba(247,238,226,.14) 17%,
-      rgba(247,238,226,0) 24%,
-      rgba(247,238,226,0) 76%,
-      rgba(247,238,226,.14) 83%,
-      rgba(247,238,226,.30) 90%,
-      rgba(247,238,226,.46) 100%),
+      rgba(241,248,246,.46) 0%,
+      rgba(241,248,246,.30) 10%,
+      rgba(241,248,246,.14) 17%,
+      rgba(241,248,246,0) 24%,
+      rgba(241,248,246,0) 76%,
+      rgba(241,248,246,.14) 83%,
+      rgba(241,248,246,.30) 90%,
+      rgba(241,248,246,.46) 100%),
     radial-gradient(ellipse at 50% 10%,
-      rgba(255,248,238,.32) 0%,
-      rgba(255,248,238,.14) 28%,
-      rgba(255,248,238,0) 58%);
+      rgba(248,253,251,.32) 0%,
+      rgba(248,253,251,.14) 28%,
+      rgba(248,253,251,0) 58%);
 }
 
 .topCopy,
@@ -72,7 +72,7 @@
 
 .topCopy h2 {
   margin: 0;
-  color: #2f190f;
+  color: #132a2b;
   font-family: var(--font-editorial), Georgia, serif;
   font-size: clamp(36px, 3.85vw, 62px);
   font-weight: 560;
@@ -80,20 +80,20 @@
   letter-spacing: -.05em;
   text-shadow:
     0 1px 0 rgba(255,255,255,.35),
-    0 4px 18px rgba(255,248,238,.42);
+    0 4px 18px rgba(248,253,251,.42);
 }
 
 .lead {
   margin: .48vw auto 0;
   max-width: 620px;
-  color: #714426;
+  color: #2e6569;
   font-family: var(--font-editorial), Georgia, serif;
   font-size: clamp(12px, .9vw, 15px);
   font-weight: 700;
   line-height: 1.3;
   text-shadow:
     0 1px 0 rgba(255,255,255,.52),
-    0 3px 12px rgba(255,248,238,.58);
+    0 3px 12px rgba(248,253,251,.58);
 }
 
 .leftCopy,
@@ -101,7 +101,7 @@
   top: 28.5%;
   width: 15.1%;
   padding: 0;
-  color: #2b180f;
+  color: #122628;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -117,17 +117,17 @@
 
 .kicker {
   margin: 0 0 .7vw;
-  color: #9a5b29;
+  color: #94402f;
   font-size: clamp(9.5px, .68vw, 11.5px);
   font-weight: 850;
   letter-spacing: .2em;
-  text-shadow: 0 2px 10px rgba(255,248,238,.74);
+  text-shadow: 0 2px 10px rgba(248,253,251,.74);
 }
 
 .leftCopy h3,
 .rightCopy h3 {
   margin: 0;
-  color: #28150c;
+  color: #0f2325;
   font-family: var(--font-editorial), Georgia, serif;
   font-size: clamp(24px, 1.88vw, 33px);
   font-weight: 560;
@@ -135,19 +135,19 @@
   letter-spacing: -.032em;
   text-shadow:
     0 1px 0 rgba(255,255,255,.56),
-    0 3px 14px rgba(255,248,238,.68);
+    0 3px 14px rgba(248,253,251,.68);
 }
 
 .leftCopy > p:not(.kicker),
 .rightCopy > p:not(.kicker) {
   margin: .78vw 0 .88vw;
-  color: #463126;
+  color: #2a4142;
   font-size: clamp(10.5px, .76vw, 12.7px);
   font-weight: 610;
   line-height: 1.46;
   text-shadow:
     0 1px 0 rgba(255,255,255,.55),
-    0 2px 10px rgba(255,248,238,.62);
+    0 2px 10px rgba(248,253,251,.62);
 }
 
 .features {
@@ -162,11 +162,11 @@
   align-items: center;
   gap: 7px;
   min-height: 30px;
-  color: #463126;
+  color: #2a4142;
   font-size: clamp(9.7px, .7vw, 11.8px);
   font-weight: 650;
   line-height: 1.22;
-  text-shadow: 0 2px 9px rgba(255,248,238,.58);
+  text-shadow: 0 2px 9px rgba(248,253,251,.58);
 }
 
 .features i {
@@ -174,10 +174,10 @@
   height: 27px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(154,91,41,.22);
+  border: 1px solid rgba(148,64,47,.22);
   border-radius: 50%;
-  background: rgba(255,250,243,.66);
-  color: #9a5b29;
+  background: rgba(250,253,252,.66);
+  color: #94402f;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.66);
 }
 
@@ -206,12 +206,12 @@
   min-height: 40px;
   padding: 0 18px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #321c11, #211208);
-  color: #fff7ed;
+  background: linear-gradient(180deg, #152d2e, #0b1d1e);
+  color: #f7fcfb;
   text-decoration: none;
   font-size: clamp(9.8px, .7vw, 11px);
   font-weight: 850;
-  box-shadow: 0 12px 26px rgba(48,27,16,.16);
+  box-shadow: 0 12px 26px rgba(20,43,44,.16);
   transition: transform .2s ease, box-shadow .2s ease;
 }
 
@@ -219,7 +219,7 @@
 .rightCopy > a:hover,
 .centerLink a:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px rgba(48,27,16,.20);
+  box-shadow: 0 16px 32px rgba(20,43,44,.20);
 }
 
 .centerLink {
@@ -231,7 +231,7 @@
 .centerLink a {
   min-height: 42px;
   padding: 0 20px;
-  background: rgba(45,25,14,.92);
+  background: rgba(17,40,42,.92);
 }
 
 /* Tablet */
@@ -292,10 +292,10 @@
   .stage::before {
     background:
       linear-gradient(180deg,
-        rgba(247,238,226,.18) 0%,
-        rgba(247,238,226,0) 28%,
-        rgba(247,238,226,0) 72%,
-        rgba(247,238,226,.16) 100%);
+        rgba(241,248,246,.18) 0%,
+        rgba(241,248,246,0) 28%,
+        rgba(241,248,246,0) 72%,
+        rgba(241,248,246,.16) 100%);
   }
 
   .topCopy {
@@ -342,20 +342,23 @@
   }
 
   .topCopy h2 {
-    color: #6b3d22;
+    color: #2a5f63;
     font-size: clamp(40px, 4.15vw, 68px);
     font-weight: 560;
     line-height: .95;
     letter-spacing: -.052em;
     text-shadow:
       0 1px 0 rgba(255,255,255,.28),
-      0 4px 16px rgba(58,31,17,.10);
+      0 4px 16px rgba(22,51,53,.10);
   }
 }
 
 @media (max-width: 760px) {
   .topCopy h2 {
-    color: #6b3d22;
+    color: #2a5f63;
     font-size: 46px;
   }
 }
+
+.leftCopy>a,.rightCopy>a,.centerLink a{background:#c84a3c;color:#fff}
+.leftCopy>a:hover,.rightCopy>a:hover,.centerLink a:hover{background:#b33d31;color:#fff}
