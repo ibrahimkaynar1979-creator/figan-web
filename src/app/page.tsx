@@ -199,7 +199,7 @@ export default function Home() {
               </div>
             </div>
             <picture className="v5-hero-picture">
-              <img src="/v5/yavuz-hero.webp" alt="Basılı kitaplar, e-kitap okuyucu ve sesli kitap deneyimi" fetchPriority="high" decoding="async" />
+              <img src="/v6/bordo-hero.webp" alt="Basılı kitaplar, e-kitap okuyucu ve sesli kitap deneyimi" fetchPriority="high" decoding="async" />
             </picture>
           </div>
           <div className="v5-quick-band" aria-label="22 Yayınevi yayın hizmetleri">
