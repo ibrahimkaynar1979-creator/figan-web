@@ -72,21 +72,15 @@ export default function FounderAuthors() {
 
             <div className={styles.founderVisual}>
               <Image
-                src="/22-yayinevi-kurucu-yazar-koleksiyon-yatay-v2.png"
-                alt="22 Yayınevi İlk 22 Kurucu Yazar koleksiyonu"
+                src="/v4/founder-collection.webp"
+                alt="22 Yayınevi kurucu yazar koleksiyonunun temsili tasarım görseli"
                 fill
                 sizes="(max-width: 1100px) 100vw, 29vw"
                 className={styles.collectionImage}
                 loading="eager"
               />
               <div className={styles.visualShade} />
-              <Image
-                src="/muhur_koleksiyon_v1.png"
-                alt="07/22 Kurucu Yazar mührü"
-                width={150}
-                height={150}
-                className={styles.seal}
-              />
+              <span className={styles.conceptLabel}>Temsili koleksiyon görseli</span>
             </div>
           </div>
 

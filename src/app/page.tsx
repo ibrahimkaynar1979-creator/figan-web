@@ -98,7 +98,7 @@ const authors: readonly AuthorCard[] = [
     name:"Figen Yavuz",
     kicker:"22 YAYINEVİ YAZARI",
     description:"“Arayışın Yolculuğu” ile insanın kendine, hayata ve varoluşa dair içsel yolculuğuna eşlik eden bir eser.",
-    image:"/figen_hero_22yayinevi/yazar_figen_yavuz.png",
+    image:"/bir_sifaci_png.png",
     initials:"FY",
     href:"/yazarlar/figen-yavuz",
     published:true,
@@ -107,7 +107,7 @@ const authors: readonly AuthorCard[] = [
     name:"İbrahim Kaynar",
     kicker:"22 YAYINEVİ YAZARI",
     description:"“İçimdeki İbrahim – Âsaf Hâlet Çelebi’yi Ararken” ile şiir, hafıza ve edebiyatın izinde kişisel bir yolculuk.",
-    image:"/figen_hero_22yayinevi/yazar_ibrahim_kaynar.png",
+    image:"/figan-hizmet-basili-kitap-yayini.webp",
     initials:"İK",
     href:"/yazarlar/ibrahim-kaynar",
     published:true,
@@ -187,9 +187,9 @@ export default function Home() {
 
         <section className="homepage-image-hero" aria-label="22 Yayınevi 360 derece yayıncılık ekosistemi">
           <picture className="homepage-image-hero-picture">
-            <source media="(max-width: 767px)" srcSet="/22-yayinevi-hero-mobile.png" />
+            <source media="(max-width: 767px)" srcSet="/v4/hero-coral.webp" />
             <img
-              src="/22-yayinevi-hero-desktop.png"
+              src="/v4/hero-coral.webp"
               alt="22 Yayınevi - Basılı kitap, e-kitap, sesli kitap ve yazar sitesiyle 360 derece yayıncılık ekosistemi"
               fetchPriority="high"
               decoding="async"
@@ -367,7 +367,7 @@ export default function Home() {
                   >
                     <div className="authors-showcase-visual">
                       {author.image ? (
-                        <img src={author.image} alt={author.name} loading="lazy" decoding="async"/>
+                        <img src={author.image} alt={author.name === "Figen Yavuz" ? "Bir Şifacının Kanadı kitap kapağı" : "İçimdeki İbrahim kitap tanıtım görseli"} loading="lazy" decoding="async"/>
                       ) : (
                         <div className="author-placeholder" aria-hidden="true">{author.initials}</div>
                       )}

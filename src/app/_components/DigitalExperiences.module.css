@@ -392,3 +392,23 @@
  .lead{font-size:16px;line-height:1.45}
  .centerLink a{font-size:15px}
 }
+
+/* V4 — existing digital product visuals; no absolute, empty stage. */
+.section{padding:42px 0!important}
+.stage{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);grid-template-areas:"title title title" "left devices right" "left link right";align-items:center;gap:22px 32px;width:min(1700px,calc(100% - 72px))!important;margin:0 auto!important;transform:none!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;overflow:visible}
+.stage::before{display:none}
+.topCopy,.leftCopy,.rightCopy,.centerLink{position:static!important;width:auto!important;transform:none!important;inset:auto!important;min-width:0}
+.topCopy{grid-area:title;margin-bottom:10px}
+.topCopy h2{font-size:clamp(36px,3.6vw,60px)!important;line-height:1.08!important}
+.leftCopy{grid-area:left;display:block!important}
+.rightCopy{grid-area:right;display:block!important}
+.centerLink{grid-area:link;text-align:center}
+.leftCopy>p:not(.kicker),.rightCopy>p:not(.kicker){margin:12px 0 15px;font-weight:500}
+.features{gap:5px;margin-bottom:16px}
+.deviceShowcase{grid-area:devices;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:12px;padding:14px;border:1px solid #ccebe4;border-radius:24px;background:rgba(255,255,255,.55)}
+.deviceCard{display:flex;min-width:0;flex-direction:column;background:#fff;border:1px solid #d3ebe6;border-radius:16px;overflow:hidden;box-shadow:0 9px 25px #123c3b15;text-decoration:none;color:#0c4d56;font-size:15px;font-weight:700;text-align:center;transition:transform .2s}
+.deviceCard:hover,.deviceCard:focus-visible{transform:translateY(-4px)}
+.deviceCard img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center}
+.deviceCard span{padding:12px 6px;line-height:1.3}
+@media(max-width:1180px){.stage{width:min(1040px,calc(100% - 48px))!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"title title" "devices devices" "left right" "link link";gap:28px}.deviceShowcase{max-width:740px;width:100%;justify-self:center}.leftCopy,.rightCopy{align-self:start}.deviceCard img{aspect-ratio:4/3}}
+@media(max-width:760px){.section{padding:30px 0!important}.stage{width:calc(100% - 32px)!important;grid-template-columns:1fr;grid-template-areas:"title" "devices" "left" "right" "link";gap:24px}.deviceShowcase{padding:6px;gap:6px;border-radius:14px}.deviceCard{border-radius:10px;font-size:12px}.deviceCard img{aspect-ratio:3/4}.deviceCard span{padding:10px 2px}.leftCopy,.rightCopy{padding:18px;background:#ffffffb0;border:1px solid #ccebe4;border-radius:18px}.leftCopy h3,.rightCopy h3{font-size:28px}.features{margin-top:12px}}
