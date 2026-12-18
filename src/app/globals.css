@@ -14052,3 +14052,124 @@ body.reader-route .contact-float{display:none!important}
 .homepage-experience-pill-site{background:#fff0eb!important;color:#a63f33!important;}
 .homepage-experience-pill-reader{background:#e9f8f3!important;color:#0b6267!important;}
 .homepage-experience-pill-audio{background:#fff0eb!important;color:#a63f33!important;}
+
+/* 2026-12-18 — Renk V2: ferah beyaz, mint, mercan ve petrol. Yalnızca renkler. */
+.site-header.home-overlay-header,.site-header.home-overlay-header.is-scrolled{
+  background:#fff!important;
+  border-color:#dceee8!important;
+}
+.site-header.home-overlay-header .desktop-nav a,
+.site-header.home-overlay-header:not(.is-scrolled) .desktop-nav a{
+  color:#104f58!important;
+}
+.site-header.home-overlay-header .desktop-nav a:hover,
+.site-header.home-overlay-header:not(.is-scrolled) .desktop-nav a:hover{
+  color:#c84a3c!important;
+}
+.site-header.home-overlay-header .header-cta,
+.site-header.home-overlay-header:not(.is-scrolled) .header-cta,
+.homepage-hero-primary,.mobile-menu-cta{
+  background:#c84a3c!important;color:#fff!important;border-color:#c84a3c!important;
+}
+.site-header.home-overlay-header .header-cta:hover,
+.site-header.home-overlay-header:not(.is-scrolled) .header-cta:hover,
+.homepage-hero-primary:hover,.mobile-menu-cta:hover{
+  background:#af3e32!important;color:#fff!important;border-color:#af3e32!important;
+}
+.site-header .menu-btn span{background:#0b6267!important}
+.site-header .mobile-menu{background-color:#fff!important}
+.site-header .mobile-menu nav a{color:#104f58!important}
+
+/* Ana vitrin. Görsel ve yerleşim korunur; beyaz yedek yüzey. */
+.home-page-main .homepage-image-hero{background-color:#fffaf7!important}
+.homepage-image-hero::after{
+  background:radial-gradient(circle at 21% 47%,rgba(255,253,251,.34),rgba(255,253,251,.14) 24%,transparent 48%),
+  linear-gradient(180deg,rgba(14,70,72,.05) 0%,transparent 20%,transparent 80%,rgba(14,70,72,.03) 100%)!important;
+}
+.homepage-hero-overlay h1 span{color:#102a35!important}
+.homepage-hero-overlay h1 em{color:#d45140!important}
+.homepage-hero-overlay h2{color:#0c4d56!important}
+.homepage-hero-first,.homepage-hero-description{color:#234a50!important}
+.homepage-hero-ecosystem{color:#b44536!important}
+.homepage-hero-text-link{color:#0b6267!important}
+.homepage-hero-service-band{
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(233,248,243,.92))!important;
+}
+.homepage-hero-service-icon{
+  background:linear-gradient(145deg,#fff,#e9f8f3)!important;
+  color:#0b6267!important;
+}
+.homepage-hero-service-item>span:last-child{color:#164c55!important}
+
+/* Vizyon ve deneyim bağlantıları. */
+.home-page-main .homepage-vision-bridge{background-color:#fff!important}
+.home-page-main .homepage-author-bridge{background-color:#fffaf8!important}
+.homepage-vision-bridge-inner{
+  background:radial-gradient(circle at 50% -60%,rgba(255,255,255,.92),transparent 48%),linear-gradient(180deg,#fff,#e9f8f3)!important;
+  border-color:#ccebe4!important;
+}
+.homepage-author-bridge-inner{
+  background:radial-gradient(circle at 50% -60%,rgba(255,255,255,.92),transparent 48%),linear-gradient(180deg,#fff,#fff0eb)!important;
+  border-color:#f2d8d1!important;
+}
+.homepage-vision-bridge-mark{background:#e9f8f3!important;color:#0b6267!important}
+.homepage-vision-bridge-copy p strong,.homepage-author-bridge-copy h2{color:#102a35!important}
+.homepage-vision-bridge-copy p span,.homepage-author-bridge-copy h2 strong{color:#c34b3c!important}
+.homepage-vision-bridge-copy small,.homepage-author-bridge-text{color:#49676a!important}
+.home-page-main .homepage-experience-links{background-color:#e9f8f3!important}
+.homepage-experience-links-panel{background:#fff!important;border-color:#d3ebe6!important}
+.homepage-experience-pill-site,.homepage-experience-pill-audio{background:#fff0eb!important;color:#a63f33!important}
+.homepage-experience-pill-reader{background:#e9f8f3!important;color:#0b6267!important}
+
+/* Yayıncılık hizmetleri ve yazarlar. */
+.home-page-main .figan-services-showcase,.home-page-main .figan-services-showcase .container{background-color:#fff!important}
+.home-page-main .figan-services-header{
+  background:radial-gradient(circle at 50% 0,rgba(255,255,255,.88),transparent 56%),linear-gradient(180deg,#fff,#f3fbf8)!important;
+  border-color:#d3ebe6!important;
+}
+.home-page-main .figan-services-header h2,.home-page-main .authors-showcase-header h2{color:#102a35!important}
+.home-page-main .figan-services-header h2 strong,.home-page-main .authors-showcase-header h2 strong{color:#c84a3c!important}
+.home-page-main .figan-service-card,.home-page-main .figan-service-content{background:#fff!important;border-color:#dceee8!important}
+.home-page-main .figan-service-title-row h3{color:#0c4d56!important}
+.home-page-main .figan-service-emblem,.home-page-main .figan-service-title-mark,.home-page-main .figan-service-cta{color:#c84a3c!important}
+.home-page-main .figan-service-traits li{background-color:#e9f8f3!important;color:#0b6267!important;border-color:#d3ebe6!important}
+.home-page-main .authors-showcase{background-color:#fffaf8!important}
+.home-page-main .authors-showcase-header{
+  background:radial-gradient(circle at 50% 0,rgba(255,255,255,.9),transparent 56%),linear-gradient(180deg,#fff,#fff0eb)!important;
+  border-color:#f2d8d1!important;
+}
+.home-page-main .authors-showcase-card:not(.authors-showcase-card-empty) .authors-showcase-visual img{background:#e9f8f3!important}
+.home-page-main .authors-showcase-overlay .authors-showcase-link{color:#ffc0af!important}
+
+/* Yayın süreci ve ekosistem. */
+.home-page-main .journey-duo{background-color:#e9f8f3!important}
+.home-page-main .journey-duo-grid{
+  background:radial-gradient(circle at 18% 0,rgba(255,255,255,.78),transparent 25rem),linear-gradient(145deg,#fff,#dff3ec)!important;
+  border-color:#ccebe4!important;
+}
+.home-page-main .journey-card-ecosystem{
+  background:radial-gradient(circle at 84% 12%,rgba(255,255,255,.10),transparent 18rem),linear-gradient(145deg,#0b6267,#0c4d56)!important;
+  border-color:#0b6267!important;
+}
+.home-page-main .journey-card-head-dark h2 span,.home-page-main .journey-card-head-dark>p:last-child{color:#fff!important}
+.home-page-main .journey-card-head-dark h2 em,.home-page-main .journey-card-head-dark .journey-kicker{color:#ffc0af!important}
+.home-page-main .journey-ecosystem-grid span::before{background-color:#ef6b58!important}
+.home-page-main .author-site-compact{background-color:#fff!important}
+.home-page-main .author-site-compact .author-grid{
+  background:radial-gradient(circle at 78% 8%,rgba(255,255,255,.80),transparent 25rem),linear-gradient(145deg,#fff,#e9f8f3)!important;
+  border-color:#d3ebe6!important;
+}
+.home-page-main .about-listen{background-color:#fffaf8!important}
+.home-page-main .about-listen-grid{
+  background:radial-gradient(circle at 18% 0,rgba(255,255,255,.76),transparent 25rem),linear-gradient(145deg,#fff,#fff0eb)!important;
+  border-color:#f2d8d1!important;
+}
+.home-page-main>.final-cta{background-color:#fff!important}
+.home-page-main .final-panel{
+  background:linear-gradient(135deg,#0c4d56 0%,#0b6267 56%,#10454e 100%)!important;
+  border-color:#0b6267!important;color:#fff!important;
+}
+.home-page-main .final-panel h2{color:#fff!important}
+.home-page-main .final-panel h2 em{color:#ffc0af!important}
+.home-page-main .final-panel>p{color:#e9f8f3!important}
+.home-page-main .final-panel a.btn.gold{background-color:#c84a3c!important;color:#fff!important;border-color:#c84a3c!important}

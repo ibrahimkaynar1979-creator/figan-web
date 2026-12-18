@@ -400,3 +400,17 @@
   outline:2px solid rgba(216,91,73,.5);
   outline-offset:3px;
 }
+
+/* Renk V2: petrol alt menü. Logoların orijinal görselleri korunur. */
+.footer{background-color:#fbfdfc!important}
+.panel{background-color:#0c4d56!important;border-color:#0b6267!important}
+.brandArea{border-color:rgba(233,248,243,.30)!important}
+.brandLink,.brandLine,.footerLink,.contactLink,.location,.contactLink strong,.copyright,.legalLinks a{color:#f4fcf9!important}
+.footerBrandLogo,.nariboLogo{background-color:#fff!important}
+.column h2,.nariboLabel{color:#ffc0af!important}
+.columnAccent,.nariboLabel::before,.nariboLabel::after{background-color:#ef6b58!important}
+.fiBullet,.contactIcon,.divider{color:#ffc0af!important}
+.divider span{background:linear-gradient(90deg,transparent,rgba(255,192,175,.72))!important}
+.divider span:last-child{background:linear-gradient(90deg,rgba(255,192,175,.72),transparent)!important}
+.legalLinks a:not(:last-child)::after{background-color:rgba(233,248,243,.40)!important}
+.footerLink:hover,.contactLink:hover,.legalLinks a:hover,.footerLink:hover .fiBullet,.contactLink:hover .contactIcon{color:#ffc0af!important}

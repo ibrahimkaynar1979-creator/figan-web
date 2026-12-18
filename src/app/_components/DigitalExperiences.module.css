@@ -362,3 +362,12 @@
 
 .leftCopy>a,.rightCopy>a,.centerLink a{background:#c84a3c;color:#fff}
 .leftCopy>a:hover,.rightCopy>a:hover,.centerLink a:hover{background:#b33d31;color:#fff}
+
+/* Renk V2: mint dijital deneyim, petrol yazı, mercan eylem. */
+.section,.stage{background-color:#e9f8f3!important}
+.topCopy h2,.leftCopy h3,.rightCopy h3{color:#102a35!important}
+.lead{color:#0b6267!important}
+.kicker{color:#b44536!important}
+.features i{background-color:#fff!important;color:#0b6267!important;border-color:#afdcd1!important}
+.leftCopy>a,.rightCopy>a,.centerLink a{background-color:#c84a3c!important;color:#fff!important}
+.leftCopy>a:hover,.rightCopy>a:hover,.centerLink a:hover{background-color:#af3e32!important;color:#fff!important}

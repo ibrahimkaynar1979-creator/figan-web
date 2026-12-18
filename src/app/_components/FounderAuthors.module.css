@@ -1436,3 +1436,20 @@
 
 .primaryCta{background:#c84a3c;color:#fff}
 .primaryCta:hover{background:#b33d31;color:#fff}
+
+/* Renk V2: kurucu yazar şeftali, yayın yolculuğu mint. */
+.section{background-color:#fff0eb!important;border-color:#f2d8d1!important}
+.founderPanel{background-color:#fffaf8!important;border-color:#f2d8d1!important}
+.founderCopy{background:radial-gradient(circle at 0 0,rgba(255,255,255,.96),transparent 44%),linear-gradient(90deg,#fff 0%,#fff0eb 100%)!important}
+.founderVisual{background-color:#0c4d56!important}
+.founderBenefits{background-color:#fffaf8!important;border-color:#f2d8d1!important}
+.eyebrow,.kicker,.collectionLine,.collectionLine span{color:#b44536!important}
+.founderCopy h2,.journeyHeader h2{color:#102a35!important}
+.founderCopy h2 em,.journeyHeader h2 em{color:#c84a3c!important}
+.primaryCta{background-color:#c84a3c!important;color:#fff!important}
+.primaryCta:hover{background-color:#af3e32!important;color:#fff!important}
+.benefit>span{background-color:#fff!important;color:#0b6267!important;border-color:#afdcd1!important}
+.journeyPanel{background:radial-gradient(circle at 92% 10%,rgba(11,98,103,.08),transparent 30%),radial-gradient(circle at 4% 94%,rgba(255,255,255,.70),transparent 34%),linear-gradient(145deg,#fff,#e9f8f3)!important}
+.journeyItem{background:radial-gradient(circle at 14% 8%,#fff,transparent 46%),linear-gradient(145deg,#fff,#edf9f5)!important;border-color:#ccebe4!important}
+.iconDisc{background:linear-gradient(145deg,#fff,#e9f8f3)!important;color:#0b6267!important;border-color:#afdcd1!important}
+.stepCopy span,.journeyFooter>span{color:#b44536!important}
