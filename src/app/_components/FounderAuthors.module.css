@@ -1514,3 +1514,12 @@
 .benefit small,.stepCopy small{font-family:var(--font-panel-ui),Arial,sans-serif!important;color:#53615b!important}
 .journeyPanel,.journeyItem{background:#f8f5ed!important;border-color:#d7d9c8!important}
 @media(max-width:760px){.shell{width:calc(100% - 28px)!important}.section{padding:16px 0!important}}
+
+/* V8 – matched to the approved founder-author typographic reference. */
+.founderCopy h2,.journeyHeader h2{
+ font-family:var(--font-editorial),Georgia,serif!important;font-weight:500!important;
+ font-size:clamp(35px,3vw,52px)!important;letter-spacing:-.035em!important;
+ line-height:1.06!important;
+}
+.founderCopy h2 em,.journeyHeader h2 em{font-family:var(--font-poetic),Georgia,serif!important;font-weight:400!important;font-style:italic!important;letter-spacing:-.025em!important}
+@media(max-width:760px){.founderCopy h2,.journeyHeader h2{font-size:clamp(32px,7.1vw,43px)!important}}

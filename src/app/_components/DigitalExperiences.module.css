@@ -425,3 +425,8 @@
 .leftCopy>a:hover,.rightCopy>a:hover,.centerLink a:hover{background:#123d34!important}
 .deviceCard span{color:#103b35!important;font-weight:700;font-family:var(--font-ui),Arial,sans-serif}
 @media(max-width:760px){.stage{width:calc(100% - 28px)!important}.section{padding:28px 0!important}}
+
+/* V8 – editorial display hierarchy. */
+.topCopy h2{font-family:var(--font-editorial),Georgia,serif!important;font-weight:500!important;font-style:normal!important;font-size:clamp(38px,3.65vw,60px)!important;line-height:1.05!important;letter-spacing:-.035em!important}
+.leftCopy h3,.rightCopy h3{font:500 clamp(29px,2.4vw,39px)/1.08 var(--font-editorial),Georgia,serif!important;letter-spacing:-.025em!important}
+@media(max-width:760px){.topCopy h2{font-size:36px!important}.leftCopy h3,.rightCopy h3{font-size:30px!important}}
