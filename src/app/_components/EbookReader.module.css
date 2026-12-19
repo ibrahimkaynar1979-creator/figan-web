@@ -1198,3 +1198,17 @@
 .dynamicCoverHero,.dynamicCoverHero img{max-height:48svh!important}
 .dynamicCoverButton{background:#185044;color:#fff;min-height:58px}
 @media(max-width:520px){.reader[data-reading="false"] .coverHero,.reader[data-reading="false"] .coverHero img,.dynamicCoverHero,.dynamicCoverHero img{max-height:46svh!important}.reader .progressMeta{font-size:12px!important}}
+
+/* Desktop cover: readable, compact title, metadata and brand; keep reading mode untouched. */
+.reader[data-theme="cream"]{--bg:#f6f3ea;--surface:#fffdf7;--text:#1e2923;--muted:#52675a;--line:#d8ddce;--accent:#246451;--accent-soft:#e7eee4}
+.reader[data-theme="dark"]{--accent:#d9bc82;--accent-soft:#263b33}
+.reader[data-reading="false"] .coverScreen .startButton{padding:12px 26px!important;gap:12px!important;font:600 18px/1.3 var(--font-ui),Arial,sans-serif!important;min-width:min(290px,100%)}
+.reader[data-reading="false"] .coverStats{margin:17px auto 0!important;gap:0!important;max-width:100%!important;grid-template-columns:repeat(3,auto)!important}
+.reader[data-reading="false"] .coverStats span{padding:0 16px!important;line-height:1.4!important;font:500 15px/1.4 var(--font-panel-ui),Arial,sans-serif!important;gap:7px!important;white-space:nowrap}
+.reader[data-reading="false"] .coverStats span+span{border-left:1px solid var(--line)}
+.reader[data-reading="false"] .coverStats b{font-weight:500!important}
+.reader[data-reading="false"] .coverReaderBrand{width:min(380px,90%)!important;margin:18px auto 0!important;padding:15px 0 0!important}
+.reader[data-reading="false"] .coverReaderBrand img{width:min(230px,70%)!important;max-height:58px!important;height:auto!important;object-fit:contain!important}
+.reader .sideNav button{font:500 15px/1.4 var(--font-panel-ui),Arial,sans-serif}
+.reader[data-reading="true"] .progressMeta{font-family:var(--font-panel-ui),Arial,sans-serif!important}
+@media(max-width:520px){.reader[data-reading="false"] .coverStats span{font-size:12px!important;padding:0 9px!important}.reader[data-reading="false"] .coverScreen .startButton{min-width:0;max-width:90%}.reader[data-reading="false"] .coverReaderBrand img{max-height:44px!important}}
