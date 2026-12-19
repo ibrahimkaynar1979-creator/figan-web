@@ -135,7 +135,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <a href="/"><span>⌂</span>Ana Sayfa</a>
           <a href="/#hizmetler"><span>▤</span>Hizmetler</a>
           <a href="/#yazarlar"><span>✒</span>Yazarlar</a>
-          <a href="/#ekosistem"><span>▱</span>Kitaplar</a>
+          <a href="/oku"><span>▱</span>Kitaplar</a>
           <a href="/#basvuru"><span>○</span>İletişim</a>
         </nav>
       </body>

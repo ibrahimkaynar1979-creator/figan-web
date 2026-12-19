@@ -18,6 +18,7 @@ const nav = [
   ["Yayın Alanlarımız", "/yayin-alanlarimiz"],
   ["Süreç", "#surec"],
   ["22 Ekosistemi", "#ekosistem"],
+  ["Dijital Kütüphane", "#dijital-kutuphane"],
   ["Yazar Dünyamız", "#yazarlar"],
   ["Yazar Sitesi", "#yazar-sitesi"],
   ["İletişim", "#basvuru"],
@@ -252,6 +253,38 @@ export default function Home() {
               <span className="v7-quick-copy"><strong>Fizikî Dağıtım</strong><small>Kitabınızı okura ulaştırın</small></span>
               <span className="v7-quick-arrow" aria-hidden="true">→</span>
             </a>
+          </div>
+        </section>
+
+        <section id="dijital-kutuphane" className="v9-library-entry" aria-labelledby="v9-library-title">
+          <header className="v9-library-intro">
+            <h2 id="v9-library-title">Dijital kütüphanemiz. <em>Okuyun, dinleyin.</em></h2>
+          </header>
+          <div className="v9-library-entry-grid">
+            <article className="v9-library-entry-card">
+              <img src="/bir_sifaci_png.png" alt="Bir Şifacının Kanadı kitap kapağı" loading="lazy" />
+              <div className="v9-library-entry-copy">
+                <p className="v9-library-label">E-KİTAP · 22 READER</p>
+                <h3>Kitabınızı açın.</h3>
+                <p>Bir Şifacının Kanadı · Figen Yavuz</p>
+                <div className="v9-library-actions">
+                  <a className="v9-library-button" href="/oku/bir-sifacinin-kanadi">Okumaya Başla <span aria-hidden="true">→</span></a>
+                  <a className="v9-library-textlink" href="/oku">E-kitap kütüphanesi →</a>
+                </div>
+              </div>
+            </article>
+            <article className="v9-library-entry-card v9-library-entry-audio">
+              <img src="/bir_sifaci_png.png" alt="Bir Şifacının Kanadı sesli kitap kapağı" loading="lazy" />
+              <div className="v9-library-entry-copy">
+                <p className="v9-library-label">SESLİ KİTAP · 22 AUDIO</p>
+                <h3>Kitabınızı dinleyin.</h3>
+                <p>Bir Şifacının Kanadı · Elif seslendirmesi</p>
+                <div className="v9-library-actions">
+                  <a className="v9-library-button" href="/dinle/bir-sifacinin-kanadi">Dinlemeye Başla <span aria-hidden="true">▶</span></a>
+                  <a className="v9-library-textlink" href="/dinle">Sesli kitap kütüphanesi →</a>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 

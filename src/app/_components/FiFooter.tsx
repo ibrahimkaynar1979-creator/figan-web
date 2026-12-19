@@ -16,6 +16,8 @@ const publishingLinks = [
 ] as const;
 
 const fiLinks = [
+  { label: "22 Reader · E-Kitaplar", href: "/oku" },
+  { label: "22 Audio · Sesli Kitaplar", href: "/dinle" },
   { label: "Nasıl Çalışıyoruz?", href: "/#surec" },
   { label: "Yazarlarımız", href: "/#yazarlar" },
   { label: "22 Yayınevi Hakkında", href: "/#hakkimizda" },

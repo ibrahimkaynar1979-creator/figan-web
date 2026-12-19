@@ -169,13 +169,19 @@ export async function getCurrentAudiobook(): Promise<CurrentAudiobookResult> {
 
 
 export async function getAudiobookCatalog(): Promise<AudiobookManifest[]> {
+  let catalog: AudiobookManifest[] = [];
   try {
     const response = await fetch(`${CATALOG_URL}?v=${Date.now()}`, { cache: "no-store" });
-    if (!response.ok) return [];
-    const data = (await response.json()) as unknown;
-    if (!Array.isArray(data)) return [];
-    return data.filter(isManifest);
+    if (response.ok) {
+      const data = (await response.json()) as unknown;
+      if (Array.isArray(data)) catalog = data.filter(isManifest).filter(book => /^[a-z0-9-]+$/.test(book.slug));
+    }
   } catch {
-    return [];
+    // The existing public audiobook remains available if the catalog is unavailable.
   }
+  if (!catalog.some(book => book.slug === DEFAULT_AUDIOBOOK.slug)) {
+    const book = await getAudiobookBySlug(DEFAULT_AUDIOBOOK.slug);
+    if (book) catalog.unshift(book);
+  }
+  return catalog;
 }

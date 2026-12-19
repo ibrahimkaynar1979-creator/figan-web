@@ -114,7 +114,7 @@ export default function FounderAuthors() {
               <div className={styles.journeyMeta}>
                 Editoryal <span>·</span> Tasarım <span>·</span> Dijital <span>·</span> Dağıtım
               </div>
-              <Link href="/surec" className={styles.journeyCta}>
+              <Link href="/#surec" className={styles.journeyCta}>
                 Süreci Keşfet <b>→</b>
               </Link>
             </header>

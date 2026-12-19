@@ -39,8 +39,8 @@ export default function Page() {
               </p>
               <div className="author-content-actions author-content-actions-stacked" aria-label="İbrahim Kaynar yayın içerikleri">
                 <a className="author-action-website" href="/yazar-sitesi"><span>↗</span><b>Web Sitesini İncele</b><i>→</i></a>
-                <a className="author-action-ebook" href="/e-kitap-yayini"><span>▤</span><b>E-Kitabını Oku</b><i>→</i></a>
-                <a className="author-action-audio" href="/sesli-kitap"><span>◉</span><b>Sesli Kitabını Dinle</b><i>→</i></a>
+                <a className="author-action-ebook" href="/oku/icimdeki-ibrahim"><span>▤</span><b>Okuma Önizlemesini Aç</b><i>→</i></a>
+                <a className="author-action-audio" href="/dinle"><span>◉</span><b>Sesli Kitap Kütüphanesi</b><i>→</i></a>
               </div>
             </div>
 
@@ -86,8 +86,8 @@ export default function Page() {
               </p>
               <div className="author-profile-book-actions">
                 <a href="/kitaplar/icimdeki-ibrahim">Kitabı İncele <b>→</b></a>
-                <a href="/e-kitap-yayini">E-Kitabını Oku <b>→</b></a>
-                <a href="/sesli-kitap">Sesli Kitabını Dinle <b>→</b></a>
+                <a href="/oku/icimdeki-ibrahim">Okuma Önizlemesini Aç <b>→</b></a>
+                <a href="/dinle">Sesli Kitap Kütüphanesi <b>→</b></a>
               </div>
             </div>
             <div className="author-profile-featured-visual">
@@ -130,8 +130,8 @@ export default function Page() {
                   </div>
                   <div className="author-profile-book-actions">
                     <a href="/kitaplar/icimdeki-ibrahim">Kitabı İncele <b>→</b></a>
-                    <a href="/e-kitap-yayini">E-Kitabını Oku <b>→</b></a>
-                    <a href="/sesli-kitap">Sesli Kitabını Dinle <b>→</b></a>
+                    <a href="/oku/icimdeki-ibrahim">Okuma Önizlemesini Aç <b>→</b></a>
+                    <a href="/dinle">Sesli Kitap Kütüphanesi <b>→</b></a>
                   </div>
                 </div>
               </article>
@@ -167,7 +167,7 @@ export default function Page() {
               <span><b>Durum</b> Hazırlanıyor</span>
               <span><b>Seslendiren</b> Yakında açıklanacak</span>
             </div>
-            <a className="btn primary" href="/sesli-kitap">Sesli Kitap Sürecini İncele <b>→</b></a>
+            <a className="btn primary" href="/dinle">Sesli Kitap Sürecini İncele <b>→</b></a>
           </div>
         </section>
       </main>

@@ -439,3 +439,7 @@
 .divider span{background:linear-gradient(90deg,transparent,rgba(223,187,130,.72))!important}
 .divider span:last-child{background:linear-gradient(90deg,rgba(223,187,130,.72),transparent)!important}
 @media(max-width:760px){.container{width:calc(100% - 28px)!important}}
+
+/* V9 editorial finishing. */
+.column h2{font-family:var(--font-editorial),Georgia,serif!important;font-size:27px!important;font-weight:600!important;letter-spacing:-.02em!important}
+.brandLine{font-family:var(--font-editorial),Georgia,serif!important;font-size:23px!important;font-weight:500!important;line-height:1.2!important}

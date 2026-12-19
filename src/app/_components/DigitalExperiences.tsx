@@ -58,9 +58,9 @@ export default function DigitalExperiences() {
           <div className={styles.features}>
             <div><i><FeatureIcon type="device" /></i><span>Her cihazda pürüzsüz okuma</span></div>
             <div><i><FeatureIcon type="moon" /></i><span>Gece modu ile rahat okuma</span></div>
-            <div><i><FeatureIcon type="bookmark" /></i><span>Kişisel kütüphane ve yer imleri</span></div>
+            <div><i><FeatureIcon type="bookmark" /></i><span>Bölüm seçimi ve okuma ayarları</span></div>
           </div>
-          <Link href="/oku/bir-sifacinin-kanadi">E-Kitapları Keşfet <b>→</b></Link>
+          <Link href="/oku">E-Kitapları Keşfet <b>→</b></Link>
         </div>
 
         <div className={styles.rightCopy}>
@@ -74,9 +74,9 @@ export default function DigitalExperiences() {
           <div className={styles.features}>
             <div><i><FeatureIcon type="headphones" /></i><span>Profesyonel seslendirme</span></div>
             <div><i><FeatureIcon type="play" /></i><span>Arka planda dinleme</span></div>
-            <div><i><FeatureIcon type="download" /></i><span>Çevrimdışı indir ve dinle</span></div>
+            <div><i><FeatureIcon type="play" /></i><span>Bölüm seçimi ve hız kontrolü</span></div>
           </div>
-          <Link href="/dinle/bir-sifacinin-kanadi">Sesli Kitapları Keşfet <b>→</b></Link>
+          <Link href="/dinle">Sesli Kitapları Keşfet <b>→</b></Link>
         </div>
 
         <div className={styles.centerLink}>

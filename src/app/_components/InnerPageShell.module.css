@@ -122,3 +122,16 @@
  .nav a{font-size:14px;line-height:1.4}
  .cta{font-size:13px;min-height:40px}
 }
+
+/* V9 – public navigation shares the emerald and ivory identity. */
+.header{background:rgba(255,253,247,.98);border-bottom:1px solid #ddd7ca}
+.headerInner{width:min(1600px,calc(100% - 64px));min-height:86px;gap:20px}
+.nav{gap:clamp(10px,1.4vw,22px);flex-wrap:wrap;align-items:center}
+.nav a{color:#103e35;font-size:15px;white-space:nowrap}
+.nav a:hover,.nav a.libraryNav{color:#185044}
+.nav a.libraryNav{font-weight:700}
+.cta{background:#185044;color:#fff;border-radius:12px;white-space:nowrap;min-height:44px;font-size:15px}
+.cta:hover{background:#103e35;color:#fff}
+.brand:focus-visible,.nav a:focus-visible,.cta:focus-visible{outline:3px solid #b99555}
+@media(max-width:1000px){.headerInner{grid-template-columns:1fr auto;gap:8px 12px;padding:10px 0;min-height:0}.nav{display:flex;grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:6px 0 4px;gap:17px}.cta{grid-column:2;grid-row:1;justify-self:end}.brand{justify-self:start}}
+@media(max-width:760px){.headerInner{width:calc(100% - 28px)}.nav a{font-size:14px}.cta{font-size:13px;min-height:40px}}
