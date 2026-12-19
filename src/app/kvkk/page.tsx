@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "KVKK Aydınlatma Metni", alternates: { canonical: "/kvkk" } };
 import PublishingReels from "../_components/PublishingReels";
 export default function KvkkPage(){
   return (

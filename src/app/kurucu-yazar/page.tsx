@@ -23,8 +23,7 @@ export const metadata: Metadata = {
   },
 };
 
-const whatsapp =
-  "https://wa.me/905532419397?text=Merhaba%2C%2022%20Yay%C4%B1nevi%20%C4%B0lk%2022%20Kurucu%20Yazar%20Stat%C3%BCs%C3%BC%20i%C3%A7in%20ba%C5%9Fvurmak%20istiyorum.";
+const applicationUrl = "/basvuru?tip=kurucu";
 
 export default function KurucuYazarPage() {
   return (
@@ -45,7 +44,7 @@ export default function KurucuYazarPage() {
                 kalıcı bir statüdür.
               </p>
               <div className="founder-author-hero-actions">
-                <a className="btn gold" href={whatsapp} target="_blank" rel="noreferrer">
+                <a className="btn gold" href={applicationUrl}>
                   İlk 22 Kurucu Yazar İçin Başvur <b>→</b>
                 </a>
                 <a className="founder-author-text-link" href="#detaylar">
@@ -190,7 +189,7 @@ export default function KurucuYazarPage() {
               <p className="eyebrow light"><span /> İLK 22 KURUCU YAZAR</p>
               <h2>Dosyanız hazırsa,<br /><em>kuruluş hikâyesinde yerinizi alın.</em></h2>
               <p>Kurucu Yazar Statüsü için eserinizi ve yayın hedefinizi birlikte değerlendirelim.</p>
-              <a className="btn gold" href={whatsapp} target="_blank" rel="noreferrer">
+              <a className="btn gold" href={applicationUrl}>
                 Kurucu Yazar Başvurusu Yap <b>→</b>
               </a>
             </div>

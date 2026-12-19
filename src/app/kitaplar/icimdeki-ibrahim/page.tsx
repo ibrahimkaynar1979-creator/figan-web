@@ -30,7 +30,7 @@ export default function Page(){
       <div className="container seo-book-grid">
         <div className="seo-book-cover">
           <Image
-            src="/icimdeki-ibrahim.webp"
+            src="/icimdeki-ibrahim-mockup.png"
             alt="İçimdeki İbrahim kitap kapağı"
             width={900}
             height={1100}

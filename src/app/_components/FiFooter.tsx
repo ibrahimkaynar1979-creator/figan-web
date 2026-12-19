@@ -22,6 +22,7 @@ const fiLinks = [
   { label: "Yazarlarımız", href: "/#yazarlar" },
   { label: "22 Yayınevi Hakkında", href: "/#hakkimizda" },
   { label: "Yayın Alanlarımız", href: "/yayin-alanlarimiz" },
+  { label: "Yayın Başvurusu", href: "/basvuru" },
   { label: "İlk 22’ye Başvur", href: "/kurucu-yazar" },
 ] as const;
 
@@ -95,13 +96,7 @@ export default function FiFooter() {
             <div className={styles.naribo}>
               <span className={styles.nariboLabel}>Tasarım ve Yazılım</span>
               <div className={styles.nariboLink}>
-                <img
-                  src="/naribo-creative-agency.png"
-                  alt="Naribo Creative Agency"
-                  className={styles.nariboLogo}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <span className={styles.nariboWordmark}>Naribo <small>Creative Agency</small></span>
               </div>
             </div>
 

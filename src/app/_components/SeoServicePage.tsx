@@ -71,11 +71,14 @@ export default function SeoServicePage({
 }: ServicePageProps){
   const whatsapp = "https://wa.me/905532419397?text=Merhaba%2C%2022%20Yay%C4%B1nevi%20hizmetleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.";
 
+  const demo = eyebrow === "E-KİTAP YAYINI" ? {href:"/oku", label:"22 Reader’ı deneyin"} : eyebrow === "SESLİ KİTAP" ? {href:"/dinle", label:"22 Audio’yu deneyin"} : eyebrow === "YAZAR SİTESİ" ? {href:"/yazarlar/figen-yavuz", label:"Yazar sitesi örneğini görün"} : null;
+  const schema = {"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(item=>({"@type":"Question",name:item.q,acceptedAnswer:{"@type":"Answer",text:item.a}}))};
   return (
     <InnerPageShell>
     <main className={`seo-service-page${editorialLayout ? " seo-service-editorial" : ""}${premiumReference ? " seo-service-premium-reference" : ""}`}>
       
 
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}} />
       <section className="seo-service-hero">
         <div className="container seo-service-grid">
           <div className="seo-service-copy">
@@ -83,7 +86,7 @@ export default function SeoServicePage({
             <p className="eyebrow"><span/>{eyebrow}</p>
             <h1>{premiumReference && heroAccent && title.endsWith(heroAccent) ? <>{title.slice(0, -heroAccent.length)}<em>{heroAccent}</em></> : title}</h1>
             <p className="seo-service-lead">{lead}</p>
-            <a className="btn primary" href={whatsapp} target="_blank" rel="noreferrer">Bilgi Alın <b>→</b></a>
+            <div className="v11-cta-row"><a className="btn primary" href="/basvuru">Yayın Başvurusu <b>→</b></a><a className="v11-button v11-secondary" href={whatsapp} target="_blank" rel="noreferrer">Bilgi Alın ↗</a>{demo && <a className="v11-button v11-secondary" href={demo.href}>{demo.label} →</a>}</div>
           </div>
           <div className="seo-service-visual"><Image src={image} alt="" width={1200} height={900} priority sizes="(max-width: 760px) calc(100vw - 16px), 46vw"/></div>
         </div>
@@ -320,7 +323,7 @@ export default function SeoServicePage({
           <p className="eyebrow light"><span/>YAYIN YOLCULUĞU</p>
           <h2>Dosyanız hazırsa,<br/><em>birlikte başlayalım.</em></h2>
           <p>İhtiyacınızı birlikte netleştirelim; size uygun yayın yolunu planlayalım.</p>
-          <a className="btn gold" href="/kurucu-yazar">İlk 22 Kurucu Yazar Başvurusu <b>→</b></a>
+          <div className="v11-cta-row"><a className="btn gold" href="/basvuru">Yayın Başvurusu Yap <b>→</b></a><a className="v11-light-link" href="/kurucu-yazar">İlk 22 Kurucu Yazar Statüsü →</a></div>
         </div>
       </section>
     </main>

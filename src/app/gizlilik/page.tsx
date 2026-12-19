@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Gizlilik Politikası", alternates: { canonical: "/gizlilik" } };
 import PublishingReels from "../_components/PublishingReels";
 export default function GizlilikPage(){
   return (

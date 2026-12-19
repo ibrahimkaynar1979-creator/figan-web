@@ -20,7 +20,7 @@ export default async function Page() {
     },
     {
       slug: "icimdeki-ibrahim", title: "İçimdeki İbrahim",
-      author: "İbrahim Kaynar", coverUrl: "/icimdeki-ibrahim.webp",
+      author: "İbrahim Kaynar", coverUrl: "/icimdeki-ibrahim-mockup.png",
       href: "/oku/icimdeki-ibrahim", format: "OKUMA ÖNİZLEMESİ",
       action: "Önizlemeyi Aç", detailHref: "/kitaplar/icimdeki-ibrahim",
     },

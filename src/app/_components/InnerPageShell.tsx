@@ -20,7 +20,7 @@ export default function InnerPageShell({ children }: { children: ReactNode }) {
             <a href="/#yazarlar">Yazarlar</a>
             <a href="/oku" className={styles.libraryNav}>22 Reader</a>
             <a href="/dinle" className={styles.libraryNav}>22 Audio</a>
-            <a href="/#basvuru">İletişim</a>
+            <a href="/basvuru">Başvuru</a>
           </nav>
 
           <a href="/kurucu-yazar" className={styles.cta}>İlk 22’ye Başvur</a>

@@ -26,6 +26,16 @@ export default function Page(){
       editorialLayout
       premiumReference
       eyebrow="E-KİTAP YAYINI"
+      scopeTitle="Bir metinden,"
+      scopeAccent="her ekrana uygun bir kitaba."
+      scopeStepTitles={["Dosya Kontrolü","EPUB Dönüşümü","Kapak & Metadata","Okuma Kontrolleri"]}
+      audienceTitle="Eserini her ekranda"
+      audienceAccent="okunabilir kılmak isteyenler için."
+      audienceIntro="Eserini e-kitap biçiminde yayımlamak ve farklı cihazlarda konforlu bir okuma deneyimi oluşturmak isteyen yazarlar için."
+      noteTitle="Dijital okuma, yalnızca PDF değildir."
+      noteText="Yeniden akışkan EPUB formatı farklı ekranlarda metnin kullanıcıya uyum sağlamasına yardımcı olur. Bölüm yapısı, kapak ve yayın bilgileri birlikte hazırlanır."
+      processStepTitles={["Kaynak dosya analizi","EPUB yapısının hazırlanması","Metadata ve navigasyon","Cihaz kontrolleri"]}
+      outputTitles={["EPUB dosyası","Kapak ve metadata","Dağıtıma hazır dosya"]}
       title="E-kitabınız, yalnızca PDF olmasın. Her ekranda doğru görünsün."
       lead="Eserinizi dijital okuma standartlarına göre hazırlıyor; EPUB yapısı, kapak, metadata ve cihaz uyumluluğunu birlikte ele alarak platformlara yüklemeye hazır bir yayın paketine dönüştürüyoruz."
       image="/figan-hizmet-e-kitap.webp"

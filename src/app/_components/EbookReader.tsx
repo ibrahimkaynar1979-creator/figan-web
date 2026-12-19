@@ -142,7 +142,7 @@ export default function EbookReader() {
           <Image src="/22_yayinevi_logo_1.png" alt="22 Yayınevi" width={360} height={236} priority />
         </a>
         <div className={styles.cover}>
-          <Image src="/icimdeki-ibrahim.webp" alt="İçimdeki İbrahim kitap kapağı" width={320} height={440} priority />
+          <Image src="/icimdeki-ibrahim-mockup.png" alt="İçimdeki İbrahim kitap kapağı" width={320} height={440} priority />
         </div>
         <h2>İçimdeki İbrahim</h2>
         <p>İbrahim Kaynar</p>

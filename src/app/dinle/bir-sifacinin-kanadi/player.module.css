@@ -678,3 +678,24 @@
 .previewEmbed .chapterStrip span{font-size:7px}
 .previewEmbed .chapterStrip strong{font-size:10px}
 .previewEmbed .chapterStrip button{font-size:7px}
+
+/* V11: 22 Audio / zümrüt ve fildişi. Oynatma mantığı değişmez. */
+.page{--bg:#e9e7dc;--surface:#fffdf7;--text:#162f29;--muted:#49645a;--line:#d9ded2;--accent:#185044}
+.stage{max-width:1180px;background:var(--surface)}
+.topbar{background:#fffdf7;border-bottom-color:#d9ded2}
+.content{background:radial-gradient(circle at 50% 20%,#fff 0,transparent 50%),linear-gradient(180deg,#fffdf7,#f4f1e7)}
+.menuButton{border-color:#d9ded2;color:#103e35}
+.listeningLabel span,.nowPlaying>span,.nowPlaying p,.bookMeta,.timeRow{color:#185044}
+.range{background:linear-gradient(90deg,#246451 var(--progress),#d9ded2 var(--progress))}
+.range::-webkit-slider-thumb{background:#185044;border-color:#dfbb82}
+.range::-moz-range-thumb{background:#185044;border-color:#f8f4ec}
+.nowPlaying h2{white-space:normal;overflow:visible;text-overflow:clip;font-size:clamp(19px,2vw,24px);line-height:1.14}
+@media(min-width:900px){.content{padding-inline:clamp(24px,10vw,150px)}}
+@media(max-height:760px){.coverHero{max-width:50%;width:min(190px,30vh)}}
+
+.seekButton,.seekButton small,.tools b,.chapterNo,.chapterPlay{color:#185044}
+.seekButton svg,.tools svg{stroke:#185044}
+.play{background:radial-gradient(circle at 34% 24%,#327461,#103e35 60%,#0a2b23);color:#f9e6b8;border:2px solid #c5a061;box-shadow:0 10px 24px #103e3533}
+.play svg{fill:#f9e6b8;stroke:#f9e6b8}.play::after{box-shadow:inset 0 0 0 1px #dfbb8280}
+.chapterPlay{border-color:#b7c5b8}.chapterList button:hover,.chapterList .activeChapter{background:#e4ede5}.chapterText small,.drawerBook small{color:#49645a;font-size:12px}
+.chapterStrip strong{font-size:16px;line-height:1.2}.chapterStrip span{font-size:12px}.tools button,.tools a{font-size:13px}

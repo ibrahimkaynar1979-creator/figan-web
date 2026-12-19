@@ -38,9 +38,9 @@ export default function Page() {
                 edebiyatın izinde kişisel bir yolculuk kuruyor.
               </p>
               <div className="author-content-actions author-content-actions-stacked" aria-label="İbrahim Kaynar yayın içerikleri">
-                <a className="author-action-website" href="/yazar-sitesi"><span>↗</span><b>Web Sitesini İncele</b><i>→</i></a>
+                <a className="author-action-website" href="#ibrahim-hakkinda"><span>↗</span><b>Yazarı Tanıyın</b><i>→</i></a>
                 <a className="author-action-ebook" href="/oku/icimdeki-ibrahim"><span>▤</span><b>Okuma Önizlemesini Aç</b><i>→</i></a>
-                <a className="author-action-audio" href="/dinle"><span>◉</span><b>Sesli Kitap Kütüphanesi</b><i>→</i></a>
+                <a className="author-action-audio" href="#ibrahim-sesli"><span>◉</span><b>Sesli Kitap Durumu</b><i>→</i></a>
               </div>
             </div>
 
@@ -57,7 +57,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="author-profile-section">
+        <section id="ibrahim-hakkinda" className="author-profile-section">
           <div className="container author-profile-standard-card">
             <p className="eyebrow"><span />YAZAR HAKKINDA</p>
             <h2>Edebiyatın izinde,<br /><em>kişisel bir arayış.</em></h2>
@@ -155,7 +155,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="author-profile-section author-profile-last-section">
+        <section id="ibrahim-sesli" className="author-profile-section author-profile-last-section">
           <div className="container author-profile-standard-card author-profile-audio-card">
             <p className="eyebrow"><span />SESLİ KİTAP</p>
             <h2>Metin başka bir sesle,<br /><em>yeni bir hayata kavuşur.</em></h2>
@@ -167,7 +167,7 @@ export default function Page() {
               <span><b>Durum</b> Hazırlanıyor</span>
               <span><b>Seslendiren</b> Yakında açıklanacak</span>
             </div>
-            <a className="btn primary" href="/dinle">Sesli Kitap Sürecini İncele <b>→</b></a>
+            <a className="btn primary" href="/sesli-kitap">Sesli Kitap Sürecini İncele <b>→</b></a>
           </div>
         </section>
       </main>

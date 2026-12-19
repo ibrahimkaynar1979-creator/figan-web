@@ -15,11 +15,11 @@ import { BRAND_ASSETS } from "../lib/brandAssets";
 const nav = [
   ["Ana Sayfa", "#top"],
   ["Hizmetler", "#hizmetler"],
-  ["Yayın Alanlarımız", "/yayin-alanlarimiz"],
+  ["Yayın Alanları", "/yayin-alanlarimiz"],
   ["Süreç", "#surec"],
   ["22 Ekosistemi", "#ekosistem"],
-  ["Dijital Kütüphane", "#dijital-kutuphane"],
-  ["Yazar Dünyamız", "#yazarlar"],
+  ["Kütüphane", "#dijital-kutuphane"],
+  ["Yazarlarımız", "#yazarlar"],
   ["Yazar Sitesi", "#yazar-sitesi"],
   ["İletişim", "#basvuru"],
 ] as const;
@@ -76,12 +76,15 @@ const services = [
 ];
 
 const process = [
-  ["01","Başvuru ve Değerlendirme","Dosyanızı ve yayın hedefinizi birlikte değerlendiriyoruz."],
-  ["02","Editörlük","Metni yayın standardına hazırlıyoruz."],
-  ["03","Kapak ve Tasarım","Eserin görsel yayın kimliğini oluşturuyoruz."],
-  ["04","Dijital Yayın","E-kitap ve sesli kitabı yayına hazırlıyoruz."],
-  ["05","Yazar Dünyası","Site, dağıtım ve görünürlüğü tek yapıda birleştiriyoruz."],
-  ["06","Basım ve Fizikî Dağıtım","Bandrollü baskı ve uygun satış kanallarını planlıyoruz."],
+  ["01","Editörlük & Redaksiyon","Dosyanızı değerlendirir, metni yayına hazırlarız."],
+  ["02","Mizanpaj & İç Tasarım","Sayfa düzenini profesyonelleştiririz."],
+  ["03","Kapak Tasarımı","Eserin görsel kimliğini oluştururuz."],
+  ["04","E-Kitap","EPUB dosyasını ve dijital okuma yapısını hazırlarız."],
+  ["05","Sesli Kitap","Metni sesli yayın formatına dönüştürürüz."],
+  ["06","Yazar Sitesi","Yazarın kalıcı dijital alanını kurarız."],
+  ["07","Reader / Audio","Okuma ve dinleme deneyimini hazırlarız."],
+  ["08","Dijital Dağıtım","Uygun dijital yayın kanallarını planlarız."],
+  ["09","Basım & Fizikî Dağıtım","Bandrollü basım ve fizikî dağıtım sürecini planlarız."],
 ] as const;
 
 type AuthorCard = {
@@ -98,7 +101,7 @@ const authors: readonly AuthorCard[] = [
   {
     name:"Figen Yavuz",
     kicker:"22 YAYINEVİ YAZARI",
-    description:"“Arayışın Yolculuğu” ile insanın kendine, hayata ve varoluşa dair içsel yolculuğuna eşlik eden bir eser.",
+    description:"“Bir Şifacının Kanadı” ile insanın kendine, hayata ve varoluşa dair içsel yolculuğuna eşlik eden bir eser.",
     image:"/bir_sifaci_png.png",
     initials:"FY",
     href:"/yazarlar/figen-yavuz",
@@ -108,7 +111,7 @@ const authors: readonly AuthorCard[] = [
     name:"İbrahim Kaynar",
     kicker:"22 YAYINEVİ YAZARI",
     description:"“İçimdeki İbrahim – Âsaf Hâlet Çelebi’yi Ararken” ile şiir, hafıza ve edebiyatın izinde kişisel bir yolculuk.",
-    image:"/figan-hizmet-basili-kitap-yayini.webp",
+    image:"/icimdeki-ibrahim-mockup.png",
     initials:"İK",
     href:"/yazarlar/ibrahim-kaynar",
     published:true,
@@ -190,12 +193,12 @@ export default function Home() {
         <section className="v5-hero" aria-label="22 Yayınevi 360 derece yayıncılık ekosistemi">
           <div className="v5-hero-panel">
             <div className="v5-hero-copy">
-              <p className="v5-hero-kicker">TÜRKİYE’NİN İLK VE TEK · 360° YAYINCILIK EKOSİSTEMİ</p>
+              <p className="v5-hero-kicker">360° YAYINCILIK EKOSİSTEMİ</p>
               <h1>Bir yazar için her şey.<span>Tek çatı altında.</span></h1>
               <p className="v5-hero-lead">Basılı kitap, e-kitap, sesli kitap ve yazar siteleri.</p>
               <p className="v5-hero-description">Kitabınızı, sesinizi, dijital dünyanızı ve dağıtımınızı tek bir yayın ekosisteminde birleştiriyoruz.</p>
               <div className="v5-hero-actions">
-                <a href="/kurucu-yazar" className="v5-hero-primary">Yayın Yolculuğunu Başlat <b aria-hidden="true">→</b></a>
+                <a href="/basvuru" className="v5-hero-primary">Yayın Yolculuğunu Başlat <b aria-hidden="true">→</b></a>
                 <a href="#ekosistem" className="v5-hero-secondary">Ekosistemi Keşfet <b aria-hidden="true">↓</b></a>
               </div>
             </div>
@@ -447,7 +450,7 @@ export default function Home() {
                 ))}
               </div>
 
-              <a href="/kurucu-yazar" className="journey-card-cta journey-card-cta-light">
+              <a href="/basvuru" className="journey-card-cta journey-card-cta-light">
                 <span>Yayın Yolculuğunu Başlat</span><b>→</b>
               </a>
             </article>
@@ -496,15 +499,22 @@ export default function Home() {
               <p>22 Yayınevi; editoryal hazırlıktan basılı ve dijital yayına, sesli kitaptan yazarın kendi dijital alanına kadar birbirini tamamlayan bir yayın dünyası kurar.</p>
             </div>
 
-            <div className="about-listen-audio">
+            <a className="about-listen-audio v11-listen-link" href="/dinle">
               <span className="about-listen-mark">22</span>
               <div>
-                <small>22’Yİ DİNLEYİN</small>
-                <strong>Yayın dünyamızı sesimizden keşfedin.</strong>
-                <p>22 Yayınevi’nin yaklaşımını ve yayıncılık vizyonunu kısa sesli anlatımla dinleyin.</p>
+                <small>22 AUDIO</small>
+                <strong>Kitapları dinleyerek keşfedin.</strong>
+                <p>Sesli kitap kütüphanesini açın ve yayınlanan eserleri dinleyin.</p>
               </div>
-              <span className="about-listen-play" aria-hidden="true">▶</span>
-            </div>
+              <span className="about-listen-play" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section className="v11-faq" id="sorular" aria-labelledby="v11-faq-title">
+          <div className="container">
+            <h2 id="v11-faq-title">Sık sorulan <em>sorular.</em></h2>
+            <div className="v11-faq-grid">{faqs.map(({q,a})=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
           </div>
         </section>
 
@@ -513,7 +523,7 @@ export default function Home() {
             <p className="eyebrow light"><span/>İLK 22 KURUCU YAZAR</p>
             <h2>Bir kitabınız varsa,<br/><em>ona ait dünyayı birlikte kuralım.</em></h2>
             <p>Dosyanızı paylaşın; yayın yolculuğunuzu birlikte planlayalım.</p>
-            <a className="btn gold" href="/kurucu-yazar">İlk 22 Kurucu Yazar Başvurusu <b>→</b></a>
+            <div className="v11-cta-row"><a className="btn gold" href="/basvuru">Yayın Başvurusu Yap <b>→</b></a><a className="v11-light-link" href="/kurucu-yazar">İlk 22 Kurucu Yazar Statüsünü İncele →</a></div>
           </div>
         </section>
       </main>

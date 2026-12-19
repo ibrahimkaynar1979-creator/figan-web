@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Kullanım Koşulları", alternates: { canonical: "/kullanim-kosullari" } };
 import PublishingReels from "../_components/PublishingReels";
 export default function KullanimKosullariPage(){
   return (

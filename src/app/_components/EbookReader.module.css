@@ -1187,3 +1187,14 @@
     font-size:16px;
   }
 }
+
+/* V11: duruma ve seçilen okuma temasına saygılı okuma alanı. */
+.reader footer.progressArea{background:var(--surface)!important;color:var(--text)!important;padding:10px 0!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;height:auto!important;max-height:none!important;width:100%!important;margin-top:auto!important}
+.reader .progressMeta{color:var(--muted)!important;font-size:14px!important;line-height:1.4!important}
+.reader .progressArea input{accent-color:var(--accent)}
+.reader[data-theme="light"]{--accent:#246451;--accent-soft:#e5ede5}
+.reader[data-reading="false"] .coverHero,.reader[data-reading="false"] .coverHero img{max-height:48svh!important;object-fit:contain}
+.reader[data-reading="false"] .coverScreen .startButton{min-height:54px!important;margin-top:16px!important;background:#185044!important;color:#fff!important}
+.dynamicCoverHero,.dynamicCoverHero img{max-height:48svh!important}
+.dynamicCoverButton{background:#185044;color:#fff;min-height:58px}
+@media(max-width:520px){.reader[data-reading="false"] .coverHero,.reader[data-reading="false"] .coverHero img,.dynamicCoverHero,.dynamicCoverHero img{max-height:46svh!important}.reader .progressMeta{font-size:12px!important}}

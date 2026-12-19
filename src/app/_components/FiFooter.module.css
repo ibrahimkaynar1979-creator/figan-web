@@ -443,3 +443,5 @@
 /* V9 editorial finishing. */
 .column h2{font-family:var(--font-editorial),Georgia,serif!important;font-size:27px!important;font-weight:600!important;letter-spacing:-.02em!important}
 .brandLine{font-family:var(--font-editorial),Georgia,serif!important;font-size:23px!important;font-weight:500!important;line-height:1.2!important}
+
+.nariboWordmark{display:block;color:#fffaf0;font:600 26px/1.1 var(--font-editorial),Georgia,serif;letter-spacing:.015em;text-align:center}.nariboWordmark small{display:block;color:#dfbb82;font:600 12px/1.5 var(--font-panel-ui),Arial,sans-serif;letter-spacing:.09em}
