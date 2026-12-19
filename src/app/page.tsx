@@ -199,7 +199,7 @@ export default function Home() {
               </div>
             </div>
             <picture className="v5-hero-picture">
-              <img src="/v6/bordo-hero.webp" alt="Basılı kitaplar, e-kitap okuyucu ve sesli kitap deneyimi" fetchPriority="high" decoding="async" />
+              <img src="/v7/emerald-hero.webp" alt="Basılı kitaplar, e-kitap okuyucu ve sesli kitap deneyimi" fetchPriority="high" decoding="async" />
             </picture>
           </div>
           <div className="v5-quick-band" aria-label="22 Yayınevi yayın hizmetleri">
@@ -207,43 +207,50 @@ export default function Home() {
               <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
               </span>
-              <span>Yazar Sitesi</span>
+              <span className="v7-quick-copy"><strong>Yazar Sitesi</strong><small>Kişisel yazar sayfanız</small></span>
+              <span className="v7-quick-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/e-kitap-yayini" className="v5-quick-item">
               <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M9 6h6M10 18h4"/></svg>
               </span>
-              <span>E-Kitap</span>
+              <span className="v7-quick-copy"><strong>E-Kitap</strong><small>Dijital kitap yayını</small></span>
+              <span className="v7-quick-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/sesli-kitap" className="v5-quick-item">
               <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><path d="M5 12h2a2 2 0 0 1 2 2v5H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2ZM19 12h-2a2 2 0 0 0-2 2v5h3a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/></svg>
               </span>
-              <span>Sesli Kitap</span>
+              <span className="v7-quick-copy"><strong>Sesli Kitap</strong><small>Kitabınızı dinletin</small></span>
+              <span className="v7-quick-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/dijital-dagitim" className="v5-quick-item">
               <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7.5 10 10M17 7.5 14 10M7 16.5 10 14M17 16.5 14 14"/></svg>
               </span>
-              <span>Dijital Dağıtım</span>
+              <span className="v7-quick-copy"><strong>Dijital Dağıtım</strong><small>Dijital platformlar</small></span>
+              <span className="v7-quick-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/yabanci-dil-ceviri" className="v5-quick-item">
               <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.2 2.4 3.4 5.4 3.4 9S14.2 18.6 12 21M12 3C9.8 5.4 8.6 8.4 8.6 12S9.8 18.6 12 21"/></svg>
               </span>
-              <span>Çeviri</span>
+              <span className="v7-quick-copy"><strong>Çeviri</strong><small>Eserinizi dünyaya açın</small></span>
+              <span className="v7-quick-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/basili-kitap-yayini" className="v5-quick-item">
               <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M4 5.5c3.1-.8 5.7-.3 8 1.4v12c-2.3-1.7-4.9-2.2-8-1.4v-12ZM20 5.5c-3.1-.8-5.7-.3-8 1.4v12c2.3-1.7 4.9-2.2 8-1.4v-12Z"/></svg>
               </span>
-              <span>Basılı Kitap</span>
+              <span className="v7-quick-copy"><strong>Basılı Kitap</strong><small>Nitelikli basım</small></span>
+              <span className="v7-quick-arrow" aria-hidden="true">→</span>
             </a>
             <a href="/basili-kitap-yayini" className="v5-quick-item">
               <span className="v5-quick-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
               </span>
-              <span>Fizikî Dağıtım</span>
+              <span className="v7-quick-copy"><strong>Fizikî Dağıtım</strong><small>Kitabınızı okura ulaştırın</small></span>
+              <span className="v7-quick-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </section>
@@ -263,14 +270,12 @@ export default function Home() {
                   <a className="v5-service-link" href={service.href}>
                     <div className="v5-service-photo">
                       <img src={service.image} alt="" loading="lazy" decoding="async" />
+                      <h3 className="v7-service-title">{service.title}</h3>
                     </div>
 
                     <div className="v5-service-content">
                       
-                      <div className="v5-service-title-row">
-                        <h3>{service.title}</h3>
-                        
-                      </div>
+                      
                       <ul className="v5-service-traits" aria-label={`${service.title} özellikleri`}>
                         {service.traits.map((trait) => <li key={trait}>{trait}</li>)}
                       </ul>
