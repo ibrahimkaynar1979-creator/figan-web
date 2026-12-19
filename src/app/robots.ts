@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/panel/", "/api/"],
     },
     sitemap: "https://www.22yayinevi.com/sitemap.xml",
     host: "https://www.22yayinevi.com",

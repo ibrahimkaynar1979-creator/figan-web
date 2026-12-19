@@ -1,37 +1,12 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Cormorant_Garamond, Inter, Manrope } from "next/font/google";
+import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/bodoni-moda";
+import "@fontsource-variable/bodoni-moda/wght-italic.css";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import "./yavuz-v5.css";
 import "./v11-public.css";
-
-const editorial = Cormorant_Garamond({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-editorial",
-  weight: ["500", "600"],
-  display: "swap",
-});
-
-const poetic = Bodoni_Moda({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-poetic",
-  style: ["normal", "italic"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
-const ui = Manrope({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-ui",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const panelUi = Inter({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-panel-ui",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -126,7 +101,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="tr" className={`${editorial.variable} ${poetic.variable} ${ui.variable} ${panelUi.variable}`}>
+    <html lang="tr">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />

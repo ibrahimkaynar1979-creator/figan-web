@@ -9,7 +9,7 @@ export default function KvkkPage(){
         <a className="legal-back" href="/">← Ana sayfaya dön</a>
         <h1>KVKK Aydınlatma</h1>
         <p>Bu metin, 22 Yayınevi web sitesi üzerinden bizimle iletişime geçen kişilere yönelik genel kişisel veri işleme bilgilendirmesidir.</p>
-        <h2>İşlenebilecek veriler</h2>
+        <h2>Çevrim içi yayın başvurusu</h2><p>Yayın başvuru formundaki iletişim bilgileriniz, eser bilgileri ve eklediğiniz dosya, yalnızca gönder düğmesine bastığınızda başvuru değerlendirmesi ve sizinle iletişim kurulması amacıyla kaydedilir. Eser dosyaları herkese açık değildir; yetkili yayınevi yönetimi tarafından erişilebilir. Başvurunuzun durumu, dosyanız veya silme talebiniz için info@22yayinevi.com adresinden iletişim kurabilirsiniz.</p><h2>İşlenebilecek veriler</h2>
         <p>Ad-soyad, telefon, e-posta, mesaj içeriği, gönderilen eser veya dosyalara ilişkin bilgiler ve iletişim sürecinde tarafınızca paylaşılan diğer veriler işlenebilir.</p>
         <h2>İşleme amaçları</h2>
         <p>Verileriniz; başvuruların değerlendirilmesi, yayıncılık hizmetlerinin planlanması, talep ve sorulara yanıt verilmesi, iletişim süreçlerinin yürütülmesi ve gerekli kayıtların tutulması amaçlarıyla kullanılabilir.</p>

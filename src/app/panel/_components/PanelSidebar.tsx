@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 import styles from "./PanelSidebar.module.css";
 import { BRAND_ASSETS } from "../../../lib/brandAssets";
 
-type IconName = "projects"|"new"|"authors"|"audio"|"production"|"distribution"|"analytics"|"reader";
+type IconName = "projects"|"new"|"authors"|"audio"|"production"|"distribution"|"analytics"|"reader"|"applications";
 
 type Props = {
   active?: IconName;
@@ -14,6 +14,7 @@ type Props = {
 
 function Icon({ name }: { name: IconName }) {
   const common = { width: 19, height: 19, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (name === "applications") return <svg {...common}><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>;
   if (name === "projects") return <svg {...common}><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8.5h9M7.5 12h9M7.5 15.5h5.5"/></svg>;
   if (name === "new") return <svg {...common}><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>;
   if (name === "authors") return <svg {...common}><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20c.7-4 3-6 6.5-6s5.8 2 6.5 6"/></svg>;
@@ -58,6 +59,7 @@ export default function PanelSidebar({ active="projects", footer }: Props) {
 
       <nav aria-label="Publishing OS menüsü">
         <span className={styles.group}>YAYIN MERKEZİ</span>
+        <Item href="/panel/basvurular" icon="applications" label="Yayın Başvuruları" active={active==="applications"} />
         <Item href="/panel/reader" icon="projects" label="Yayın Projeleri" active={active==="projects"} />
         <Item href="/panel/reader/yeni" icon="new" label="Yeni Yayın Projesi" active={active==="new"} />
         <Item href="/panel/yazarlar" icon="authors" label="Yazarlar" active={active==="authors"} />

@@ -9,7 +9,7 @@ export default function GizlilikPage(){
         <a className="legal-back" href="/">← Ana sayfaya dön</a>
         <h1>Gizlilik Politikası</h1>
         <p>Bu sayfa, 22 Yayınevi web sitesini ziyaret ettiğinizde paylaştığınız bilgilerin hangi amaçlarla kullanılabileceğine ilişkin genel bilgilendirmeyi içerir.</p>
-        <h2>İletişim bilgileri</h2>
+        <h2>Çevrim içi yayın başvurusu</h2><p>Yayın başvuru formundaki iletişim bilgileriniz, eser bilgileri ve eklediğiniz dosya, yalnızca gönder düğmesine bastığınızda başvuru değerlendirmesi ve sizinle iletişim kurulması amacıyla kaydedilir. Eser dosyaları herkese açık değildir; yetkili yayınevi yönetimi tarafından erişilebilir. Başvurunuzun durumu, dosyanız veya silme talebiniz için info@22yayinevi.com adresinden iletişim kurabilirsiniz.</p><h2>İletişim bilgileri</h2>
         <p>WhatsApp, telefon veya e-posta üzerinden bizimle iletişime geçtiğinizde paylaştığınız ad, iletişim bilgisi, dosya ve mesaj içeriği yalnızca talebinizi değerlendirmek, size dönüş yapmak ve yayıncılık hizmetleri hakkında iletişim kurmak amacıyla kullanılabilir.</p>
         <h2>Teknik veriler</h2>
         <p>Web sitesi performansı, güvenliği ve kullanım deneyimini geliştirmek amacıyla standart teknik kayıtlar ve anonim kullanım verileri işlenebilir.</p>
