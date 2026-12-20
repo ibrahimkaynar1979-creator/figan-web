@@ -592,3 +592,7 @@
   .world .wave i,.world .audioBar:hover .wave i,.world .audioBar:focus-visible .wave i,.world .audioBar:active .wave i{animation:none!important;transform:none!important}
   .world .rail a:hover{transform:none}
 }
+
+/* The Vercel feedback widget is not part of the author site. Hide the
+   preview-only overlay on this route, without changing project settings. */
+.world ~ :global(vercel-live-feedback){display:none!important}
