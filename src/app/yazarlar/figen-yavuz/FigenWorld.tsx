@@ -103,7 +103,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
               <span className={styles.mediaCover}><img src={book.cover} alt="" width={56} height={56}/></span>
               <span className={styles.audioCopy}><small>{tr("Şimdi Oku","Read now")}</small><strong>{book.title}</strong><small>{author.name}</small></span>
               <span className={styles.readerMark} aria-hidden="true"><Icon name="reader" size={21}/><span>22 Reader</span></span>
-              <span className={styles.playBtn}><Icon name="arrow" size={19}/></span>
+              <span className={styles.playBtn}><Icon name="book" size={19}/></span>
             </a>
           </div>}
           <a className={styles.newsBar} href={subscribe}><span className={styles.newsIcon}><Icon name="mail" size={23}/></span><span><strong>{tr("Bültene Katıl","Join the newsletter")}</strong><small>{tr("E-posta ile abonelik talebi.","Request updates by email.")}</small></span><span className={styles.subscribe}>{tr("Abone Ol","Subscribe")} <Icon name="arrow" size={15}/></span></a>
