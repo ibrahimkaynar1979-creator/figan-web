@@ -25,7 +25,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-const heroPortrait = "/figen-yavuz/portrait-color-v4.webp";
+const heroPortrait = "/figen-yavuz/portrait-front.webp";
 const front = "/figen-yavuz/portrait-front.webp";
 const profile = "/figen-yavuz/portrait-profile.webp";
 const bookWorld = "/figen-yavuz/book-world.webp";
@@ -68,7 +68,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
         </header>
         <section className={styles.hero} aria-label={tr("Figen Yavuz","Figen Yavuz")}>
           <div className={styles.art}>
-            <img className={styles.heroImage} src={heroPortrait} alt={tr("Figen Yavuz, renkli sanatsal portre","Figen Yavuz, color artistic portrait")} width={1200} height={900} fetchPriority="high"/>
+            <img className={styles.heroImage} src={heroPortrait} alt={tr("Figen Yavuz, siyah beyaz ve altın detaylı sanatsal portre","Figen Yavuz, black-and-white artistic portrait with gold details")} width={864} height={1152} fetchPriority="high"/>
             <div className={styles.artFade}/>
           </div>
           <nav className={styles.rail} aria-label={tr("Hızlı erişim","Quick links")}>
@@ -108,7 +108,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
           </div>}
           <a className={styles.newsBar} href={subscribe}><span className={styles.newsIcon}><Icon name="mail" size={23}/></span><span><strong>{tr("Bültene Katıl","Join the newsletter")}</strong><small>{tr("E-posta ile abonelik talebi.","Request updates by email.")}</small></span><span className={styles.subscribe}>{tr("Abone Ol","Subscribe")} <Icon name="arrow" size={15}/></span></a>
           <div className={styles.thumbRail} aria-label={tr("Görsel dünya","Visual world")}>
-            {[bookWorld,heroPortrait,book?.cover || "/22-yayinevi-logo.webp",front].map((src,i)=><button key={src} onClick={()=>setLightbox(src)} aria-label={tr("Görseli büyüt","Enlarge image")+" "+(i+1)}><img src={src} alt="" loading="lazy"/></button>)}
+            {[bookWorld,profile,book?.cover || "/22-yayinevi-logo.webp",front].map((src,i)=><button key={src} onClick={()=>setLightbox(src)} aria-label={tr("Görseli büyüt","Enlarge image")+" "+(i+1)}><img src={src} alt="" loading="lazy"/></button>)}
           </div>
         </section>
       </div>
