@@ -14,3 +14,172 @@
 @media(prefers-reduced-motion:reduce){.world *{transition:none!important;scroll-behavior:auto!important}}
 
 .thumbRail button:nth-child(3) img{object-fit:contain;padding:12px;background:#ede9dc}.thumbRail button:first-child img{object-position:center 26%}.bookArt{background-position:center 28%}
+
+/* Figen Yavuz V2 – continuous ivory canvas and literary composition.
+   Scope overrides to this author; the publisher's mobile defaults stay intact. */
+.world{
+  --paper:#f6f3e9;
+  --ink:#203d2d;
+  --forest:#12382c;
+  --green:#485b4c;
+  --coral:#e77d5e;
+  --gold:#b49a65;
+  --line:#d9d3c5;
+  background:var(--paper)!important;
+  background-color:var(--paper)!important;
+}
+.world .header{background:transparent!important}
+.topWrap{padding-inline:17px}
+.header{min-height:55px}
+.mark{font-weight:500;width:48px;height:48px}
+.mark span{top:3px}
+.mark span+span{top:13px}
+.hero{gap:9px;padding-bottom:23px}
+.art{
+  height:clamp(250px,65vw,350px);
+  margin:-5px -10px -37px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:var(--paper);
+  z-index:0;
+}
+.wash{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 83% 34%,#8ba89a45 0%,#8ba89a22 14%,transparent 35%),
+    radial-gradient(ellipse at 12% 66%,#9ab09c44 0%,transparent 26%),
+    radial-gradient(ellipse at 28% 21%,#c2b78924 0%,transparent 25%);
+  pointer-events:none;
+}
+.heroImage{
+  height:100%;width:100%;
+  object-fit:cover;
+  object-position:50% 7%;
+  mix-blend-mode:multiply;
+  mask-image:radial-gradient(ellipse 63% 73% at 50% 42%,#000 0%,#000 53%,#000d 74%,transparent 100%);
+}
+.halo,.haloSecond{z-index:2;pointer-events:none;border-color:#b49a65}
+.halo{inset:2% 13% 7%;transform:rotate(-12deg);opacity:.79}
+.haloSecond{inset:3.4% 12% 8.5%;transform:rotate(10deg);opacity:.39}
+.artFade{z-index:3;background:linear-gradient(90deg,var(--paper) 0%,transparent 9%,transparent 91%,var(--paper) 100%),linear-gradient(0deg,var(--paper) 0%,#f6f3e9d9 4%,transparent 33%),linear-gradient(180deg,#f6f3e9 0%,transparent 10%)}
+.rail{top:30px;right:-2px;gap:3px;padding:8px 5px;background:linear-gradient(150deg,#586655,#3c5142);box-shadow:0 6px 14px #1f3a2b23}
+.rail a{width:33px;height:33px}
+.heroCopy{position:relative}
+.role{background:#faf6e9f5;font-size:10px;padding:2px 12px;letter-spacing:.115em;font-weight:650}
+.heroCopy h1{font-weight:500;font-size:clamp(46px,11.2vw,66px);line-height:1;letter-spacing:-.035em;margin:5px 0 3px}
+.heroCopy blockquote{font-size:clamp(18px,4.4vw,23px);font-weight:500;line-height:1.16}
+.credentials{font-size:11.5px;line-height:1.4;margin-top:5px!important;color:#5c6257}
+.actions{margin:10px 0 1px;gap:9px}
+.actions .primary,.actions .secondary{min-height:43px;border-radius:999px;padding:9px 16px}
+.shortcuts{margin-top:3px;gap:10px}
+.bookCard{min-height:163px;padding:11px 12px;border-radius:16px;border-color:#b6ad93;box-shadow:0 4px 10px #45422b20}
+.bookArt{background:linear-gradient(0deg,#16382bf5 0%,#19382bc9 20%,#3b463139 62%,#40392d08 100%),url("/figen-yavuz/book-world.webp") center 33%/cover no-repeat}
+.bookCard h2{font-weight:600;font-size:clamp(25px,5.6vw,33px)}
+.bookCard p{font-size:11px;max-width:142px;line-height:1.26}
+.miniCards{gap:7px}
+.miniCard{border-radius:12px;box-shadow:0 3px 8px #55493114;background:linear-gradient(140deg,#fffcf4 0%,#f7f3e8 100%);padding:7px 8px;gap:7px}
+.cardCopy strong{font-size:12px;font-weight:750}
+.cardCopy small{font-size:10px}
+.mediaBars{display:grid;gap:7px;min-width:0}
+.audioBar{padding:7px 10px;gap:9px;border-radius:12px;background:linear-gradient(110deg,#173b2e 0%,#3f5747 100%);border:1px solid #9ca48a;min-height:63px;box-shadow:0 3px 8px #243c2d20}
+.mediaCover{flex:0 0 45px;width:45px;height:47px;border-radius:7px;overflow:hidden;background:#e9dfc5;display:grid;place-items:center;border:1px solid #dacdb5}
+.mediaCover img{width:100%;height:100%;object-fit:contain}
+.audioCopy{gap:0}
+.audioCopy small{font-size:10px;line-height:1.25}
+.audioCopy strong{font-size:12.5px;line-height:1.23}
+.wave{width:clamp(40px,21vw,103px);height:30px}
+.wave i{max-height:28px}
+.playBtn{width:34px;height:34px}
+.readerBar{background:linear-gradient(110deg,#254b3b 0%,#4b6150 100%)}
+.readerMark{flex:none;display:flex;align-items:center;gap:5px;justify-content:center;width:clamp(48px,21vw,103px);color:#e1c693;font-size:10px;font-weight:650;white-space:nowrap}
+.readerMark svg{flex:none}
+.readerBar:hover .playBtn,.readerBar:focus-visible .playBtn{background:var(--coral)}
+.newsBar{min-height:49px;padding:7px 10px;border-radius:11px;box-shadow:0 3px 8px #64583e11}
+.newsBar strong{font-size:12px}
+.newsBar small{font-size:10px}
+.newsIcon{width:32px;height:32px}
+.subscribe{font-size:10.5px;padding:7px 10px}
+.thumbRail{gap:8px}
+.thumbRail button{border-radius:8px;aspect-ratio:1.24}
+.thumbRail button:nth-child(3) img{padding:0;object-fit:cover;background:transparent;object-position:center 28%}
+.thumbRail button:first-child img{object-position:center 28%}
+.galleryGrid button:last-child{grid-column:1/-1;aspect-ratio:1.75}
+@media(min-width:600px) and (max-width:899px){
+  .topWrap{max-width:580px}
+  .art{height:clamp(350px,66vw,410px);margin-bottom:-42px}
+  .rail{top:41px}
+  .rail a{width:38px;height:38px}
+  .bookCard{min-height:205px}
+  .miniCard{padding:11px}
+  .cardCopy strong{font-size:14px}
+  .cardCopy small{font-size:11px}
+  .audioCopy strong{font-size:15px}
+  .mediaCover{width:52px;height:52px;flex-basis:52px}
+}
+@media(min-width:900px){
+  .topWrap{padding:0 42px}
+  .header{min-height:81px}
+  .mark{width:64px;height:64px}
+  .mark span{top:4px}
+  .mark span+span{top:19px}
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto;row-gap:11px;padding:26px 35px 35px 0;column-gap:clamp(30px,5vw,75px)}
+  .art{grid-row:1/6;height:100%;min-height:625px;max-height:760px;margin:-16px -25px 0 -5px}
+  .heroImage{object-position:center 16%;mask-image:radial-gradient(ellipse 68% 67% at 50% 42%,#000 0%,#000 55%,#000e 73%,transparent 100%)}
+  .halo{inset:5% 7% 12%}
+  .haloSecond{inset:6% 8% 11%}
+  .artFade{background:linear-gradient(90deg,var(--paper),transparent 8%,transparent 92%,var(--paper)),linear-gradient(0deg,var(--paper) 0%,transparent 22%),linear-gradient(180deg,var(--paper),transparent 8%)}
+  .rail{right:-22px;top:46px;padding:10px 7px;gap:6px}
+  .rail a{width:37px;height:37px}
+  .heroCopy{padding:20px 0 8px}
+  .heroCopy h1{font-size:clamp(65px,6.8vw,102px);margin:9px 0 7px}
+  .heroCopy blockquote{font-size:clamp(24px,2.25vw,34px)}
+  .role{font-size:11px;padding:4px 15px}
+  .credentials{font-size:13px;margin-top:9px!important}
+  .actions{justify-content:flex-start;margin:13px 0 1px;gap:11px}
+  .actions .primary,.actions .secondary{padding:10px 20px;min-height:45px}
+  .shortcuts{gap:12px;margin:0}
+  .bookCard{min-height:179px;padding:14px 16px}
+  .bookCard h2{font-size:34px}
+  .bookCard p{font-size:12px;max-width:165px}
+  .miniCard{padding:8px 12px;gap:10px}
+  .cardCopy strong{font-size:14px}
+  .cardCopy small{font-size:11px}
+  .mediaBars{grid-column:2;grid-row:3;gap:8px}
+  .mediaBars .audioBar{grid-row:auto;grid-column:auto;padding:8px 12px;gap:12px;min-height:66px}
+  .mediaCover{flex-basis:49px;width:49px;height:51px}
+  .audioCopy strong{font-size:15px}
+  .audioCopy small{font-size:11px}
+  .readerMark{width:108px;font-size:12px}
+  .playBtn{height:39px;width:39px}
+  .newsBar{grid-row:4;grid-column:2;padding:8px 12px}
+  .newsBar strong{font-size:13px}
+  .newsBar small{font-size:11px}
+  .subscribe{font-size:11px;padding:8px 12px}
+  .thumbRail{grid-row:5;grid-column:2;gap:10px}
+  .thumbRail button{aspect-ratio:1.85}
+  .galleryGrid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%;gap:18px}
+  .galleryGrid button:last-child{grid-column:auto;aspect-ratio:4/5}
+}
+@media(max-width:360px){
+  .topWrap{padding:0 12px}
+  .header{min-height:53px}
+  .art{height:240px;margin-bottom:-36px}
+  .rail{top:23px}
+  .rail a{width:30px;height:30px}
+  .heroCopy h1{font-size:44px}
+  .heroCopy blockquote{font-size:17px}
+  .credentials{font-size:10px}
+  .bookCard{min-height:158px}
+  .miniCard{gap:4px;padding:6px 4px}
+  .cardCopy strong{font-size:11px}
+  .cardCopy small{font-size:9px}
+  .mediaBars .audioBar{gap:7px;padding:7px}
+  .mediaCover{width:40px;flex-basis:40px;height:44px}
+  .wave{width:51px}
+  .readerMark{width:51px}
+  .readerMark span{display:none}
+  .audioCopy strong{font-size:11.5px}
+  .newsBar small{font-size:9px}
+  .subscribe{padding:7px 7px}
+}
