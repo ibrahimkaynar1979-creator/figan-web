@@ -84,16 +84,16 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
           </div>
           <div className={styles.shortcuts}>
             <a className={styles.bookCard} href="#kitaplar">
-              <div className={styles.bookArt}/>
+              <div className={styles.bookArt} style={book ? {backgroundImage: `linear-gradient(0deg,#122f25 1%,#19362bbf 27%,#42433220 75%), url("${book.cover}")`} : undefined}/>
               <span className={styles.featureTag}><span>✦</span> {tr("Öne Çıkan","Featured")}</span>
               <div className={styles.bookCardText}><h2>{tr("Kitaplarım","My books")}</h2><p>{tr("Şiir, deneme ve seçki eserler.","Poetry, essays and selected works.")}</p><span className={styles.circle}><Icon name="arrow"/></span></div>
             </a>
             <div className={styles.miniCards}>{cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}><span className={styles.miniIcon}><Icon name={c.icon} size={21}/></span><span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={15}/></a>)}</div>
           </div>
-          {book && <a className={styles.audioBar} href={book.audioUrl || "/dinle"}><img src={front} alt="" width={56} height={56}/><span className={styles.audioCopy}><small>{tr("Şimdi Dinle","Listen now")}</small><strong>{tr("İçsel Yolculuk","Inner journey")}</strong><small>{author.name}</small></span><span className={styles.wave} aria-hidden="true">{Array.from({length:27},(_,i)=><i key={i} style={{height: 6 + Math.round(Math.abs(Math.sin(i*2.13)*Math.cos(i*.32))*31)}}/>)}</span><span className={styles.playBtn}><Icon name="play" size={19}/></span></a>}
-          <a className={styles.newsBar} href={subscribe}><span className={styles.newsIcon}><Icon name="mail" size={23}/></span><span><strong>{tr("Bültene Katıl","Join the newsletter")}</strong><small>{tr("Yeni yazılar ve duyurular.","New writing and announcements.")}</small></span><span className={styles.subscribe}>{tr("Abone Ol","Subscribe")} <Icon name="arrow" size={15}/></span></a>
+          {book && <a className={styles.audioBar} href={book.audioUrl || "/dinle"}><img src={front} alt="" width={56} height={56}/><span className={styles.audioCopy}><small>{tr("Şimdi Dinle","Listen now")}</small><strong>{book.title}</strong><small>{author.name}</small></span><span className={styles.wave} aria-hidden="true">{Array.from({length:27},(_,i)=><i key={i} style={{height: 6 + Math.round(Math.abs(Math.sin(i*2.13)*Math.cos(i*.32))*31)}}/>)}</span><span className={styles.playBtn}><Icon name="play" size={19}/></span></a>}
+          <a className={styles.newsBar} href={subscribe}><span className={styles.newsIcon}><Icon name="mail" size={23}/></span><span><strong>{tr("Bültene Katıl","Join the newsletter")}</strong><small>{tr("E-posta ile abonelik talebi.","Request updates by email.")}</small></span><span className={styles.subscribe}>{tr("Abone Ol","Subscribe")} <Icon name="arrow" size={15}/></span></a>
           <div className={styles.thumbRail} aria-label={tr("Görsel dünya","Visual world")}>
-            {["/figan-hizmet-basili-kitap-yayini.webp",profile,"/figan-hizmet-e-kitap.webp",front].map((src,i)=><button key={src} onClick={()=>setLightbox(src)} aria-label={tr("Görseli büyüt","Enlarge image")+" "+(i+1)}><img src={src} alt="" loading="lazy"/></button>)}
+            {[book?.cover || front,profile,"/22-yayinevi-logo.webp",front].map((src,i)=><button key={src} onClick={()=>setLightbox(src)} aria-label={tr("Görseli büyüt","Enlarge image")+" "+(i+1)}><img src={src} alt="" loading="lazy"/></button>)}
           </div>
         </section>
       </div>
