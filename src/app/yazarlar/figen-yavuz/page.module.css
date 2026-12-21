@@ -363,3 +363,52 @@
   .world .artFade{background:linear-gradient(90deg,var(--paper),transparent 15%,transparent 85%,var(--paper)),linear-gradient(0deg,var(--paper),transparent 19%),linear-gradient(180deg,var(--paper),transparent 12%)}
 }
 @media(prefers-reduced-motion:reduce){.world .wave i{animation:none!important}.world .galleryGrid img{transition:none!important}}
+
+/* By Fi Collection — a distinct, tactile editorial display on the ivory canvas. */
+.world .collectionNav{color:#876a37;font-weight:750}
+.collection{
+  position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;
+  color:#f5eee0;background:#1e2521;border:1px solid #ad9872;border-radius:20px;
+  box-shadow:0 3px 0 #b4a78c,0 14px 34px #2b342a26;isolation:isolate;
+}
+.collectionPhoto{min-width:0;position:relative;background:#262720}
+.world .collectionImage{display:block;position:relative;width:100%;height:100%;padding:0;background:transparent;border:0;text-align:left;overflow:hidden;color:#f5e8cc}
+.collectionImage img{width:100%;height:auto;object-fit:contain;aspect-ratio:16/9;display:block;transition:transform .6s ease}
+.collectionZoom{display:inline-flex;gap:6px;align-items:center;position:absolute;right:11px;bottom:11px;border:1px solid #b5a07a8c;box-shadow:0 3px 10px #0003;background:#161b17db;backdrop-filter:blur(8px);color:#f5ecd8;font-size:11px;font-weight:650;padding:7px 10px;border-radius:99px}
+.collectionCopy{padding:27px 23px 30px;background:radial-gradient(ellipse at 15% 0,#3a4637 0%,#26382e 34%,#1f2923 79%);position:relative;min-width:0}
+.collectionWordmark{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:#dec69b;font-size:11px;letter-spacing:.25em}
+.collectionWordmark>span{font:italic 500 45px/.86 var(--serif);letter-spacing:-.085em}
+.collectionWordmark>small{font-size:8px;letter-spacing:.28em;padding-top:5px;font-weight:650}
+.collection h2{font:500 clamp(46px,12vw,76px)/.95 var(--serif);letter-spacing:.015em;color:#fff4df;margin:18px 0 9px}
+.collection .collectionMeaning{font:italic 500 22px/1.2 var(--serif);color:#dfc89f;margin-bottom:13px}
+.collection .collectionDescription{font-size:13px;line-height:1.7;color:#e9e7da;max-width:510px}
+.collection blockquote{font:italic 500 20px/1.25 var(--serif);color:#f1dfbd;border-left:1px solid #b59a68;padding-left:12px;margin:19px 0}
+.collectionPieces{margin:0 0 21px;padding:13px 0 0;border-top:1px solid #ae987352;display:flex;flex-wrap:wrap;gap:9px 13px;list-style:none}
+.collectionPieces li{display:inline-flex;gap:7px;align-items:center;font-size:11px;font-weight:650;color:#eee5cf}
+.collectionPieces li::before{content:"";display:block;width:4px;height:4px;background:#d5b780;transform:rotate(45deg);flex:none}
+.world .collectionButton{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;max-width:100%;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:760;background:linear-gradient(150deg,#e8d5ae,#b99b62);color:#24352a;border:1px solid #e9d6b1;box-shadow:inset 0 1px 0 #fff7,0 2px 0 #8e7446,0 5px 14px #0d16105c;transition:transform .18s,filter .18s}
+.collectionButton svg{flex:none}
+@media(hover:hover){.collectionImage:hover img{transform:scale(1.02)}.world .collectionButton:hover{transform:translateY(-2px);filter:brightness(1.06)}}
+.world .collectionButton:active{transform:translateY(2px)}
+@media(min-width:900px){
+  .collection{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);align-items:stretch;border-radius:22px}
+  .collectionPhoto{display:flex;align-items:center;background:#292923}
+  .collectionImage{display:flex!important;align-items:center;justify-content:center}
+  .collectionImage img{height:100%;width:100%;object-fit:cover;aspect-ratio:auto;object-position:55% center}
+  .collectionCopy{padding:clamp(24px,3.8vw,47px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+  .collectionWordmark>span{font-size:54px}
+  .collection h2{font-size:clamp(51px,5.7vw,77px)}
+  .collection .collectionMeaning{font-size:25px}
+  .collection .collectionDescription{font-size:14px}
+  .collection blockquote{font-size:23px}
+  .collectionPieces{width:100%;font-size:12px}
+  .collectionButton{font-size:13px!important}
+}
+@media(max-width:360px){.collectionCopy{padding:23px 17px 26px}.collectionPieces{gap:8px 10px}.world .collectionButton{font-size:11px;padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){.collectionImage img,.collectionButton{transition:none!important}}
+@media(min-width:900px){
+  .collectionPhoto{background:radial-gradient(ellipse at center,#36352c,#22241e 82%)}
+  .world .collectionImage{height:auto;width:100%}
+  .collectionImage img{object-fit:contain;height:auto;aspect-ratio:16/9}
+}
+@media(min-width:900px) and (max-width:1099px){.desktopNav{gap:12px;font-size:12px}}

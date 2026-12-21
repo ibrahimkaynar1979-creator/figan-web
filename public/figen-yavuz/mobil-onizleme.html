@@ -14,8 +14,8 @@ iframe{border:0;width:100%;height:100%;display:block;background:#f6f3e9}
 </style>
 </head>
 <body>
-<header><h1>Figen Yavuz · Mobil Önizleme</h1><label for="device">Ekran boyutu</label><select id="device"><option value="462,828">462 × 828</option><option value="390,844">390 × 844</option><option value="360,800">360 × 800</option></select><a href="/yazarlar/figen-yavuz">Tam sayfayı aç ↗</a></header>
+<header><h1>Figen Yavuz · Mobil Önizleme</h1><label for="device">Ekran boyutu</label><select id="device"><option value="462,828">462 × 828</option><option value="390,844">390 × 844</option><option value="360,800">360 × 800</option></select><a href="/yazarlar/figen-yavuz">Tam sayfayı aç ↗</a><a href="?bolum=by-fi-collection">By Fi Collection</a></header>
 <div class="device" id="frame"><iframe loading="eager" title="Figen Yavuz gerçek mobil web sayfası" src="/yazarlar/figen-yavuz"></iframe></div>
-<script>document.getElementById('device').addEventListener('change',function(){const [w,h]=this.value.split(',');const frame=document.getElementById('frame');frame.style.setProperty('--w',w+'px');frame.style.setProperty('--h',h+'px');});</script>
+<script>if(new URLSearchParams(location.search).get('bolum')==='by-fi-collection'){document.querySelector('iframe').src='/yazarlar/figen-yavuz#by-fi-collection';}document.getElementById('device').addEventListener('change',function(){const [w,h]=this.value.split(',');const frame=document.getElementById('frame');frame.style.setProperty('--w',w+'px');frame.style.setProperty('--h',h+'px');});</script>
 </body>
 </html>

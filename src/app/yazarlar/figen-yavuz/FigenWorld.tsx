@@ -29,6 +29,7 @@ const heroPortrait = "/figen-yavuz/portrait-color-v4.webp";
 const front = "/figen-yavuz/portrait-front.webp";
 const profile = "/figen-yavuz/portrait-profile.webp";
 const bookWorld = "/figen-yavuz/book-world.webp";
+const pinhan = "/figen-yavuz/pinhan-collection.webp";
 
 export default function FigenWorld({ author }: { author: AuthorProfile }) {
   const [en, setEn] = useState(false);
@@ -39,6 +40,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
   const tr = (turkish: string, english: string) => en ? english : turkish;
   const book = author.books.find(b => b.featured) ?? author.books[0];
   const contact = "mailto:info@22yayinevi.com?subject=" + encodeURIComponent(tr("Figen Yavuz ile iletişim", "Contact Figen Yavuz"));
+  const collectionContact = "mailto:info@22yayinevi.com?subject=" + encodeURIComponent("By Fi Collection · PİNHAN") + "&body=" + encodeURIComponent(tr("Merhaba, By Fi Collection PİNHAN koleksiyonu hakkında bilgi almak istiyorum.", "Hello, I would like information about the By Fi Collection PİNHAN collection."));
   const subscribe = "mailto:info@22yayinevi.com?subject=" + encodeURIComponent(tr("Figen Yavuz bülten aboneliği talebi", "Figen Yavuz newsletter request")) + "&body=" + encodeURIComponent(tr("Merhaba, Figen Yavuz'un yeni yazıları ve duyuruları hakkında e-posta ile bilgi almak istiyorum.", "Hello, I would like to receive news about Figen Yavuz's writing and announcements by email."));
   async function signup(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -74,13 +76,13 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
         <header className={styles.header}>
           <a href="#fy-top" className={styles.mark} aria-label="Figen Yavuz"><span>F</span><span>Y</span></a>
           <nav className={styles.desktopNav} aria-label={tr("Ana menü","Main menu")}>
-            <a href="#hakkinda">{tr("Hakkında","About")}</a><a href="#kitaplar">{tr("Kitaplarım","Books")}</a><a href="#galeri">{tr("Galeri","Gallery")}</a><a href="#calismalar">{tr("Çalışmalar","Writing")}</a><a href="/">{tr("22 Yayınevi","22 Publishing")}</a>
+            <a href="#hakkinda">{tr("Hakkında","About")}</a><a href="#kitaplar">{tr("Kitaplarım","Books")}</a><a href="#galeri">{tr("Galeri","Gallery")}</a><a href="#calismalar">{tr("Çalışmalar","Writing")}</a><a className={styles.collectionNav} href="#by-fi-collection">By Fi Collection</a><a href="/">{tr("22 Yayınevi","22 Publishing")}</a>
           </nav>
           <div className={styles.headerActions}>
             <button className={styles.menuButton} aria-label={tr("Menü","Menu")} aria-expanded={menuOpen} aria-controls="fy-menu" onClick={()=>setMenuOpen(!menuOpen)}><Icon name={menuOpen ? "close" : "menu"} size={23}/></button>
             <div className={styles.language}><button aria-pressed={!en} onClick={()=>setEn(false)}>TR</button><span>|</span><button aria-pressed={en} onClick={()=>setEn(true)}>EN</button></div>
           </div>
-          {menuOpen && <nav id="fy-menu" className={styles.dropdown} aria-label={tr("Sayfalar","Pages")}>{nav.map(n=><a key={n.id+n.label} href={n.id} onClick={()=>setMenuOpen(false)}><Icon name={n.icon}/>{n.label}<Icon name="chevron" size={16}/></a>)}</nav>}
+          {menuOpen && <nav id="fy-menu" className={styles.dropdown} aria-label={tr("Sayfalar","Pages")}>{nav.map(n=><a key={n.id+n.label} href={n.id} onClick={()=>setMenuOpen(false)}><Icon name={n.icon}/>{n.label}<Icon name="chevron" size={16}/></a>)}<a className={styles.collectionNav} href="#by-fi-collection" onClick={()=>setMenuOpen(false)}><Icon name="compass"/>By Fi Collection<Icon name="chevron" size={16}/></a></nav>}
         </header>
         <section className={styles.hero} aria-label={tr("Figen Yavuz","Figen Yavuz")}>
           <div className={styles.art}>
@@ -146,6 +148,25 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
         </section>
       </div>
       <div className={styles.content}>
+        <section className={styles.collection} id="by-fi-collection" aria-labelledby="by-fi-title">
+          <div className={styles.collectionPhoto}>
+            <button type="button" className={styles.collectionImage} onClick={()=>setLightbox(pinhan)} aria-label={tr("PİNHAN koleksiyon görselini büyüt","Enlarge PİNHAN collection image")}>
+              <img src={pinhan} width={1344} height={756} alt={tr("PİNHAN koleksiyonu: siyah çerçevede altın renkli sembol, kolye ve açık kitapçık","PİNHAN collection: gold-toned symbol in a black frame, necklace and open booklet")} loading="lazy"/>
+              <span className={styles.collectionZoom}><Icon name="gallery" size={17}/>{tr("Görseli büyüt","View image")}</span>
+            </button>
+          </div>
+          <div className={styles.collectionCopy}>
+            <div className={styles.collectionWordmark} aria-label="By Fi Collection"><span>by fi</span><small>COLLECTION</small></div>
+            <h2 id="by-fi-title">PİNHAN</h2>
+            <p className={styles.collectionMeaning}>{tr("Gizli, saklı, örtülü…","Hidden, concealed, veiled…")}</p>
+            <p className={styles.collectionDescription}>{tr("Sembolün anlamını sanata, takıya ve söze taşıyan bir koleksiyon. PİNHAN, insanın içinde taşıdığı manevi sırları ve ruhun mahremiyetini anlatır.","A collection bringing the meaning of a symbol into art, jewelry and words. PİNHAN speaks of the spiritual secrets one carries within and the intimacy of the soul.")}</p>
+            <blockquote>“{tr("Her sır görünmek için değil, bazı hakikatler gönülde pinhan kalmak için vardır.","Not every secret is meant to be seen; some truths are meant to remain hidden in the heart.")}”</blockquote>
+            <ul className={styles.collectionPieces} aria-label={tr("Koleksiyon parçaları","Collection pieces")}>
+              <li>{tr("Çerçeveli sembol","Framed symbol")}</li><li>{tr("Sembol kolye","Symbol pendant")}</li><li>{tr("Anlam kitapçığı","Meaning booklet")}</li>
+            </ul>
+            <a className={styles.collectionButton} href={collectionContact}><Icon name="mail" size={18}/>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}<Icon name="arrow" size={18}/></a>
+          </div>
+        </section>
         <section className={styles.bookSection} id="kitaplar">
           <div className={styles.sectionHeading}><span>{tr("YAZARIN KİTAPLIĞI","THE AUTHOR'S LIBRARY")}</span><h2>{tr("Eserlerim","My works")}</h2></div>
           {author.books.map(b=><article key={b.slug} className={styles.featureBook}>
@@ -167,7 +188,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
           <div><span className={styles.eyebrow}>{tr("ÇALIŞMALAR","WRITING")}</span><h2>{tr("İçsel Yolculuk","Inner journey")}</h2><p>{tr("Yazmak, insan hikâyeleri ve içimizdeki gücü keşfetmek üzerine.","On writing, human stories and discovering our inner strength.")}</p>{author.articles.filter(a=>a.href!=="#").map(a=><p key={a.href}><a href={a.href}>{a.title} →</a></p>)}{author.events.map(e=><p key={e.title}>{e.title} · {e.date}</p>)}</div><a className={styles.primary} href={book?.readerUrl || "/oku"}><Icon name="book"/>{tr("Okumaya başla","Start reading")}<Icon name="arrow"/></a>
         </section>
       </div>
-      <footer className={styles.footer}><a className={styles.footerBrand} href="#fy-top">Figen Yavuz</a><nav aria-label={tr("Alt bağlantılar","Footer links")}><a href="#kitaplar">{tr("Kitaplar","Books")}</a><a href="/oku">22 Reader</a><a href="/dinle">22 Audio</a><a href="/gizlilik">{tr("Gizlilik","Privacy")}</a><a href="/">{tr("22 Yayınevi","22 Publishing")}</a></nav><small>© {new Date().getFullYear()} Figen Yavuz</small></footer>
+      <footer className={styles.footer}><a className={styles.footerBrand} href="#fy-top">Figen Yavuz</a><nav aria-label={tr("Alt bağlantılar","Footer links")}><a href="#kitaplar">{tr("Kitaplar","Books")}</a><a href="#by-fi-collection">By Fi Collection</a><a href="/oku">22 Reader</a><a href="/dinle">22 Audio</a><a href="/gizlilik">{tr("Gizlilik","Privacy")}</a><a href="/">{tr("22 Yayınevi","22 Publishing")}</a></nav><small>© {new Date().getFullYear()} Figen Yavuz</small></footer>
       {lightbox && <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={tr("Görsel önizleme","Image preview")} tabIndex={-1} onClick={()=>setLightbox(null)} onKeyDown={e=>{if(e.key==="Escape")setLightbox(null)}}><button autoFocus aria-label={tr("Kapat","Close")} onClick={()=>setLightbox(null)}><Icon name="close" size={28}/></button><img src={lightbox} alt={tr("Seçili görsel","Selected image")} onClick={e=>e.stopPropagation()}/></div>}
     </main>
   );
