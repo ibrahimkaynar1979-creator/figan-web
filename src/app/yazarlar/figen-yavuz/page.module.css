@@ -794,3 +794,83 @@
     mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 54%,transparent 75%);
   }
 }
+
+/* PİNHAN — the same warm editorial card language as the About section.
+   Keep the original product photograph and the authentic gold wordmark. */
+.collectionSection{gap:18px}
+.content .collectionSection>.sectionHeading{margin:0 0 1px}
+.collectionSection .collection{
+  border:1px solid #d4c7ac;border-radius:19px;
+  background:var(--creamCard);color:var(--ink);
+  box-shadow:var(--lift);align-items:stretch;
+}
+.collectionSection .collectionCopy{
+  background:var(--creamCard);padding:19px 17px 22px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.collectionSection .collectionWordmark{
+  color:#967b45;gap:0;align-self:center;
+}
+.collectionSection .collectionWordmark>span{
+  font-size:39px;letter-spacing:-.075em;
+}
+.collectionSection .collectionWordmark>small{font-size:8px;padding-top:4px}
+.collectionSection .pinhanTitle{
+  font:600 clamp(46px,11vw,60px)/1 var(--serif);letter-spacing:-.014em;
+  color:var(--ink);margin:12px 0 5px;
+}
+.collectionSection .collectionMeaning{
+  color:#657b66;font:italic 500 23px/1.15 var(--serif);margin:0 0 13px;
+}
+.collectionSection .collectionDescription{
+  max-width:none;width:100%;font-size:14px;line-height:1.6;
+  text-align:left;color:#526054;margin:0;
+}
+.collectionSection .collectionCopy blockquote{
+  width:100%;margin:17px 0;padding:12px 9px;
+  color:#294d3a;font:italic 500 25px/1.2 var(--serif);
+  border:0;border-top:1px solid #d5c6a4;border-bottom:1px solid #d5c6a4;
+  text-align:center;
+}
+.collectionPaths{width:100%;margin:0 0 18px}
+.collectionPaths a{color:#294b37;text-decoration:none!important}
+.collectionPaths a:active{transform:translateY(1px)}
+.world .collectionButton{
+  width:100%;max-width:290px;min-height:46px;padding:10px 14px;gap:9px;
+  background:linear-gradient(155deg,#285442,#12382c 65%,#102d23);
+  color:#fffdf5!important;border-color:#416653;
+  box-shadow:inset 0 1px 0 #ffffff36,0 2px 0 #0c281e,0 5px 12px #173a2c25;
+  font-size:12.5px;font-weight:750;white-space:normal;
+}
+.collectionButton svg{flex:none}
+.collectionSection .pieceCard{scroll-margin-top:92px}
+.collectionSection .collectionZoom{background:#223d30d9;border-color:#dfd2ae99;color:#fff9ee}
+@media(min-width:900px){
+  .collectionSection{gap:24px}
+  .collectionSection .collection{grid-template-columns:minmax(0,.92fr) minmax(0,1fr)}
+  .collectionSection .collectionPhoto{
+    min-height:0;display:grid;place-items:center;isolation:isolate;
+    overflow:hidden;background:#292922;
+  }
+  .collectionSection .collectionPhoto::before{
+    content:"";position:absolute;inset:-20px;z-index:-1;
+    background:url('/figen-yavuz/pinhan-collection.webp') center/cover no-repeat;
+    filter:blur(18px);opacity:.3;pointer-events:none;
+  }
+  .collectionSection .collectionImage{min-height:0;height:100%}
+  .collectionSection .collectionImage img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;
+  }
+  .collectionSection .collectionCopy{padding:29px 32px;text-align:left;align-items:flex-start}
+  .collectionSection .collectionWordmark{align-self:flex-start}
+  .collectionSection .collectionWordmark>span{font-size:43px}
+  .collectionSection .pinhanTitle{font-size:61px}
+  .collectionSection .collectionDescription{font-size:16px;line-height:1.6}
+  .collectionSection .collectionCopy blockquote{font-size:29px}
+  .collectionSection .collectionButton{width:auto;padding-inline:16px}
+}
+@media(max-width:360px){
+  .collectionSection .collectionCopy{padding:17px 13px 20px}
+  .collectionSection .collectionCopy blockquote{font-size:23px;padding-inline:6px}
+  .world .collectionButton{font-size:11.5px;padding-inline:10px}
+}

@@ -247,6 +247,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
           <div>{sectionNav.map(item=><a key={item.href} href={item.href} aria-label={item.label} aria-current={visibleSection===item.href ? "location" : undefined}><Icon name={item.icon} size={19}/><small>{item.label}</small></a>)}</div>
         </nav>
         <section className={styles.collectionSection} id="by-fi-collection" aria-labelledby="by-fi-title">
+        <div className={styles.sectionHeading}><h2 id="by-fi-title">By Fi Collection</h2></div>
         <div className={styles.collection}>
           <div className={styles.collectionPhoto}>
             <button type="button" className={styles.collectionImage} onClick={()=>setLightbox(pinhan)} aria-label={tr("PİNHAN koleksiyon görselini büyüt","Enlarge PİNHAN collection image")}>
@@ -256,19 +257,19 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
           </div>
           <div className={styles.collectionCopy}>
             <div className={styles.collectionWordmark} aria-label="By Fi Collection"><span>by fi</span><small>COLLECTION</small></div>
-            <h2 id="by-fi-title">PİNHAN</h2>
+            <h3 className={styles.pinhanTitle}>PİNHAN</h3>
             <p className={styles.collectionMeaning}>{tr("Gizli, saklı, örtülü…","Hidden, concealed, veiled…")}</p>
             <p className={styles.collectionDescription}>{tr("Sembolün anlamını sanata, takıya ve söze taşıyan bir koleksiyon. PİNHAN, insanın içinde taşıdığı manevi sırları ve ruhun mahremiyetini anlatır.","A collection bringing the meaning of a symbol into art, jewelry and words. PİNHAN speaks of the spiritual secrets one carries within and the intimacy of the soul.")}</p>
             <blockquote>“{tr("Her sır görünmek için değil, bazı hakikatler gönülde pinhan kalmak için vardır.","Not every secret is meant to be seen; some truths are meant to remain hidden in the heart.")}”</blockquote>
-            <ul className={styles.collectionPieces} aria-label={tr("Koleksiyon parçaları","Collection pieces")}>
-              <li>{tr("Çerçeveli sembol","Framed symbol")}</li><li>{tr("Sembol kolye","Symbol pendant")}</li><li>{tr("Anlam kitapçığı","Meaning booklet")}</li>
-            </ul>
-            <a className={styles.collectionButton} href={collectionContact}><Icon name="mail" size={18}/>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}<Icon name="arrow" size={18}/></a>
+            <nav className={`${styles.authorPaths} ${styles.collectionPaths}`} aria-label={tr("Koleksiyon parçaları","Collection pieces")}>
+              {pieces.map(piece=><a key={piece.key} href={`#pinhan-${piece.key}`}><Icon name={piece.key==="art" ? "gallery" : piece.key==="jewelry" ? "compass" : "book"}/><span><strong>{piece.name}</strong><small>{piece.key==="art" ? tr("Sanatsal sembol","Artistic symbol") : piece.key==="jewelry" ? tr("Takı koleksiyonu","Jewelry collection") : tr("Sembolün anlamı","Meaning of the symbol")}</small></span><Icon name="chevron" size={16}/></a>)}
+            </nav>
+            <a className={`${styles.primary} ${styles.collectionButton}`} href={collectionContact}><Icon name="mail" size={18}/>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}<Icon name="arrow" size={18}/></a>
           </div>
         </div>
         <div className={styles.collectionDetails}>
           <div className={styles.sectionHeading}><h2>{tr("PİNHAN koleksiyon parçaları","PİNHAN collection pieces")}</h2></div>
-          <div className={styles.pieceGrid}>{pieces.map(piece=><article className={styles.pieceCard} key={piece.key}>
+          <div className={styles.pieceGrid}>{pieces.map(piece=><article className={styles.pieceCard} id={`pinhan-${piece.key}`} key={piece.key}>
             <button className={`${styles.piecePhoto} ${piece.photo}`} type="button" onClick={()=>setLightbox(pinhan)} aria-label={tr("Koleksiyon görselini büyüt: ","Enlarge collection image: ")+piece.name}/>
             <div className={styles.pieceCopy}><h3>{piece.name}</h3><p>{piece.description}</p><a href={pieceInquiry(piece.name)}>{tr("Bilgi al","Enquire")} <span className={styles.inlineArrow}><Icon name="arrow" size={15}/></span></a></div>
           </article>)}</div>
