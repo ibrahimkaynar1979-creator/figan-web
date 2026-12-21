@@ -495,6 +495,7 @@ export default function BirSifacininKanadiPlayer() {
           <a href="/" className={styles.logo} aria-label="22 Yayınevi ana sayfa">
             <img src="/22_yayinevi_logo_1.webp" alt="22 Yayınevi" />
           </a>
+          {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz">← Yazar</a><a href="/oku/bir-sifacinin-kanadi">▤ Oku</a></nav>}
           <button className={styles.menuButton} onClick={()=>setChaptersOpen(true)} aria-label="Bölümler">⋮</button>
         </header>
 
@@ -507,7 +508,7 @@ export default function BirSifacininKanadiPlayer() {
             <svg className={styles.waveIcon} viewBox="0 0 28 22" aria-hidden="true">
               <path d="M2 8v6M6 5v12M10 2v18M14 7v8M18 4v14M22 6v10M26 9v4" />
             </svg>
-            <span>ŞİMDİ DİNLİYORSUNUZ</span>
+            <span>{playing ? "ŞİMDİ DİNLİYORSUNUZ" : currentTime > 0 ? "DURAKLATILDI" : "DİNLEMEYE HAZIR"}</span>
           </div>
           <h1>{bookMeta.title}</h1>
           <p className={styles.bookMeta}>{bookMeta.author}{bookMeta.voice ? ` · ${bookMeta.voice} sesi` : ""} · {formatTime(duration)}</p>
@@ -644,3 +645,4 @@ export default function BirSifacininKanadiPlayer() {
     </main>
   );
 }
+

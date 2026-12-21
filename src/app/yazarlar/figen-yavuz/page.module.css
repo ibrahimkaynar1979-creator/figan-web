@@ -450,3 +450,104 @@
   .collectionBar .audioCopy strong{font-size:15px}
   .collectionBar .audioCopy small{font-size:11px}
 }
+
+/* Signature editorial system: preserve the compact author dashboard above. */
+.thumbRail a{position:relative;display:block;overflow:hidden;aspect-ratio:1.24;border:1px solid var(--line);border-radius:9px;background:#ebe6d7;box-shadow:0 3px 10px #263a2d18}
+.thumbRail a img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 29%}
+.thumbRail a:first-child img{object-fit:contain;background:#d5ccb6}
+.thumbRail a span{position:absolute;bottom:0;inset-inline:0;padding:14px 4px 5px;background:linear-gradient(transparent,#162e23e8);color:#fffbed;font-size:10px;font-weight:700;text-align:center}
+.collectionSection{min-width:0;display:grid;gap:24px;scroll-margin-top:20px}
+.collectionDetails .sectionHeading{margin-bottom:18px}
+.collectionDetails .sectionHeading h2{font-size:clamp(29px,6vw,42px)}
+.pieceGrid{display:grid;gap:12px}
+.pieceCard{display:grid;grid-template-columns:38% minmax(0,1fr);overflow:hidden;border-radius:15px;border:1px solid #b4a785;background:linear-gradient(140deg,#354337,#202d25);box-shadow:0 8px 18px #18372b1a;color:#f6efdd}
+.world .piecePhoto{display:block;min-height:150px;border:0;border-radius:0;background-image:url('/figen-yavuz/pinhan-collection.webp');background-repeat:no-repeat;background-color:#23231e;cursor:zoom-in}
+.pieceArt{background-size:220%;background-position:22% 38%}
+.pieceJewelry{background-size:290%;background-position:56% 89%}
+.pieceBook{background-size:235%;background-position:94% 54%}
+.pieceCopy{padding:15px 13px 14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px}
+.pieceCopy h3{font:600 25px/1.05 var(--serif);color:#f2dfae;margin:0}
+.pieceCopy p{font-size:12px;line-height:1.55;color:#e9e5d9;margin:0}
+.pieceCopy a,.editorialCard a{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;margin-top:5px;text-decoration:none;color:#e6cd91}
+.pieceCopy a:hover,.editorialCard a:hover{text-decoration:underline}
+.bookFormats{display:grid;gap:9px;margin-top:21px}
+.formatCard{display:grid;grid-template-columns:27px minmax(0,1fr) 18px;align-items:center;gap:10px;padding:13px 12px;color:#f8f5ea!important;border:1px solid #4a745e;border-radius:12px;background:linear-gradient(155deg,#38644f,#17382a);box-shadow:inset 0 1px 0 #ffffff24,0 3px 0 #102b21,0 5px 12px #16342525;transition:transform .18s,filter .18s}
+.formatCard:nth-child(2){background:linear-gradient(145deg,#49644d,#2d483a);border-color:#5d755d}
+.formatCard.printFormat{background:linear-gradient(#fffdf7,#ebe5d6);color:#243d30!important;border-color:#d6cbb3;box-shadow:0 3px 0 #c3b99f,0 5px 12px #16342512}
+.formatCard>span{display:grid;gap:4px}
+.formatCard strong{font-size:14px}
+.formatCard small{font-size:11px;line-height:1.3;opacity:.88}
+.coverStage{padding:15px}
+.coverStage img{max-height:260px}
+.authorPaths{display:grid;gap:8px;margin:18px 0}
+.authorPaths a{display:grid;grid-template-columns:24px 1fr 16px;align-items:center;gap:10px;background:#faf8f0;border:1px solid #d8d4c5;border-radius:10px;padding:11px;color:#294b37}
+.authorPaths a span{display:grid;gap:3px}
+.authorPaths strong{font-size:13px}
+.authorPaths small{font-size:11px;color:#536154}
+.galleryTabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px}
+.world .galleryTabs button{min-height:38px;border:1px solid #c9c9b5;border-radius:22px;padding:7px 14px;color:#324b3a;background:#faf8ee;font-size:12px;font-weight:650}
+.world .galleryTabs button[aria-pressed=true]{background:#264b38;color:#fffaf0;border-color:#264b38;box-shadow:0 2px 5px #1b3a322a}
+.signatureGallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.world .galleryItem{border:1px solid #d9d1bf;padding:0;overflow:hidden;border-radius:13px;color:#263d30;background:#faf8f0;text-align:left;box-shadow:0 5px 15px #233c3012}
+.galleryVisual{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;background:#e9e6da}
+.galleryVisual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .35s}
+.galleryItem:last-child .galleryVisual img{object-fit:contain}
+.galleryExpand{display:grid;place-items:center;position:absolute;bottom:8px;right:8px;width:32px;height:32px;border-radius:50%;background:#1c392cdc;color:#fff9e9}
+.galleryCaption{display:block;min-height:40px;padding:10px;font-size:12px;font-weight:650;line-height:1.35}
+.writingGrid{display:grid;gap:14px}
+.editorialCard{border:1px solid #d7d1bd;border-radius:16px;overflow:hidden;background:#faf8ef;box-shadow:0 5px 15px #24413010}
+.editorialCard>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 32%}
+.editorialCard>div{padding:18px;display:grid;gap:7px}
+.editorialCard h3{font:600 30px/1.05 var(--serif);margin:0;color:var(--ink)}
+.editorialCard p{font-size:13px;line-height:1.5;margin:0;color:#536154}
+.editorialCard a{color:#294f38}
+.writingNewsletter{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:19px;margin-top:18px;background:linear-gradient(135deg,#ebeee3,#dfe8d9);border:1px solid #ccd7c6;border-radius:15px;color:#23412e}
+.writingNewsletter strong{font:600 25px/1.13 var(--serif)}
+.writingNewsletter p{font-size:12px;line-height:1.5;margin:6px 0 0}
+.footerIdentity{display:flex;align-items:center;gap:12px;text-align:left}
+.footerMonogram{font:500 47px/.9 var(--serif);letter-spacing:-.13em;color:#dfc98e;padding-right:5px}
+.footerIdentity>span+span{display:grid;gap:5px}
+.footerIdentity strong{font:600 26px/1 var(--serif)}
+.footer nav a:hover,.backTop:hover{text-decoration:underline}
+.backTop{font-size:12px;color:#dfc98e!important}
+.lightbox:not([open]){display:none!important}
+.lightbox[open]{width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:55px 15px 76px;color:#fff8e7;background:#14291ff7;overflow:hidden}
+.lightbox::backdrop{background:#14291f}
+.lightbox figure{display:grid;place-items:center;gap:10px;max-width:100%;margin:0}
+.lightbox figure img{max-height:72dvh;max-width:100%;width:auto;height:auto;object-fit:contain}
+.lightbox figcaption{font-size:13px;text-align:center;color:#f2e6c7}
+.lightbox .lightboxClose{top:12px;right:15px}
+.lightboxControls{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);display:flex;gap:16px}
+.lightbox .lightboxControls button{position:static;font-size:31px;line-height:1;font-weight:500}
+.world :is(a,button,input):focus-visible{outline:2px solid #bb8d44;outline-offset:3px}
+:global(body):has(.world){padding-bottom:0}
+@media(min-width:680px){
+  .pieceGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .pieceCard{display:flex;flex-direction:column}
+  .world .piecePhoto{aspect-ratio:1.4;min-height:0;width:100%}
+  .pieceCopy{padding:20px;flex:1;justify-content:flex-start}
+  .pieceCopy p{font-size:13px;flex:1}
+  .signatureGallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .galleryVisual{aspect-ratio:4/3}
+  .writingGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .editorialCard>div{padding:20px}
+}
+@media(min-width:900px){
+  .thumbRail a{aspect-ratio:1.85}
+  .collectionSection{gap:30px}
+  .collectionPhoto{display:block;min-height:405px}
+  .world .collectionImage{height:100%;width:100%;display:block!important;min-height:405px}
+  .collectionImage img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:52% center}
+  .collectionCopy{padding:28px 32px}
+  .collection h2{font-size:clamp(52px,5.4vw,70px);margin:12px 0 7px}
+  .collectionWordmark>span{font-size:43px}
+  .collection blockquote{font-size:22px;margin:14px 0}
+  .collectionPieces{margin-bottom:14px}
+  .coverStage{padding:30px}
+  .coverStage img{max-height:350px}
+  .formatCard strong{font-size:15px}
+  .formatCard small{font-size:12px}
+  .pieceCopy h3{font-size:29px}
+}
+@media(hover:hover){.thumbRail a:hover img,.galleryItem:hover img{transform:scale(1.04)}.formatCard:hover,.authorPaths a:hover{filter:brightness(1.05);transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.galleryVisual img,.formatCard,.thumbRail img{transition:none!important}}

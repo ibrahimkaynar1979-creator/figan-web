@@ -1212,3 +1212,18 @@
 .reader .sideNav button{font:500 15px/1.4 var(--font-panel-ui),Arial,sans-serif}
 .reader[data-reading="true"] .progressMeta{font-family:var(--font-panel-ui),Arial,sans-serif!important}
 @media(max-width:520px){.reader[data-reading="false"] .coverStats span{font-size:12px!important;padding:0 9px!important}.reader[data-reading="false"] .coverScreen .startButton{min-width:0;max-width:90%}.reader[data-reading="false"] .coverReaderBrand img{max-height:44px!important}}
+
+
+/* Connected author and audiobook navigation. */
+.readerLinks{display:flex;align-items:center;gap:7px;margin-left:auto}
+.readerLinks a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:36px;padding:6px 10px;border:1px solid #c9cdbd;border-radius:9px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:650;text-decoration:none}
+.toc .readerLinks{margin:0 0 13px}
+.toc .readerLinks a{flex:1}
+@media(max-width:520px){
+.reader[data-reading="false"] .topbar{padding-inline:12px!important;gap:7px}
+.reader[data-reading="false"] .coverTopLogo{width:94px;flex-basis:94px}
+.reader[data-reading="false"] .coverTopLogo img{width:94px;height:auto}
+.readerLinks{gap:5px}
+.readerLinks a{font-size:11px;padding-inline:8px}
+}
+:global(body):has(.reader) :global(vercel-live-feedback){display:none!important}

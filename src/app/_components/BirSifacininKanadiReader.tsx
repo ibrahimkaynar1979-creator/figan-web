@@ -886,6 +886,7 @@ export default function BirSifacininKanadiReader() {
               <div className={styles.coverTopLogo}>
                 <Image src="/22_yayinevi_logo_1.png" alt="22 Yayınevi" width={300} height={190} priority />
               </div>
+              <nav className={styles.readerLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz">← Yazar</a><a href="/dinle/bir-sifacinin-kanadi">♫ Dinle</a></nav>
               <button className={styles.coverMenuButton} onClick={() => setPanel("toc")} aria-label="Menü">⋮</button>
             </>
           ) : (
@@ -1083,6 +1084,7 @@ export default function BirSifacininKanadiReader() {
               <button onClick={() => setPanel(null)}>×</button>
             </div>
             {panel === "toc" && <div className={styles.toc}>
+              <nav className={styles.readerLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz">← Yazar</a><a href="/dinle/bir-sifacinin-kanadi">♫ Dinle</a></nav>
               <div className={styles.tocQuickActions}>
                 <button type="button" onClick={() => setPanel("bookmarks")}>
                   <span>★ Yer İşaretlerim</span>
@@ -1414,3 +1416,4 @@ export default function BirSifacininKanadiReader() {
     </main>
   );
 }
+

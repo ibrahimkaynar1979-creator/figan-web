@@ -706,3 +706,15 @@
 .page .chapterStrip strong{font-size:17px!important;line-height:1.2!important}
 @media(min-width:900px) and (min-height:780px){.page .tools{margin-top:clamp(16px,3vh,32px);height:60px}.page .content{justify-content:center}.page .coverHero{width:250px}.page .transport{height:85px}}
 @media(max-height:760px){.page .bookMeta,.page .nowPlaying p,.page .timeRow{font-size:13px!important}.page .content>h1{font-size:28px!important}}
+
+
+/* Author and e-book shortcuts. */
+.authorLinks{display:flex;align-items:center;gap:7px;margin-left:auto;margin-right:10px}
+.authorLinks a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:36px;padding:6px 10px;border:1px solid #c9cdbd;border-radius:9px;background:#f8f6eb;color:#244735;font-size:12px;font-weight:650;text-decoration:none}
+@media(max-width:520px){
+.topbar:has(.authorLinks){padding-inline:12px!important;gap:7px}
+.topbar:has(.authorLinks) .logo{width:94px;flex-basis:94px}
+.authorLinks{gap:5px;margin-right:0}
+.authorLinks a{font-size:11px;padding-inline:8px}
+}
+:global(body):has(.page) :global(vercel-live-feedback){display:none!important}
