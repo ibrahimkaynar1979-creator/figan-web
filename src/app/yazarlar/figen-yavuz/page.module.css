@@ -840,3 +840,22 @@
 @media(max-width:899px){
   .world .heroImage{inset:0 auto auto 0;width:calc(100% - 20px);height:100%;object-fit:cover;object-position:center top}
 }
+
+/* Feather the actual image bounds (rather than its letterbox).
+   The face remains large while the pale watercolor disappears into paper. */
+@media(min-width:900px){
+ .world .heroImage{
+   width:clamp(840px,58vw,1120px);height:auto;
+   top:50%;right:-76px;transform:translateY(-50%);
+   object-fit:initial;
+   mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 83%,transparent 100%);
+   mask-composite:intersect;
+ }
+}
+@media(min-width:900px) and (max-width:1199px){
+ .world .heroImage{width:clamp(600px,62vw,760px);right:-45px}
+}
+@media(max-width:899px){
+ .world .heroImage{transform:scale(1.1);transform-origin:53% 8%}
+ .world .art{mask-image:linear-gradient(180deg,#000 0%,#000 82%,transparent 100%)}
+}
