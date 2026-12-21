@@ -1068,3 +1068,165 @@
   .pinhanTileText strong{font-size:22px}
   .pinhanContact{gap:8px}
 }
+
+/* Literary gold-frame control system — emerald lacquer, ivory enamel and
+   satin gold. Real HTML labels and icons keep the controls accessible. */
+.world{
+  --signature-edge:#c8a76a;
+  --signature-green:radial-gradient(ellipse at 102% -26%,#cfaa63aa 0%,#8a79463b 14%,transparent 32%),radial-gradient(ellipse at 20% 0%,#427d5e6e,transparent 53%),linear-gradient(106deg,#123a2c 0%,#174b36 31%,#143e2e 66%,#102c22 100%);
+  --signature-ivory:linear-gradient(124deg,#eee0c4 0%,#fffdf6 24%,#f8f4e8 65%,#dcccae 100%);
+  --signature-gold:radial-gradient(ellipse at 0% 15%,#a17c3b55,transparent 24%),radial-gradient(ellipse at 102% 83%,#ac843f55,transparent 24%),linear-gradient(110deg,#d5b16b 0%,#f4e5bf 25%,#f8ecd4 52%,#e2c48c 100%);
+  --signature-depth:inset 0 1px 1px #fff9,inset 0 -3px 7px #4a311b22,0 2px 0 #987749,0 5px 9px #55402127;
+}
+.world .signatureGreen{
+  background:var(--signature-green)!important;color:#fff7e8!important;
+  border:1px solid var(--signature-edge)!important;
+  box-shadow:inset 0 1px 1px #fff5,inset 0 -3px 5px #001a107a,0 2px 0 #9e824d,0 5px 10px #32452b32!important;
+}
+.world .signatureIvory{
+  background:var(--signature-ivory)!important;color:#204333!important;border:1px solid #c6a970!important;
+  box-shadow:var(--signature-depth)!important;
+}
+.world .signatureGold{
+  background:var(--signature-gold)!important;color:#193d2c!important;border:1px solid #b99555!important;
+  box-shadow:var(--signature-depth)!important;
+}
+.signatureActions{display:flex;justify-content:center;gap:10px;margin:10px auto 10px;max-width:356px}
+.world .signaturePill{
+  min-width:0;display:inline-flex;justify-content:center;align-items:center;gap:8px;
+  border-radius:999px;min-height:42px;padding:8px 16px;
+  font:600 clamp(19px,5vw,25px)/1.12 var(--serif);
+  white-space:nowrap;transition:transform .18s ease,filter .18s ease;text-decoration:none!important;
+}
+.signatureActions .signaturePill{flex:1}
+.signaturePill svg{flex:none;stroke-width:1.45}
+.signatureGreen svg{color:#f5e3b9}
+.world .signatureBar{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;align-items:center;width:100%;min-width:0;min-height:54px;
+  border-radius:13px;column-gap:13px;padding:7px 12px;
+  text-align:left;transition:transform .18s ease,filter .18s ease;
+}
+.signatureBar::after{
+  content:"";position:absolute;inset:1px;pointer-events:none;z-index:-1;
+  border-radius:inherit;opacity:.24;
+  background:repeating-linear-gradient(113deg,#fff3 0px,#fff0 .8px,#fff0 4px,#0a261524 4.6px,#fff0 5.2px);
+  mask-image:linear-gradient(90deg,#000 0%,transparent 20%,transparent 76%,#000 100%);
+}
+.signatureBarLabel{
+  min-width:0;display:block;font:600 clamp(22px,5.9vw,29px)/1 var(--serif);
+  letter-spacing:-.035em;white-space:nowrap;
+}
+.signatureBarLabel small{font:500 .87em/1 var(--serif);letter-spacing:-.03em}
+.signatureBar.signatureCollection{
+  margin-top:8px;grid-template-columns:65px minmax(0,1fr) 34px;min-height:55px;
+}
+.signatureBrand{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-inline-end:1px solid #c6ab6e9e;height:37px;padding-right:8px;
+  color:#e6c786;font:italic 600 27px/.86 var(--serif);letter-spacing:-.08em;
+}
+.signatureBrand small{font:650 6px/1.3 var(--sans);letter-spacing:.2em;margin-top:4px}
+.signatureCollection .signatureBarLabel{font-size:clamp(21px,5.6vw,29px);letter-spacing:0}
+.signatureCollection .signatureBarLabel small{font-size:.85em}
+.signatureGoldArrow{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#f6e1aa,#c0a163);
+  border:1px solid #f0d7a0;color:#214432;box-shadow:0 2px 0 #856b3b,inset 0 1px 0 #fff8;
+}
+.signatureGoldArrow svg{color:#214432!important}
+.signatureListen{grid-template-columns:55px auto minmax(30px,1fr)}
+.signatureRead{grid-template-columns:55px auto minmax(0,1fr)}
+.signaturePlay,.signatureReadIcon{
+  display:grid;place-items:center;height:39px;border-inline-end:1px solid #d9bd81a8;padding-right:12px;
+}
+.signaturePlay svg{width:37px;height:37px;padding:7px;border:1.6px solid #e3c78c;border-radius:50%;color:#e3c78c}
+.signatureReadIcon{border-color:#967942b3;color:#284934}
+.signatureWave{
+  display:flex;align-items:center;justify-content:center;gap:2px;height:36px;
+  min-width:0;overflow:hidden;
+}
+.signatureWave i{width:1.5px;flex:0 0 1.5px;border-radius:4px;background:#e6cc97;opacity:.87}
+.signatureWave i:nth-child(3n){opacity:.63}
+.signatureBookTitle{
+  min-width:0;border-inline-start:1px solid #9d7d43a8;display:flex;align-items:center;justify-content:center;
+  min-height:36px;padding-left:12px;
+  font:italic 600 clamp(17px,4.6vw,24px)/1 var(--serif);letter-spacing:-.035em;text-align:center;
+}
+.world .formatCard.signatureGreen,.world .formatCard.signatureGold{border-radius:12px;padding:10px 12px}
+.world .formatCard.signatureGreen strong,.world .formatCard.signatureGold strong{font:600 25px/1 var(--serif);letter-spacing:-.03em}
+.world .formatCard.signatureGold .formatIcon,.world .formatCard.signatureGold .formatArrow{color:#294d37;border-color:#a98b56;background:#f8ecd4a8}
+.world .formatCard.signatureGold small{color:#3c5140}
+.world .aboutCopy>.signaturePill{max-width:290px;width:100%;margin:auto;min-height:45px}
+.world .pinhanContact.signatureGreen{border-radius:14px}
+.pinhanContact strong{font:600 clamp(20px,5vw,25px)/1.04 var(--serif);letter-spacing:-.015em}
+.pinhanContact small{font-size:10px}
+.world .pinhanTileHero,.world .pinhanTileMini{text-align:left;cursor:pointer}
+.world .pinhanTileHero{border:1px solid #bd9a61}
+.world .pinhanTileMini{border:1px solid #caac78;background:var(--signature-ivory);box-shadow:var(--signature-depth)}
+.pinhanTileMini strong{font:600 17px/1.02 var(--serif);letter-spacing:-.018em}
+.pinhanTileMini small{font-size:10px}
+.pinhanTileArrow{background:linear-gradient(145deg,#eed6a1,#b99a5a);border-color:#e9cd92;color:#204333;box-shadow:0 2px 0 #8a7043,inset 0 1px 0 #fff8,0 4px 9px #172c2060}
+.pinhanProductDialog:not([open]){display:none}
+.pinhanProductDialog[open]{
+  width:min(90vw,489px);max-width:489px;max-height:90dvh;overflow:auto;margin:auto;padding:0;
+  color:var(--ink);border:1px solid #bb9b5e;background:#f8f3e5;border-radius:19px;
+  box-shadow:0 22px 70px #0a211d66;
+}
+.pinhanProductDialog::backdrop{background:#112b23b9;backdrop-filter:blur(5px)}
+.pinhanProductCard{position:relative;display:grid}
+.world .pinhanProductClose{
+  display:grid;place-items:center;position:absolute;right:12px;top:12px;z-index:1;
+  border:1px solid #d0b67d;background:#183e30ed;color:#faeac5;border-radius:50%;width:39px;height:39px;box-shadow:0 3px 9px #14221855;
+}
+.pinhanProductPhoto{
+  min-height:220px;aspect-ratio:1.45;background-image:url('/figen-yavuz/pinhan-collection.webp');background-repeat:no-repeat;background-color:#2d2e25;
+}
+.pinhanProductCopy{text-align:center;padding:23px 20px 27px;background:var(--signature-ivory)}
+.pinhanProductCopy h2{font:600 clamp(32px,8vw,43px)/1.02 var(--serif);margin:12px 0 8px!important}
+.pinhanProductCopy p{font:400 14px/1.6 var(--sans);color:#516255;margin:0 0 18px!important}
+.pinhanProductCopy .signaturePill{min-width:180px}
+@media(hover:hover){
+  .world .signaturePill:hover,.world .signatureBar:hover,.world .pinhanContact.signatureGreen:hover{filter:brightness(1.06);transform:translateY(-2px)}
+}
+.world .signaturePill:active,.world .signatureBar:active{transform:translateY(1px)}
+@media(min-width:900px){
+  .signatureActions{margin:13px 0 11px;max-width:330px;gap:13px}
+  .world .signaturePill{min-height:45px;padding:9px 19px;font-size:24px}
+  .world .signatureBar{min-height:60px;padding:8px 15px;gap:16px;border-radius:14px}
+  .signatureBarLabel{font-size:29px}
+  .signatureCollection .signatureBarLabel{font-size:29px}
+  .signatureBar.signatureCollection{min-height:58px;grid-template-columns:78px minmax(0,1fr) 37px}
+  .signatureBrand{font-size:32px;height:40px;padding-right:14px}
+  .signatureGoldArrow{width:36px;height:36px}
+  .signatureListen,.signatureRead{grid-template-columns:70px auto minmax(0,1fr)}
+  .signaturePlay,.signatureReadIcon{height:41px;padding-right:15px}
+  .signatureWave{gap:3px}
+  .signatureWave i{width:2px;flex-basis:2px}
+  .signatureBookTitle{font-size:24px;padding-left:13px}
+  .pinhanTileMini strong{font-size:21px}
+  .world .aboutCopy>.signaturePill{width:auto;min-width:240px}
+}
+@media(max-width:400px){
+  .world .signatureBar{padding:6px 8px;gap:9px;min-height:51px}
+  .signatureListen,.signatureRead{grid-template-columns:44px auto minmax(0,1fr)}
+  .signaturePlay,.signatureReadIcon{height:36px;padding-right:8px}
+  .signaturePlay svg{width:31px;height:31px;padding:5px}
+  .signatureReadIcon svg{width:28px;height:28px}
+  .signatureBookTitle{font-size:18px;padding-left:9px}
+  .signatureBar.signatureCollection{grid-template-columns:58px minmax(0,1fr) 30px}
+  .signatureGoldArrow{width:29px;height:29px}
+  .signatureCollection .signatureBarLabel{font-size:22px}
+  .signatureWave{gap:1.5px}
+  .signatureWave i{width:1px;flex-basis:1px}
+  .pinhanTileMini strong{font-size:16px}
+}
+@media(max-width:360px){
+  .signatureBarLabel{font-size:21px}
+  .signatureBookTitle{font-size:16px;padding-left:6px}
+  .signatureCollection .signatureBarLabel{font-size:20px}
+  .signatureActions{gap:8px}
+  .world .signaturePill{padding:8px 11px;font-size:20px}
+  .pinhanTileMini strong{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.world .signaturePill,.world .signatureBar{transition:none}}
