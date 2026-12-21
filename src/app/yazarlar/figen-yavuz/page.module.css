@@ -712,3 +712,5 @@
 /* Native deep links keep space for the compact sticky bar. Interactive links
    are aligned to its actual rendered height in the author component. */
 .world .content section[id]{scroll-margin-top:77px}
+
+@media(min-width:680px){.sectionNav>div a{align-items:center}}
