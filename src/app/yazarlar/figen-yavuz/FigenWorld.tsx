@@ -108,7 +108,10 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
               <span className={styles.featureTag}><span>✦</span> {tr("Öne Çıkan","Featured")}</span>
               <div className={styles.bookCardText}><h2>{tr("Kitaplarım","My books")}</h2><p>{tr("Şiir, deneme ve seçki eserler.","Poetry, essays and selected works.")}</p><span className={styles.circle}><Icon name="arrow"/></span></div>
             </a>
-            <div className={styles.miniCards}>{cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}><span className={styles.miniIcon}><Icon name={c.icon} size={21}/></span><span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={15}/></a>)}</div>
+            <div className={styles.miniCards}>
+              {cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}><span className={styles.miniIcon}><Icon name={c.icon} size={21}/></span><span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={15}/></a>)}
+              <a className={`${styles.miniCard} ${styles.miniCollection}`} href="#by-fi-collection"><span className={styles.collectionThumb}><img src={pinhan} alt="" width={42} height={42}/></span><span className={styles.cardCopy}><strong>By Fi Collection</strong><small>{tr("PİNHAN koleksiyonu","PİNHAN collection")}</small></span><Icon name="chevron" size={15}/></a>
+            </div>
           </div>
           {book && <div className={styles.mediaBars} aria-label={tr("Dijital kitap erişimi","Digital book access")}>
             <a className={styles.audioBar} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}>

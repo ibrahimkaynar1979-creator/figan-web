@@ -412,3 +412,43 @@
   .collectionImage img{object-fit:contain;height:auto;aspect-ratio:16/9}
 }
 @media(min-width:900px) and (max-width:1099px){.desktopNav{gap:12px;font-size:12px}}
+
+/* Quick-access collection card: four equally sized tiles alongside the books. */
+.miniCards{grid-template-rows:repeat(4,minmax(0,1fr));gap:5px}
+.world .miniCollection{background:linear-gradient(145deg,#344638,#20352a 80%);border-color:#b9a276;box-shadow:inset 0 1px 0 #e8d5ad37,0 2px 0 #81734e,0 4px 9px #273b2323}
+.miniCollection .cardCopy strong{color:#f3e5c6;letter-spacing:-.025em}
+.miniCollection .cardCopy small{color:#ddd0b4}
+.miniCollection>svg{color:#e3ca96}
+.collectionThumb{width:29px;height:30px;flex:none;display:block;border:1px solid #bfa37380;border-radius:6px;overflow:hidden;background:#2c2d26}
+.collectionThumb img{width:100%;height:100%;object-fit:cover;object-position:42% center}
+@media(max-width:599px){
+  .shortcuts{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:8px}
+  .miniCards{gap:5px}
+  .miniCard{min-height:37px;padding:4px 6px;gap:5px}
+  .miniIcon,.collectionThumb{width:28px;height:28px}
+  .miniIcon svg{width:19px;height:19px}
+  .miniCard>svg{width:13px;height:13px}
+  .cardCopy{gap:0}
+  .cardCopy strong{font-size:12px;line-height:1.2}
+  .cardCopy small{font-size:10.3px;line-height:1.15}
+  .miniCollection .cardCopy strong{font-size:11.8px}
+  .miniCollection .cardCopy small{font-size:10.1px}
+  .bookCard{min-height:166px}
+}
+@media(max-width:390px){
+  .shortcuts{grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:7px}
+  .miniCard{padding:3px 4px;gap:4px}
+  .miniIcon,.collectionThumb{width:25px;height:26px}
+  .miniCard>svg{width:12px;height:12px}
+  .cardCopy strong{font-size:11.5px}
+  .cardCopy small{font-size:10px}
+  .miniCollection .cardCopy strong{font-size:11.25px}
+  .miniCollection .cardCopy small{font-size:9.7px}
+}
+@media(min-width:600px) and (max-width:899px){.miniCard{padding:7px 8px}.miniCards{gap:6px}}
+@media(min-width:900px){
+  .miniCards{gap:6px}
+  .miniCard{padding:5px 9px;gap:8px;min-height:42px}
+  .miniIcon,.collectionThumb{width:31px;height:32px}
+  .miniCollection .cardCopy strong{font-size:13.5px}
+}
