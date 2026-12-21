@@ -10,6 +10,11 @@ const FALLBACK_AUDIO =
   process.env.NEXT_PUBLIC_BIR_SIFACININ_KANADI_AUDIO_URL ||
   "https://edmrsvk0wqrotocr.public.blob.vercel-storage.com/audiobooks/bir-sifacinin-kanadi/master.mp3";
 const BOOK_DURATION = 8477.232;
+const chapterKey = (title:string) => title.toLocaleUpperCase("tr-TR").normalize("NFC").replace(/[^\p{L}\p{N}]/gu,"");
+const requestedChapter = (items:Chapter[]) => {
+  const title = new URLSearchParams(window.location.search).get("bolum");
+  return title ? items.find(item=>chapterKey(item.title)===chapterKey(title)) : undefined;
+};
 // deploy-refresh: audiobook upload flow + Blob auto-connect
 
 const chapters: Chapter[] = [
@@ -216,7 +221,18 @@ export default function BirSifacininKanadiPlayer() {
   },[pathname]);
 
   useEffect(()=>{
-    const saved=window.localStorage.getItem(progressKey);
+    const requested = requestedChapter(activeChapters);
+    if(requested){
+      const time=requested.start;
+      pendingResumeRef.current=time;
+      setCurrentTime(time);
+      setChapterIndex(activeChapters.indexOf(requested));
+      const audio=audioRef.current;
+      if(audio && audio.readyState>=1 && time<audio.duration) audio.currentTime=time;
+      return;
+    }
+    let saved:string|null=null;
+    try{saved=window.localStorage.getItem(progressKey);}catch{}
     if(!saved) return;
     try{
       const parsed=JSON.parse(saved) as {currentTime?:number;rate?:number};
@@ -452,7 +468,9 @@ export default function BirSifacininKanadiPlayer() {
               if(typeof parsed.rate==="number" && [0.75,1,1.25,1.5,1.75,2].includes(parsed.rate)) savedRate=parsed.rate;
             }
           }catch{}
-          if(resumeAt>0 && resumeAt<actualDuration-1){
+          const requested=requestedChapter(activeChapters);
+          if(requested) resumeAt=requested.start;
+          if((requested || resumeAt>0) && resumeAt<actualDuration-1){
             pendingResumeRef.current=resumeAt;
             audio.currentTime=resumeAt;
             setCurrentTime(resumeAt);
@@ -495,7 +513,7 @@ export default function BirSifacininKanadiPlayer() {
           <a href="/" className={styles.logo} aria-label="22 Yayınevi ana sayfa">
             <img src="/22_yayinevi_logo_1.webp" alt="22 Yayınevi" />
           </a>
-          {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href="/oku/bir-sifacinin-kanadi">▤ Oku</a></nav>}
+          {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href={"/oku/bir-sifacinin-kanadi?bolum="+encodeURIComponent(chapter.title)}>▤ Oku</a></nav>}
           <button className={styles.menuButton} onClick={()=>setChaptersOpen(true)} aria-label="Bölümler">⋮</button>
         </header>
 
@@ -523,7 +541,7 @@ export default function BirSifacininKanadiPlayer() {
           <div className={styles.nowPlaying}>
             <span>{bookMeta.title.toLocaleUpperCase("tr-TR")}</span>
             <h2>{chapter.id}. Bölüm — {chapter.title}</h2>
-            <p>{formatTime(chapterDuration)} · {bookMeta.author}</p>
+            <p>Bölüm: {formatTime(Math.max(0,currentTime-chapter.start))} / {formatTime(chapterDuration)} · {bookMeta.author}</p>
           </div>
 
           <div className={styles.progressWrap}>
@@ -550,7 +568,7 @@ export default function BirSifacininKanadiPlayer() {
               }}
               style={{"--progress":`${progress}%`} as React.CSSProperties}
             />
-            <div className={styles.timeRow}><span>{formatTime(currentTime)}</span><span>-{formatTime(Math.max(0,duration-currentTime))}</span></div>
+            <div className={styles.timeRow}><span>Kitap: {formatTime(currentTime)}</span><span>Kalan: {formatTime(Math.max(0,duration-currentTime))}</span></div>
           </div>
 
           <div className={styles.transport}>
@@ -632,9 +650,9 @@ export default function BirSifacininKanadiPlayer() {
             {activeChapters.map((item,index)=>{
               const end=activeChapters[index+1]?.start??duration;
               return (
-                <button key={item.id} className={index===chapterIndex?styles.activeChapter:""} onClick={()=>selectChapter(index)}>
+                <button key={item.id} className={index===chapterIndex?styles.activeChapter:""} aria-current={index===chapterIndex?"true":undefined} onClick={()=>selectChapter(index)}>
                   <span className={styles.chapterNo}>{item.id.toString().padStart(2,"0")}</span>
-                  <span className={styles.chapterText}><strong>{item.title}</strong><small>{formatTime(Math.max(0,end-item.start))}</small></span>
+                  <span className={styles.chapterText}><strong>{item.title}</strong><small>{formatTime(Math.max(0,end-item.start))}{index===chapterIndex?" · Şu an burada":index<chapterIndex?" · Önceki bölüm":""}</small></span>
                   <span className={styles.chapterPlay}>{index===chapterIndex&&playing?"Ⅱ":"▶"}</span>
                 </button>
               );

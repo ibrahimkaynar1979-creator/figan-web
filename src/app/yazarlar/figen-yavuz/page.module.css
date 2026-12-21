@@ -1230,3 +1230,41 @@
   .pinhanTileMini strong{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.world .signaturePill,.world .signatureBar{transition:none}}
+
+/* Editorial polish. Scoped below the approved hero; no changes to its layout. */
+.content .bookFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:12px 0;margin:0 0 16px;border-top:1px solid #d9cdb1;border-bottom:1px solid #d9cdb1}
+.bookFacts div{display:grid;gap:3px;min-width:0}
+.bookFacts dt{font:500 11px/1.3 var(--sans);color:#536353}
+.bookFacts dd{margin:0;font:650 13px/1.4 var(--sans);color:#203f30}
+.detailTextLink{display:inline-flex;gap:8px;align-items:center;min-height:44px;font:650 13px/1.45 var(--sans);color:#23513f!important;margin-top:10px;text-underline-offset:4px;text-decoration:underline!important}
+.content .bioIntro{margin:12px 0 16px}
+.content .bioIntro p{color:#354b3d}
+.content .pinhanContactArrow svg{color:#1a3b2d!important}
+.content .pinhanTileMini strong{font:650 clamp(14px,3.4vw,17px)/1.12 var(--sans);letter-spacing:-.025em}
+.content .pinhanTileMini small{font-size:11px;line-height:1.2;color:#415644}
+.content .pinhanTileMini{min-height:54px}
+.content .pinhanTileText strong{font-family:var(--serif)}
+.content .formatCard.signatureGold{background:var(--signature-green)!important;color:#fff7e8!important;border-color:var(--signature-edge)!important;box-shadow:inset 0 1px 1px #fff5,inset 0 -3px 5px #001a107a,0 2px 0 #9e824d,0 5px 10px #32452b32!important}
+.content .formatCard.signatureGold small{color:#f1e5cc}
+.content .formatCard.signatureGold .formatIcon,.content .formatCard.signatureGold .formatArrow{border-color:#c6a970;color:#f5e3b9;background:#ffffff0c}
+.content .formatCard.signatureGold .formatArrow{background:linear-gradient(145deg,#f4dba2,#bd9d60);color:#203d30}
+.content .formatCard.signatureGreen strong,.content .formatCard.signatureGold strong{font:650 15px/1.2 var(--sans);letter-spacing:-.02em}
+.content .formatCard small,.content .authorPaths small{font-size:12px;line-height:1.32}
+.content .formatCard{min-height:62px}
+.content .galleryTabs button{min-height:44px}
+.gallerySummary{font:500 12px/1.4 var(--sans);text-align:center;color:#526353;margin:0 0 12px}
+.signatureGallery[data-count="1"]{grid-template-columns:minmax(0,1fr);max-width:480px;margin-inline:auto}
+.signatureGallery[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-inline:auto}
+.imageCount{display:inline-flex;align-items:center;justify-content:center;color:#fcf7e9;font:600 13px var(--sans);white-space:nowrap;padding:0 12px}
+.pieceInfo{text-align:left;border:1px solid #d6c7a6;border-radius:12px;padding:13px 14px;margin:15px 0;background:#fffdf5}
+.pieceInfo strong{font:650 13px/1.4 var(--sans)}
+.pieceInfo p{margin:5px 0 0!important;font-size:13px;line-height:1.55}
+.world a:focus-visible,.world button:focus-visible,.world input:focus-visible{outline:3px solid #b48a42;outline-offset:3px}
+.content .editorialCard a{min-height:44px}
+.content .sectionNav>div a{min-height:44px}
+.content .authorPaths a{min-height:58px}
+.content .writingNewsletter .primary{min-height:44px}
+.content .sectionHeading h2{scroll-margin-top:85px}
+@media(min-width:900px){.content .bookFacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.content .formatCard.signatureGreen strong,.content .formatCard.signatureGold strong{font-size:17px}.content .pinhanTileMini strong{font-size:15px}.content .sectionNav>div a small{font-size:12px}}
+@media(max-width:440px){.content .pinhanTileMini strong{font-size:13px}.content .pinhanTileMini small{font-size:10px}.content .formatCard small,.content .authorPaths small{font-size:11px}.content .bookFacts dt{font-size:11px}.content .bookFacts dd{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.world *{scroll-behavior:auto!important}.world .wave i{animation:none!important}}

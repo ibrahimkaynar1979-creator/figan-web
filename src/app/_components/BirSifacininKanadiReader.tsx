@@ -22,6 +22,8 @@ const sections: Section[] = bskEpubSections.map(section =>
 );
 
 const STORAGE = "22reader-bir-sifacinin-kanadi";
+const chapterKey = (title:string) => title.toLocaleUpperCase("tr-TR").normalize("NFC").replace(/[^\p{L}\p{N}]/gu,"");
+
 const EPUB_STRUCTURE_VERSION = 2;
 const READER_FONTS: Record<ReaderFont, string> = {
   serif: 'Georgia, "Times New Roman", serif',
@@ -65,8 +67,20 @@ export default function BirSifacininKanadiReader() {
   }, []);
 
   useEffect(() => {
-    const raw = localStorage.getItem(STORAGE);
+    const requestedTitle = new URLSearchParams(window.location.search).get("bolum");
+    const requestedIndex = requestedTitle ? sections.findIndex(section => chapterKey(section.title) === chapterKey(requestedTitle)) : -1;
+    const openRequested = () => {
+      if(requestedIndex < 0) return;
+      setIndex(requestedIndex);
+      pendingReaderPage.current=0;
+      readerPageRef.current=0;
+      setReaderPage(0);
+      setResumePosition({index:requestedIndex,page:0});
+    };
+    let raw: string | null = null;
+    try {raw=localStorage.getItem(STORAGE);} catch {}
     if (!raw) {
+      openRequested();
       setStorageReady(true);
       return;
     }
@@ -164,6 +178,7 @@ export default function BirSifacininKanadiReader() {
         setUnderlines(safeUnderlines);
       }
     } catch {}
+    openRequested();
     setStorageReady(true);
   }, []);
 
@@ -886,7 +901,7 @@ export default function BirSifacininKanadiReader() {
               <div className={styles.coverTopLogo}>
                 <Image src="/22_yayinevi_logo_1.png" alt="22 Yayınevi" width={300} height={190} priority />
               </div>
-              <nav className={styles.readerLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href="/dinle/bir-sifacinin-kanadi">♫ Dinle</a></nav>
+              <nav className={styles.readerLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href={"/dinle/bir-sifacinin-kanadi"+(current ? "?bolum="+encodeURIComponent(current.title) : "")}>♫ Dinle</a></nav>
               <button className={styles.coverMenuButton} onClick={() => setPanel("toc")} aria-label="Menü">⋮</button>
             </>
           ) : (
@@ -1084,7 +1099,7 @@ export default function BirSifacininKanadiReader() {
               <button onClick={() => setPanel(null)}>×</button>
             </div>
             {panel === "toc" && <div className={styles.toc}>
-              <nav className={styles.readerLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href="/dinle/bir-sifacinin-kanadi">♫ Dinle</a></nav>
+              <nav className={styles.readerLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href={"/dinle/bir-sifacinin-kanadi"+(current ? "?bolum="+encodeURIComponent(current.title) : "")}>♫ Dinle</a></nav>
               <div className={styles.tocQuickActions}>
                 <button type="button" onClick={() => setPanel("bookmarks")}>
                   <span>★ Yer İşaretlerim</span>

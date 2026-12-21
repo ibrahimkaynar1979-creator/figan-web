@@ -1,0 +1,33 @@
+import type {Metadata} from "next";
+import {notFound} from "next/navigation";
+import {bskEpubSections} from "../../../../_data/bskEpub/sections";
+import EditorialFrame from "../../EditorialFrame";
+import styles from "../../editorial.module.css";
+
+const root="/yazarlar/figen-yavuz";
+const items={
+ "arayisin-yolculugu":{title:"Arayışın Yolculuğu",label:"Kitaptan seçki",description:"Bir Şifacının Kanadı’nın ilk bölümünden bir seçki.",image:"/figen-yavuz/book-world.webp",alt:"Açık kitap ve edebiyat dünyası"},
+ "pinhan":{title:"PİNHAN",label:"Koleksiyon dosyası",description:"Gizli, saklı, örtülü… Sembolün sanata, takıya ve söze uzanan yorumu.",image:"/figen-yavuz/pinhan-collection.webp",alt:"PİNHAN koleksiyonu, çerçeveli sembol, kolye ve kitapçık"},
+ "yazmak-ve-yayimlamak":{title:"Yazmak ve yayımlamak",label:"Yazarın dünyası",description:"Figen Yavuz, 22 Yayınevi ve bir eserin okura ulaşmasının farklı yolları.",image:"/figen-yavuz/portrait-profile.webp",alt:"Figen Yavuz’un suluboya profil portresi"}
+};
+type Slug=keyof typeof items;
+export function generateStaticParams(){return Object.keys(items).map(slug=>({slug}))}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
+ const {slug}=await params;const item=items[slug as Slug];if(!item)return {title:"Sayfa bulunamadı"};
+ return {title:{absolute:item.title+" | Figen Yavuz"},description:item.description,alternates:{canonical:root+"/yazilar/"+slug},openGraph:{title:item.title+" | Figen Yavuz",description:item.description,images:[item.image]},...(process.env.VERCEL_ENV==="preview"?{robots:{index:false,follow:false}}:{})};
+}
+export default async function Page({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;const item=items[slug as Slug];if(!item)notFound();
+ const excerpt=bskEpubSections.find(s=>s.title.toLocaleUpperCase("tr-TR").includes("ARAYIŞIN YOLCULUĞU"))?.paragraphs[0];
+ const isBook=slug==="arayisin-yolculugu",isPinhan=slug==="pinhan";
+ return <EditorialFrame section="Yazarın Defteri"><article>
+   <div className={styles.feature}><div className={styles.imagePanel} data-kind={isPinhan?"pinhan":""}><img src={item.image} alt={item.alt}/></div><div className={styles.copy}>
+   <span className={styles.eyebrow}>{item.label}</span><h1>{item.title}</h1><p>{item.description}</p>
+   <blockquote className={styles.quote}>{isPinhan?"“Her sır görünmek için değil, bazı hakikatler gönülde pinhan kalmak için vardır.”":"“Bazı yolculuklar insanı kendine götürür.”"}</blockquote>
+   <div className={styles.buttonRow}>{isBook?<><a className={styles.pill} href="/oku/bir-sifacinin-kanadi">Şimdi oku →</a><a className={styles.secondary} href="/dinle/bir-sifacinin-kanadi">Şimdi dinle</a></>:isPinhan?<a className={styles.pill} href={root+"#by-fi-collection"}>Koleksiyonu keşfet →</a>:<a className={styles.pill} href="/">22 Yayınevi →</a>}</div>
+   </div></div>
+   <div className={styles.editorialBody}>{isBook?<><h2>Bir Şifacının Kanadı</h2><p>Figen Yavuz · İnsanın Kendine Dönüş Yolculuğu · 2026</p>{excerpt&&<p className={styles.excerpt}>{excerpt}</p>}<p>İlk bölümün devamını ve eserin 85 bölümlük tamamını 22 Reader üzerinden inceleyebilirsiniz. Sesli kitap seçeneği 22 Audio’da yer almaktadır.</p></>:isPinhan?<><h2>Sembolün hikâyesi</h2><p>PİNHAN, insanın içinde taşıdığı manevi sırları ve ruhun mahremiyetini anlatır. Koleksiyon aynı sembolü üç farklı ifade biçiminde sunar: çerçeveli sanat eseri, sembol kolye ve anlam kitapçığı.</p><h2>Sanat, takı ve söz</h2><p>Çerçeveli yorum sembolü yaşam alanına taşırken, kolye taşınabilir bir sanat nesnesi olarak tasarlanmıştır. Anlam kitapçığı sembolün düşünsel dünyasına eşlik eder.</p><a className={styles.secondary} href={root+"/iletisim?konu=pinhan"}>Koleksiyon hakkında bilgi al →</a></>:<><h2>Eserden okura</h2><p>Figen Yavuz, 22 Yayınevi'nin kurucusu ve Bir Şifacının Kanadı'nın yazarıdır. Bu eser basılı kitap, e-kitap ve sesli kitap biçimleriyle sunulan yayıncılık dünyasının bir parçasıdır.</p><p>22 Reader, kitapların dijital olarak okunmasını; 22 Audio ise dinlenmesini sağlar. 22 Yayınevi'nin yayıncılık hizmetleri ve başvuru süreçleri yayınevinin kendi sitesinde yer alır.</p><div className={styles.buttonRow}><a className={styles.pill} href="/">Yayınevini keşfet →</a><a className={styles.secondary} href={root+"/iletisim?konu=yayincilik"}>İletişim</a></div></>}
+    <div className={styles.buttonRow}><a className={styles.secondary} href={root+"#calismalar"}>← Yazarın Defteri'ne dön</a></div>
+   </div>
+ </article></EditorialFrame>
+}

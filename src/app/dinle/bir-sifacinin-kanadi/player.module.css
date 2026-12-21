@@ -741,3 +741,9 @@
 .page[data-signature=true] .chapterStrip button{border:1px solid #c4af7d;border-radius:999px;font-weight:650;background:#ffffff12;padding:6px 9px}
 @media(max-width:520px){.page[data-signature=true] .content>h1{font-size:32px!important}.page[data-signature=true] .chapterStrip button{font-size:10px}.page[data-signature=true] .listeningLabel{padding:4px 9px}}
 @media(max-height:760px){.page[data-signature=true] .listeningLabel{padding-block:3px}.page[data-signature=true] .content>h1{font-size:29px!important}}
+
+/* Legible chapter names and explicit book/chapter timing. */
+.chapterText strong{white-space:normal;overflow-wrap:anywhere;line-height:1.28;overflow:visible;text-overflow:clip}
+.chapterText small{line-height:1.3;color:#49685d}
+.timeRow{gap:10px}
+.timeRow span:last-child{text-align:right}
