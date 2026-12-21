@@ -874,3 +874,41 @@
   .collectionSection .collectionCopy blockquote{font-size:23px;padding-inline:6px}
   .world .collectionButton{font-size:11.5px;padding-inline:10px}
 }
+
+/* A cream framed collection gallery, not a letterboxed dark panel.
+   Close-ups are useful links to the same actual product details. */
+.collectionPreviewGrid{display:none}
+@media(min-width:900px){
+  .collectionSection .collectionPhoto{
+    display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+    gap:13px;padding:22px;
+    overflow:hidden;background:linear-gradient(145deg,#f6f1e5,#e9e3d3);
+    border-right:1px solid #d4c7ac;
+  }
+  .collectionSection .collectionPhoto::before{content:none}
+  .collectionSection .collectionImage{
+    height:auto;min-height:0;width:100%;aspect-ratio:16/9;flex:none;
+    border-radius:12px;box-shadow:0 6px 18px #24342729;
+    background:#2b2924;
+  }
+  .collectionSection .collectionImage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .collectionPreviewGrid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  }
+  .collectionPreview{
+    position:relative;display:block;overflow:hidden;min-width:0;
+    aspect-ratio:1.05;border-radius:10px;border:1px solid #bfb08e;
+    background-image:url('/figen-yavuz/pinhan-collection.webp');
+    background-repeat:no-repeat;background-color:#272722;
+    box-shadow:0 3px 0 #c5b99d,0 7px 12px #24342718;
+    transition:filter .18s,transform .18s;
+  }
+  .collectionPreview span{
+    position:absolute;inset:auto 0 0;padding:15px 4px 5px;text-align:center;
+    color:#fff8e7;font-size:11px;font-weight:650;
+    background:linear-gradient(transparent,#142e23f0);
+  }
+  .collectionPreview:hover{filter:brightness(1.08);transform:translateY(-2px)}
+  .collectionPreview:active{transform:translateY(1px)}
+}
+@media(prefers-reduced-motion:reduce){.collectionPreview{transition:none}}

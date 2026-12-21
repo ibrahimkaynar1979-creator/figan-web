@@ -254,6 +254,9 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
               <img src={pinhan} width={1344} height={756} alt={tr("PİNHAN koleksiyonu: siyah çerçevede altın renkli sembol, kolye ve açık kitapçık","PİNHAN collection: gold-toned symbol in a black frame, necklace and open booklet")} loading="lazy"/>
               <span className={styles.collectionZoom}><Icon name="gallery" size={17}/>{tr("Görseli büyüt","View image")}</span>
             </button>
+            <div className={styles.collectionPreviewGrid} aria-label={tr("Koleksiyon yakın görünümleri","Collection close-ups")}>
+              {pieces.map(piece=><a key={piece.key} className={`${styles.collectionPreview} ${piece.photo}`} href={`#pinhan-${piece.key}`} aria-label={piece.name}><span>{piece.name}</span></a>)}
+            </div>
           </div>
           <div className={styles.collectionCopy}>
             <div className={styles.collectionWordmark} aria-label="By Fi Collection"><span>by fi</span><small>COLLECTION</small></div>
