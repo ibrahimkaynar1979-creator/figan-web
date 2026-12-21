@@ -201,14 +201,11 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
             <h1>{author.name}</h1>
             <blockquote>“{tr(author.heroQuote,"Some journeys lead us back to ourselves.")}”</blockquote>
             <p className={styles.credentials}>{tr("22 Yayınevi Kurucusu","Founder of 22 Publishing")} <span>|</span> {tr("Spiritüel Araştırmacı","Spiritual Researcher")}</p>
-            <div className={styles.signatureActions}>
-              <a href={contact} className={`${styles.signaturePill} ${styles.signatureGreen}`}><Icon name="mail" size={21}/>{tr("İletişim","Contact")}</a>
-              <a href="#hakkinda" className={`${styles.signaturePill} ${styles.signatureIvory}`}><Icon name="user" size={21}/>{tr("Hakkında","About")}</a>
-            </div>
-            <a className={`${styles.signatureBar} ${styles.signatureGreen} ${styles.signatureCollection}`} href="#by-fi-collection" aria-label={tr("By Fi Collection – PİNHAN koleksiyonunu keşfet","By Fi Collection – Explore the PİNHAN collection")}>
-              <span className={styles.signatureBrand} aria-hidden="true">by fi<small>COLLECTION</small></span>
-              <span className={styles.signatureBarLabel}>PİNHAN <small>{tr("Koleksiyonu","Collection")}</small></span>
-              <span className={styles.signatureGoldArrow}><Icon name="arrow" size={21}/></span>
+            <a className={`${styles.audioBar} ${styles.collectionBar}`} href="#by-fi-collection" aria-label={tr("By Fi Collection – PİNHAN koleksiyonunu keşfet","By Fi Collection – Explore the PİNHAN collection")}>
+              <span className={styles.mediaCover}><img src={pinhan} alt="" width={56} height={56}/></span>
+              <span className={styles.audioCopy}><small>{tr("Koleksiyonu Keşfet","Explore the collection")}</small><strong>By Fi Collection</strong><small>{tr("PİNHAN · Sembol, takı ve kitapçık","PİNHAN · Symbol, jewelry and booklet")}</small></span>
+              <span className={styles.collectionBarMark} aria-hidden="true">by fi<span>COLLECTION</span></span>
+              <span className={styles.playBtn}><Icon name="arrow" size={19}/></span>
             </a>
           </div>
           <div className={styles.shortcuts}>
@@ -222,15 +219,17 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
             </div>
           </div>
           {book && <div className={styles.mediaBars} aria-label={tr("Dijital kitap erişimi","Digital book access")}>
-            <a className={`${styles.signatureBar} ${styles.signatureGreen} ${styles.signatureListen}`} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}>
-              <span className={styles.signaturePlay}><Icon name="play" size={22}/></span>
-              <span className={styles.signatureBarLabel}>{tr("Şimdi Dinle","Listen now")}</span>
-              <span className={styles.signatureWave} aria-hidden="true">{Array.from({length:27},(_,i)=><i key={i} style={{height: 5 + Math.round(Math.abs(Math.sin(i*2.13)*Math.cos(i*.32))*27)}}/>)}</span>
+            <a className={styles.audioBar} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}>
+              <span className={styles.mediaCover}><img src={book.cover} alt="" width={56} height={56}/></span>
+              <span className={styles.audioCopy}><small>{tr("Şimdi Dinle","Listen now")}</small><strong>{book.title}</strong><small>{author.name}</small></span>
+              <span className={styles.wave} aria-hidden="true">{Array.from({length:27},(_,i)=><i key={i} style={{height: 6 + Math.round(Math.abs(Math.sin(i*2.13)*Math.cos(i*.32))*31), animationDelay: (i%7)*65+"ms"}}/>)}</span>
+              <span className={styles.playBtn}><Icon name="play" size={19}/></span>
             </a>
-            <a className={`${styles.signatureBar} ${styles.signatureGold} ${styles.signatureRead}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}>
-              <span className={styles.signatureReadIcon}><Icon name="book" size={31}/></span>
-              <span className={styles.signatureBarLabel}>{tr("Şimdi Oku","Read now")}</span>
-              <span className={styles.signatureBookTitle}>{book.title}</span>
+            <a className={`${styles.audioBar} ${styles.readerBar}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}>
+              <span className={styles.mediaCover}><img src={book.cover} alt="" width={56} height={56}/></span>
+              <span className={styles.audioCopy}><small>{tr("Şimdi Oku","Read now")}</small><strong>{book.title}</strong><small>{author.name}</small></span>
+              <span className={styles.readerMark} aria-hidden="true"><Icon name="reader" size={21}/><span>22 Reader</span></span>
+              <span className={styles.playBtn}><Icon name="arrow" size={19}/></span>
             </a>
           </div>}
           <div className={styles.newsletter} id="bulten">
