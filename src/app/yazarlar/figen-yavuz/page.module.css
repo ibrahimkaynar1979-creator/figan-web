@@ -709,3 +709,6 @@
 .galleryExpand{bottom:11px;right:11px;width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){.sectionNav,.editorialCard{scroll-behavior:auto}}
+/* Native deep links keep space for the compact sticky bar. Interactive links
+   are aligned to its actual rendered height in the author component. */
+.world .content section[id]{scroll-margin-top:77px}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import type { AuthorProfile } from "../../_data/authors";
 import styles from "./page.module.css";
 
@@ -41,7 +41,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const sections = ["by-fi-collection", "kitaplar", "hakkinda", "galeri", "calismalar"];
-        const active = sections.filter(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 140).pop();
+        const active = sections.filter(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 190).pop();
         setVisibleSection(active ? "#" + active : "");
       });
     };
@@ -140,13 +140,28 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
     { href:"#galeri", icon:"gallery", label:tr("Galeri","Gallery") },
     { href:"#calismalar", icon:"pen", label:tr("Yazılar","Writing") },
   ] as const;
+  function navigateSection(e: MouseEvent<HTMLElement>) {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    const hash = link?.getAttribute("href");
+    if (!hash || !["#fy-top", ...sectionNav.map(item=>item.href)].includes(hash)) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    setActiveHash(hash);
+    const navHeight = document.querySelector<HTMLElement>('[data-section-nav]')?.offsetHeight ?? 64;
+    const offset = hash === "#fy-top" ? 0 : navHeight + 20;
+    const top = hash === "#fy-top" ? 0 : Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
+    window.scrollTo({top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }
   const cards = [
     { href:"#galeri", icon:"pen", title:tr("Çizimler","Gallery"), subtitle:tr("Galeri ve görseller","Artwork and portraits") },
     { href:"/", icon:"book", title:"22 Yayınevi", subtitle:tr("Yayınevini keşfet","Explore the publisher") },
     { href:"#calismalar", icon:"compass", title:tr("Çalışmalar","Writing"), subtitle:tr("İçsel yolculuk","Inner journey") },
   ] as const;
   return (
-    <main className={styles.world} id="fy-top" lang={en ? "en" : "tr"}>
+    <main className={styles.world} id="fy-top" lang={en ? "en" : "tr"} onClick={navigateSection}>
       <div className={styles.topWrap}>
         <header className={styles.header}>
           <a href="#fy-top" className={styles.mark} aria-label="Figen Yavuz"><span>F</span><span>Y</span></a>
@@ -227,7 +242,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
         </section>
       </div>
       <div className={styles.content}>
-        <nav className={styles.sectionNav} aria-label={tr("Bölüm gezintisi","Section navigation")}>
+        <nav className={styles.sectionNav} data-section-nav aria-label={tr("Bölüm gezintisi","Section navigation")}>
           <a className={styles.sectionHome} href="#fy-top" aria-label={tr("Ana ekrana dön","Return to main screen")}><span aria-hidden="true">Fy</span><Icon name="chevron" size={13}/></a>
           <div>{sectionNav.map(item=><a key={item.href} href={item.href} aria-label={item.label} aria-current={visibleSection===item.href ? "location" : undefined}><Icon name={item.icon} size={19}/><small>{item.label}</small></a>)}</div>
         </nav>
