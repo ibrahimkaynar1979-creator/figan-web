@@ -785,3 +785,12 @@
 @media(min-width:900px) and (max-width:1199px){
   .world .heroImage{--fy-portrait-start:1.0;--fy-portrait-scale:1.01}
 }
+
+/* Same signature portrait treatment, with only Foça and İzmir sketches.
+   The mobile artwork itself contains the two landmarks and original halo. */
+@media(min-width:900px){
+  .topWrap::before{
+    opacity:.58;
+    mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 54%,transparent 75%);
+  }
+}

@@ -25,7 +25,7 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-const heroPortrait = "/figen-yavuz/portrait-color-v4.webp";
+const heroPortrait = "/figen-yavuz/portrait-izmir-foca-sketch.webp";
 const front = "/figen-yavuz/portrait-front.webp";
 const profile = "/figen-yavuz/portrait-profile.webp";
 const bookWorld = "/figen-yavuz/book-world.webp";
@@ -176,7 +176,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
         </header>
         <section className={styles.hero} aria-label={tr("Figen Yavuz","Figen Yavuz")}>
           <div className={styles.art}>
-            <img className={styles.heroImage} src={heroPortrait} alt={tr("Figen Yavuz, renkli sanatsal portre","Figen Yavuz, color artistic portrait")} width={1200} height={900} fetchPriority="high"/>
+            <img className={styles.heroImage} src={heroPortrait} alt={tr("Figen Yavuz, Foça ve İzmir çizimleriyle sanatsal portre","Figen Yavuz, artistic portrait with Foça and İzmir sketches")} width={1448} height={1086} fetchPriority="high"/>
             <div className={styles.artFade}/>
           </div>
           <nav className={styles.rail} aria-label={tr("Hızlı erişim","Quick links")}>
