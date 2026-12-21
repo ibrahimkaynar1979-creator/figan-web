@@ -912,3 +912,159 @@
   .collectionPreview:active{transform:translateY(1px)}
 }
 @media(prefers-reduced-motion:reduce){.collectionPreview{transition:none}}
+
+/* PİNHAN signature landing — its own compact, tactile hero, on the author's
+   continuous ivory canvas. The original product photograph stays intact. */
+.collectionSection{gap:32px}
+.pinhanHero{
+  display:grid;position:relative;isolation:isolate;min-width:0;gap:12px;
+  padding:7px 0 0;
+  grid-template-areas:"visual" "identity" "actions" "story";
+}
+.pinhanHero::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:-12px -7px 10%;
+  background:radial-gradient(ellipse at 11% 21%,#d5bf8d35,transparent 42%),radial-gradient(ellipse at 91% 56%,#b6c2a22b,transparent 38%);
+}
+.pinhanVisual{grid-area:visual;min-width:0;position:relative}
+.world .pinhanScene{
+  width:100%;aspect-ratio:1.48;position:relative;display:block;padding:0;overflow:hidden;
+  border:1px solid #b4a076;border-radius:20px;background:#26251f;color:#fff8e8;
+  box-shadow:inset 0 0 0 1px #fff2,0 4px 0 #93805d,0 12px 25px #2a372d2b;
+  cursor:zoom-in;
+}
+.pinhanScene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 54%;transition:transform .5s ease}
+.pinhanSceneZoom{
+  position:absolute;bottom:12px;right:12px;display:flex;align-items:center;gap:6px;
+  border:1px solid #d1bb8580;background:#1c342ae9;color:#fff9ec;
+  border-radius:30px;padding:7px 11px;font:700 11px/1.2 var(--sans);
+  box-shadow:0 4px 12px #0004;
+}
+.pinhanSceneCaption{
+  display:flex;align-items:center;gap:9px;padding:8px 4px 0;color:#6d6857;
+}
+.pinhanSceneCaption>span:first-child{color:#8b713d;font:italic 600 25px/.9 var(--serif);letter-spacing:-.08em}
+.pinhanSceneCaption small{font-size:10px;line-height:1.3}
+.pinhanDiamond{margin-left:auto;display:block;width:8px;height:8px;background:#b69a62;transform:rotate(45deg);flex:none}
+.pinhanIdentity{grid-area:identity;text-align:center;min-width:0}
+.pinhanBrand{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  color:#997b42;margin:0 auto 3px;line-height:1;
+}
+.pinhanBrand>span{width:35px;height:1px;background:linear-gradient(90deg,transparent,#b59b63)}
+.pinhanBrand>span:last-child{transform:rotate(180deg)}
+.pinhanBrand>div{font:italic 500 31px/.86 var(--serif);letter-spacing:-.065em;text-align:center}
+.pinhanBrand small{display:block;font:700 8px/1 var(--sans);letter-spacing:.24em;margin-top:5px}
+.pinhanIdentity h2{
+  font:500 clamp(56px,15vw,75px)/.94 var(--serif);letter-spacing:.035em;color:var(--ink);
+  margin:7px 0 2px;text-shadow:0 1px 0 #fff7;
+}
+.pinhanMeaning{font:italic 500 clamp(23px,5.7vw,30px)/1.08 var(--serif);color:#47604c;margin:5px 0!important}
+.pinhanIntro{font-size:12px;line-height:1.5;color:#536256;max-width:380px;margin:7px auto 0!important}
+.pinhanActions{grid-area:actions;display:grid;min-width:0;gap:11px}
+.pinhanTiles{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:11px;min-width:0}
+.pinhanTileHero{
+  display:flex;align-items:flex-end;position:relative;min-width:0;min-height:151px;overflow:hidden;
+  border-radius:15px;border:1px solid #9b936d;
+  background-image:linear-gradient(0deg,#123629f7 0%,#173b2edc 21%,#17362745 57%,transparent 86%),url('/figen-yavuz/pinhan-collection.webp');
+  background-repeat:no-repeat;background-color:#253329;background-size:100% 100%,215%;background-position:center,19% 39%;
+  box-shadow:inset 0 1px 0 #ffffff29,0 3px 0 #65745b,0 6px 13px #243a2b2c;
+  padding:13px 10px;color:#fff9eb!important;
+  transition:transform .18s,filter .18s;
+}
+.pinhanTileText{min-width:0;padding-right:23px}
+.pinhanTileText strong{display:block;font:600 clamp(22px,5.5vw,28px)/1 var(--serif);letter-spacing:-.02em;text-shadow:0 1px 4px #1238}
+.pinhanTileText small{display:block;font-size:10px;line-height:1.3;margin-top:6px}
+.pinhanTileArrow{position:absolute;bottom:12px;right:9px;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:linear-gradient(145deg,#f19678,#d56c4f);border:1px solid #fac3a3;color:white;box-shadow:0 2px 0 #a65a42,inset 0 1px 0 #fff5,0 4px 9px #172c2090}
+.pinhanTileStack{display:grid;grid-template-rows:1fr 1fr;gap:10px;min-width:0}
+.pinhanTileMini{
+  display:grid;grid-template-columns:42px minmax(0,1fr) 12px;align-items:center;gap:7px;
+  min-width:0;padding:7px;border:1px solid #d1c7af;border-radius:12px;color:var(--ink)!important;
+  background:linear-gradient(145deg,#fffdf6,#eee9d9);box-shadow:inset 0 1px 0 #fff9,0 3px 0 #c5bba1,0 6px 12px #203d2a14;transition:transform .18s,filter .18s;
+}
+.pinhanTilePhoto{
+  width:100%;height:49px;display:block;border:1px solid #beae89;border-radius:7px;
+  background-image:url('/figen-yavuz/pinhan-collection.webp');background-repeat:no-repeat;background-color:#2e3028;
+}
+.pinhanTileMini strong,.pinhanTileMini small{display:block;line-height:1.18}
+.pinhanTileMini strong{font:750 12px/1.18 var(--sans)}
+.pinhanTileMini small{font-size:10px;margin-top:4px;color:#637064}
+.pinhanTileMini>svg{width:12px;color:#5b6c5a}
+.pinhanContact{
+  display:grid;grid-template-columns:43px minmax(0,1fr) 36px;align-items:center;gap:10px;
+  padding:9px 10px;min-height:64px;
+  background:linear-gradient(115deg,#143e2f,#395848);border:1px solid #a9976a;border-radius:13px;
+  color:#fff9e9!important;box-shadow:inset 0 1px 0 #f8e5b14d,0 3px 0 #173628,0 7px 16px #253d2e24;
+  transition:transform .18s,filter .18s;
+}
+.pinhanContactIcon{width:42px;height:42px;display:grid;place-items:center;border-radius:9px;border:1px solid #c3ac778c;background:#f0d9a519;color:#ecd4a0}
+.pinhanContact strong,.pinhanContact small{display:block;line-height:1.24}
+.pinhanContact strong{font-size:13px;font-weight:750}
+.pinhanContact small{font-size:10px;margin-top:4px;color:#dddbc7}
+.pinhanContactArrow{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#ecd7a6,#b99c61);color:#1b3c2d;border:1px solid #ead5a6;box-shadow:0 2px 0 #8c784c,inset 0 1px 0 #fff8}
+.pinhanStory{
+  grid-area:story;text-align:center;border-block:1px solid #d1c29d;
+  margin-top:10px;padding:17px 10px 15px;min-width:0;
+  background:radial-gradient(ellipse at center,#fffdf395,transparent 75%);
+}
+.pinhanStory blockquote{font:italic 500 clamp(22px,5.6vw,28px)/1.2 var(--serif);color:#294c39;margin:0}
+.pinhanStory p{font-size:12px;line-height:1.5;color:#596457;margin:9px auto 0;max-width:430px}
+.collectionSection .pieceCard{scroll-margin-top:90px}
+.collectionSection .pieceCopy a{color:#294d38;font-weight:750}
+@media (hover:hover){
+  .pinhanScene:hover img{transform:scale(1.025)}
+  .pinhanTileHero:hover,.pinhanTileMini:hover,.pinhanContact:hover{transform:translateY(-2px);filter:brightness(1.045)}
+}
+.pinhanTileHero:active,.pinhanTileMini:active,.pinhanContact:active{transform:translateY(2px)}
+.pinhanScene:focus-visible,.pinhanTileHero:focus-visible,.pinhanTileMini:focus-visible,.pinhanContact:focus-visible{outline:3px solid #da875f;outline-offset:3px}
+@media(min-width:900px){
+  .collectionSection{gap:42px}
+  .pinhanHero{
+    grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+    grid-template-areas:"visual identity" "visual actions" "story story";
+    column-gap:clamp(28px,4vw,58px);row-gap:21px;padding:15px 4px 0;align-items:center;
+  }
+  .pinhanHero::before{inset:-18px -18px 0}
+  .pinhanVisual{align-self:center}
+  .world .pinhanScene{aspect-ratio:1.35;border-radius:24px}
+  .pinhanSceneZoom{bottom:16px;right:16px;font-size:12px;padding:9px 13px}
+  .pinhanSceneCaption{padding-top:11px}
+  .pinhanSceneCaption>span:first-child{font-size:31px}
+  .pinhanSceneCaption small{font-size:12px}
+  .pinhanIdentity{text-align:left;align-self:end;padding:5px 0 0}
+  .pinhanBrand{justify-content:flex-start;margin-left:0}
+  .pinhanBrand>span:first-child{display:none}
+  .pinhanBrand>div{font-size:42px}
+  .pinhanIdentity h2{font-size:clamp(77px,7.5vw,111px);margin:11px 0 5px}
+  .pinhanMeaning{font-size:32px}
+  .pinhanIntro{font-size:15px;margin:11px 0 0!important;max-width:420px}
+  .pinhanActions{align-self:start;gap:13px}
+  .pinhanTiles{gap:12px}
+  .pinhanTileHero{min-height:180px;padding:16px}
+  .pinhanTileText{padding-right:30px}
+  .pinhanTileText strong{font-size:31px}
+  .pinhanTileText small{font-size:12px}
+  .pinhanTileArrow{width:38px;height:38px;right:12px;bottom:15px}
+  .pinhanTileMini{grid-template-columns:55px minmax(0,1fr) 15px;padding:9px;gap:10px}
+  .pinhanTilePhoto{height:57px}
+  .pinhanTileMini strong{font-size:14px}
+  .pinhanTileMini small{font-size:11px}
+  .pinhanContact{min-height:68px;grid-template-columns:47px minmax(0,1fr) 40px}
+  .pinhanContact strong{font-size:15px}
+  .pinhanContact small{font-size:11px}
+  .pinhanContactIcon{width:46px;height:46px}
+  .pinhanContactArrow{width:39px;height:39px}
+  .pinhanStory{padding:17px 15%;margin-top:9px}
+  .pinhanStory blockquote{font-size:31px}
+  .pinhanStory p{font-size:14px;max-width:600px}
+}
+@media(max-width:360px){
+  .pinhanHero{gap:10px}
+  .pinhanTiles{gap:8px}
+  .pinhanTileMini{grid-template-columns:32px minmax(0,1fr) 10px;gap:5px;padding:5px}
+  .pinhanTileMini strong{font-size:11px}
+  .pinhanTileMini small{font-size:9px}
+  .pinhanTilePhoto{height:45px}
+  .pinhanTileHero{padding:11px 8px}
+  .pinhanTileText strong{font-size:22px}
+  .pinhanContact{gap:8px}
+}

@@ -247,27 +247,42 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
           <div>{sectionNav.map(item=><a key={item.href} href={item.href} aria-label={item.label} aria-current={visibleSection===item.href ? "location" : undefined}><Icon name={item.icon} size={19}/><small>{item.label}</small></a>)}</div>
         </nav>
         <section className={styles.collectionSection} id="by-fi-collection" aria-labelledby="by-fi-title">
-        <div className={styles.sectionHeading}><h2 id="by-fi-title">By Fi Collection</h2></div>
-        <div className={styles.collection}>
-          <div className={styles.collectionPhoto}>
-            <button type="button" className={styles.collectionImage} onClick={()=>setLightbox(pinhan)} aria-label={tr("PİNHAN koleksiyon görselini büyüt","Enlarge PİNHAN collection image")}>
-              <img src={pinhan} width={1344} height={756} alt={tr("PİNHAN koleksiyonu: siyah çerçevede altın renkli sembol, kolye ve açık kitapçık","PİNHAN collection: gold-toned symbol in a black frame, necklace and open booklet")} loading="lazy"/>
-              <span className={styles.collectionZoom}><Icon name="gallery" size={17}/>{tr("Görseli büyüt","View image")}</span>
+        <div className={styles.pinhanHero}>
+          <div className={styles.pinhanVisual}>
+            <button type="button" className={styles.pinhanScene} onClick={()=>setLightbox(pinhan)} aria-label={tr("PİNHAN koleksiyon görselini büyüt","Enlarge PİNHAN collection image")}>
+              <img src={pinhan} width={1344} height={756} alt={tr("PİNHAN koleksiyonu: siyah çerçeve, altın renkli sembol kolye ve açık kitapçık","PİNHAN collection: black frame, gold-toned symbol pendant and open booklet")} loading="lazy"/>
+              <span className={styles.pinhanSceneZoom}><Icon name="gallery" size={17}/>{tr("Görseli büyüt","View image")}</span>
             </button>
-            <div className={styles.collectionPreviewGrid} aria-label={tr("Koleksiyon yakın görünümleri","Collection close-ups")}>
-              {pieces.map(piece=><a key={piece.key} className={`${styles.collectionPreview} ${piece.photo}`} href={`#pinhan-${piece.key}`} aria-label={piece.name}><span>{piece.name}</span></a>)}
-            </div>
           </div>
-          <div className={styles.collectionCopy}>
-            <div className={styles.collectionWordmark} aria-label="By Fi Collection"><span>by fi</span><small>COLLECTION</small></div>
-            <h3 className={styles.pinhanTitle}>PİNHAN</h3>
-            <p className={styles.collectionMeaning}>{tr("Gizli, saklı, örtülü…","Hidden, concealed, veiled…")}</p>
-            <p className={styles.collectionDescription}>{tr("Sembolün anlamını sanata, takıya ve söze taşıyan bir koleksiyon. PİNHAN, insanın içinde taşıdığı manevi sırları ve ruhun mahremiyetini anlatır.","A collection bringing the meaning of a symbol into art, jewelry and words. PİNHAN speaks of the spiritual secrets one carries within and the intimacy of the soul.")}</p>
-            <blockquote>“{tr("Her sır görünmek için değil, bazı hakikatler gönülde pinhan kalmak için vardır.","Not every secret is meant to be seen; some truths are meant to remain hidden in the heart.")}”</blockquote>
-            <nav className={`${styles.authorPaths} ${styles.collectionPaths}`} aria-label={tr("Koleksiyon parçaları","Collection pieces")}>
-              {pieces.map(piece=><a key={piece.key} href={`#pinhan-${piece.key}`}><Icon name={piece.key==="art" ? "gallery" : piece.key==="jewelry" ? "compass" : "book"}/><span><strong>{piece.name}</strong><small>{piece.key==="art" ? tr("Sanatsal sembol","Artistic symbol") : piece.key==="jewelry" ? tr("Takı koleksiyonu","Jewelry collection") : tr("Sembolün anlamı","Meaning of the symbol")}</small></span><Icon name="chevron" size={16}/></a>)}
+          <div className={styles.pinhanIdentity}>
+            <div className={styles.pinhanBrand}><span/><div>by fi<small>COLLECTION</small></div><span/></div>
+            <h2 id="by-fi-title">PİNHAN</h2>
+            <p className={styles.pinhanMeaning}>{tr("Gizli, saklı, örtülü…","Hidden, concealed, veiled…")}</p>
+            <p className={styles.pinhanIntro}>{tr("Sembolün anlamını sanata, takıya ve söze taşıyan bir koleksiyon.","A collection bringing the meaning of a symbol into art, jewelry and words.")}</p>
+          </div>
+          <div className={styles.pinhanActions}>
+            <nav className={styles.pinhanTiles} aria-label={tr("Koleksiyon parçaları","Collection pieces")}>
+              <a className={`${styles.pinhanTileHero} ${pieces[0].photo}`} href="#pinhan-art">
+                <div className={styles.pinhanTileText}><strong>{pieces[0].name}</strong><small>{tr("Sanat ve sembol","Art and symbol")}</small></div>
+                <span className={styles.pinhanTileArrow}><Icon name="arrow" size={19}/></span>
+              </a>
+              <div className={styles.pinhanTileStack}>
+                {pieces.slice(1).map(piece=><a key={piece.key} className={styles.pinhanTileMini} href={`#pinhan-${piece.key}`}>
+                  <span aria-hidden="true" className={`${styles.pinhanTilePhoto} ${piece.photo}`}/>
+                  <span><strong>{piece.name}</strong><small>{piece.key==="jewelry" ? tr("Takı koleksiyonu","Jewelry collection") : tr("Sembolün anlamı","Meaning of the symbol")}</small></span>
+                  <Icon name="chevron" size={16}/>
+                </a>)}
+              </div>
             </nav>
-            <a className={`${styles.primary} ${styles.collectionButton}`} href={collectionContact}><Icon name="mail" size={18}/>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}<Icon name="arrow" size={18}/></a>
+            <a className={styles.pinhanContact} href={collectionContact}>
+              <span className={styles.pinhanContactIcon}><Icon name="mail" size={22}/></span>
+              <span><strong>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}</strong><small>By Fi Collection · PİNHAN</small></span>
+              <span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span>
+            </a>
+          </div>
+          <div className={styles.pinhanStory}>
+            <blockquote>“{tr("Her sır görünmek için değil, bazı hakikatler gönülde pinhan kalmak için vardır.","Not every secret is meant to be seen; some truths are meant to remain hidden in the heart.")}”</blockquote>
+            <p>{tr("PİNHAN, insanın içinde taşıdığı manevi sırları ve ruhun mahremiyetini anlatır.","PİNHAN speaks of the spiritual secrets one carries within and the intimacy of the soul.")}</p>
           </div>
         </div>
         <div className={styles.collectionDetails}>
