@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import type { AuthorProfile } from "../../_data/authors";
 import styles from "./page.module.css";
 
@@ -34,10 +34,26 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
   const [en, setEn] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const [newsletterOpen, setNewsletterOpen] = useState(false);
+  const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "sending" | "success" | "unavailable" | "invalid" | "limited">("idle");
   const tr = (turkish: string, english: string) => en ? english : turkish;
   const book = author.books.find(b => b.featured) ?? author.books[0];
   const contact = "mailto:info@22yayinevi.com?subject=" + encodeURIComponent(tr("Figen Yavuz ile iletişim", "Contact Figen Yavuz"));
   const subscribe = "mailto:info@22yayinevi.com?subject=" + encodeURIComponent(tr("Figen Yavuz bülten aboneliği talebi", "Figen Yavuz newsletter request")) + "&body=" + encodeURIComponent(tr("Merhaba, Figen Yavuz'un yeni yazıları ve duyuruları hakkında e-posta ile bilgi almak istiyorum.", "Hello, I would like to receive news about Figen Yavuz's writing and announcements by email."));
+  async function signup(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (newsletterStatus === "sending") return;
+    const form = new FormData(e.currentTarget);
+    setNewsletterStatus("sending");
+    try {
+      const res = await fetch("/api/yazarlar/figen-yavuz/bulten", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({email:form.get("email"), consent:form.get("consent")==="on", website:form.get("website")}),
+      });
+      const data = await res.json();
+      setNewsletterStatus(res.ok && data.success ? "success" : res.status===429 ? "limited" : res.status===400 ? "invalid" : "unavailable");
+    } catch { setNewsletterStatus("unavailable"); }
+  }
   const nav = [
     { id:"#kitaplar", label:tr("Kitaplarım","My books"), icon:"book" },
     { id:"#galeri", label:tr("Çizimler","Gallery"), icon:"gallery" },
@@ -96,7 +112,7 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
             <a className={styles.audioBar} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}>
               <span className={styles.mediaCover}><img src={book.cover} alt="" width={56} height={56}/></span>
               <span className={styles.audioCopy}><small>{tr("Şimdi Dinle","Listen now")}</small><strong>{book.title}</strong><small>{author.name}</small></span>
-              <span className={styles.wave} aria-hidden="true">{Array.from({length:27},(_,i)=><i key={i} style={{height: 6 + Math.round(Math.abs(Math.sin(i*2.13)*Math.cos(i*.32))*31)}}/>)}</span>
+              <span className={styles.wave} aria-hidden="true">{Array.from({length:27},(_,i)=><i key={i} style={{height: 6 + Math.round(Math.abs(Math.sin(i*2.13)*Math.cos(i*.32))*31), animationDelay: (i%7)*65+"ms"}}/>)}</span>
               <span className={styles.playBtn}><Icon name="play" size={19}/></span>
             </a>
             <a className={`${styles.audioBar} ${styles.readerBar}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}>
@@ -106,7 +122,24 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
               <span className={styles.playBtn}><Icon name="arrow" size={19}/></span>
             </a>
           </div>}
-          <a className={styles.newsBar} href={subscribe}><span className={styles.newsIcon}><Icon name="mail" size={23}/></span><span><strong>{tr("Bültene Katıl","Join the newsletter")}</strong><small>{tr("E-posta ile abonelik talebi.","Request updates by email.")}</small></span><span className={styles.subscribe}>{tr("Abone Ol","Subscribe")} <Icon name="arrow" size={15}/></span></a>
+          <div className={styles.newsletter}>
+            <button type="button" className={styles.newsBar} aria-expanded={newsletterOpen} aria-controls="fy-newsletter" onClick={()=>setNewsletterOpen(!newsletterOpen)}>
+              <span className={styles.newsIcon}><Icon name="mail" size={23}/></span><span><strong>{tr("Bültene Katıl","Join the newsletter")}</strong><small>{tr("Yeni yazılar ve duyurular.","New writing and announcements.")}</small></span><span className={styles.subscribe}>{tr("Abone Ol","Subscribe")} <Icon name={newsletterOpen ? "close" : "arrow"} size={15}/></span>
+            </button>
+            {newsletterOpen && <div id="fy-newsletter" className={styles.newsForm}>
+              {newsletterStatus === "success" ? <p role="status">{tr("Abonelik talebiniz kaydedildi. Teşekkür ederiz.","Your subscription request has been recorded. Thank you.")}</p> :
+                <form onSubmit={signup}>
+                  <label htmlFor="fy-news-email">{tr("E-posta adresiniz","Your email address")}</label>
+                  <input id="fy-news-email" name="email" type="email" maxLength={254} autoComplete="email" required placeholder="ornek@eposta.com"/>
+                  <div className={styles.trap} aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off"/></div>
+                  <label className={styles.consent}><input type="checkbox" name="consent" required/><span>{tr("Yeni yazı ve duyuruları e-postayla almak istiyorum. İstediğim zaman info@22yayinevi.com adresinden abonelikten çıkabilirim.","I agree to receive writing and announcements by email. I can unsubscribe anytime via info@22yayinevi.com.")} <a href="/gizlilik">{tr("Gizlilik","Privacy")}</a></span></label>
+                  <button className={styles.primary} type="submit" disabled={newsletterStatus==="sending"}>{newsletterStatus==="sending" ? tr("Kaydediliyor…","Submitting…") : tr("Aboneliği onayla","Confirm subscription")}</button>
+                  {newsletterStatus==="unavailable" && <p role="alert">{tr("Abonelik şu anda kaydedilemiyor.","Subscription is currently unavailable.")} <a href={subscribe}>{tr("E-posta ile talep gönderin.","Send a request by email.")}</a></p>}
+                  {newsletterStatus==="limited" && <p role="alert">{tr("Çok fazla istek gönderildi. Daha sonra tekrar deneyin.","Too many requests. Please try later.")}</p>}
+                  {newsletterStatus==="invalid" && <p role="alert">{tr("E-posta adresinizi ve onayınızı kontrol edin.","Check your email address and consent.")}</p>}
+                </form>}
+            </div>}
+          </div>
           <div className={styles.thumbRail} aria-label={tr("Görsel dünya","Visual world")}>
             {[bookWorld,heroPortrait,book?.cover || "/22-yayinevi-logo.webp",front].map((src,i)=><button key={src} onClick={()=>setLightbox(src)} aria-label={tr("Görseli büyüt","Enlarge image")+" "+(i+1)}><img src={src} alt="" loading="lazy"/></button>)}
           </div>
@@ -139,3 +172,4 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
     </main>
   );
 }
+
