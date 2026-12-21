@@ -1227,3 +1227,31 @@
 .readerLinks a{font-size:11px;padding-inline:8px}
 }
 :global(body):has(.reader) :global(vercel-live-feedback){display:none!important}
+
+/* Match the author portal on the cover only; do not override reading themes. */
+.reader[data-reading="false"]{--bg:#efecdf;--surface:#f8f5eb;--text:#183a2d;--muted:#526455;--line:#d6cfb9;--accent:#2c5944;--accent-soft:#e7e8dc;background:#efecdf}
+.reader[data-reading="false"] .stage{background:#f7f4e9;border-color:#c8b999}
+.reader[data-reading="false"] .sidebar{background:linear-gradient(155deg,#fcf8ed,#ece8d9);border-right:1px solid #d5c8ab}
+.reader[data-reading="false"] .topbar{background:linear-gradient(140deg,#fbf8ef,#f0ecdf);border-bottom:1px solid #d8ccb1}
+.reader[data-reading="false"] .readingArea{background:radial-gradient(ellipse at 50% 31%,#fffdf5 0%,#f2efdf 63%,#ece7d7 100%)}
+.reader[data-reading="false"] .coverAuthor{font-family:"Cormorant Garamond Variable","Cormorant Garamond",Georgia,serif!important;font-weight:600;letter-spacing:-.035em;color:#183a2d}
+.reader[data-reading="false"] .coverPublisher{color:#687765}
+.reader[data-reading="false"] .coverScreen .startButton{background:linear-gradient(145deg,#386b50,#163e30 76%)!important;border:1px solid #829775!important;box-shadow:0 3px 0 #153b2b,0 9px 18px #193b302d,inset 0 1px 0 #fff3!important;border-radius:999px!important}
+.reader[data-reading="false"] .coverStats{padding:12px 7px;border:1px solid #d5c8ad;background:linear-gradient(145deg,#fffdf4,#eee7d8);border-radius:12px;box-shadow:0 2px 0 #c9bda3,0 5px 12px #243f2e10}
+.reader[data-reading="false"] .coverStats span{color:#315341!important}
+.reader[data-reading="false"] .coverStats svg{stroke:#ad8852!important}
+.reader[data-reading="false"] .coverReaderBrand{border-top-color:#caba96}
+.readerLinks a{gap:5px;color:var(--text);font-family:"Manrope Variable","Manrope",Arial,sans-serif;font-weight:650}
+.reader[data-reading="false"] .readerLinks a{color:#214936;background:linear-gradient(145deg,#fffdf4,#eee7d8);border-color:#cfc2a3;box-shadow:0 2px 0 #c7bda5,0 4px 6px #243e2e12;border-radius:10px}
+.reader[data-reading="false"] .readerLinks a:first-child{background:linear-gradient(145deg,#406a51,#244a37);color:#fff7e8;box-shadow:0 2px 0 #193b2c;border-color:#78927b}
+.fyMark{font:600 22px/.9 "Cormorant Garamond Variable","Cormorant Garamond",Georgia,serif;letter-spacing:-.11em;padding-right:2px;color:#d9b76e}
+.reader[data-reading="false"] .coverMenuButton{color:#214936;border-radius:10px}
+@media(max-width:520px){
+.reader[data-reading="false"]{background:#eee9da}
+.reader[data-reading="false"] .stage{border:1px solid #d0c1a3;border-radius:22px;box-shadow:0 3px 0 #d0c3a7,0 8px 19px #193c3020}
+.reader[data-reading="false"] .coverAuthor{font-size:36px!important}
+.reader[data-reading="false"] .coverStats{padding:9px 1px;max-width:96%!important}
+.reader[data-reading="false"] .coverStats span{font-size:11px!important;padding:0 8px!important}
+.reader[data-reading="false"] .coverReaderBrand{margin-top:15px!important;padding-top:10px!important}
+}
+@media(max-height:680px){.reader[data-reading="false"] .coverStats{padding-block:5px}.reader[data-reading="false"] .coverScreen .startButton{margin-top:10px!important}.reader[data-reading="false"] .coverReaderBrand{margin-top:10px!important;padding-top:7px!important}}

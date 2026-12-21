@@ -718,3 +718,26 @@
 .authorLinks a{font-size:11px;padding-inline:8px}
 }
 :global(body):has(.page) :global(vercel-live-feedback){display:none!important}
+
+/* Author signature: paper, forest, gold and terracotta; playback logic unchanged. */
+.page[data-signature=true]{--bg:#eee9da;--surface:#f7f4e9;--text:#183a2d;--muted:#526455;--line:#d7ccb2;--accent:#2a5742;background:#eee9da}
+.page[data-signature=true] .stage{background:#f7f4e9;border:1px solid #d0c1a3;border-radius:22px;box-shadow:0 3px 0 #cfc1a5,0 8px 20px #1f432f1c}
+.page[data-signature=true] .topbar{background:linear-gradient(145deg,#fbf8ee,#f1ebdc);border-bottom:1px solid #d6c9ac}
+.page[data-signature=true] .content{background:radial-gradient(ellipse at 50% 25%,#fffdf5 0%,#f6f2e8 53%,#ebe6d8 100%)}
+.page[data-signature=true] .content>h1{font-family:"Cormorant Garamond Variable","Cormorant Garamond",Georgia,serif!important;font-weight:650;letter-spacing:-.035em;font-size:clamp(32px,4vw,46px)!important;color:#183a2d}
+.page[data-signature=true] .nowPlaying h2{font-family:"Cormorant Garamond Variable","Cormorant Garamond",Georgia,serif!important;font-weight:600;color:#244b37}
+.page[data-signature=true] .listeningLabel{border:1px solid #cfc5ac;background:#fff9e9;border-radius:999px;padding:5px 11px;box-shadow:0 2px 0 #d6cbb4}
+.page[data-signature=true] .listeningLabel span{color:#3b5743}
+.page[data-signature=true] .menuButton{background:linear-gradient(#fffdf6,#ebe5d7);border-color:#cfc3a7;box-shadow:0 2px 0 #cbbfa6}
+.page[data-signature=true] .authorLinks a{gap:5px;font-family:"Manrope Variable","Manrope",Arial,sans-serif;background:linear-gradient(145deg,#fffdf4,#eee7d8);border-color:#cfc2a3;box-shadow:0 2px 0 #c7bda5,0 3px 6px #243e2e12;border-radius:10px}
+.page[data-signature=true] .authorLinks a:first-child{background:linear-gradient(145deg,#406a51,#244a37);color:#fff7e8;box-shadow:0 2px 0 #193b2c;border-color:#78927b}
+.fyMark{font:600 22px/.9 "Cormorant Garamond Variable","Cormorant Garamond",Georgia,serif;letter-spacing:-.11em;padding-right:2px;color:#e1c17c}
+.page[data-signature=true] .play{background:radial-gradient(circle at 30% 18%,#49775b,#254936 55%,#15382b);border-color:#d2b579;box-shadow:0 4px 0 #173b2b,0 9px 18px #1f3c2e35,inset 0 1px 0 #ffffff30}
+.page[data-signature=true] .range{background:linear-gradient(90deg,#d97b59 var(--progress),#d8d0b8 var(--progress))}
+.page[data-signature=true] .range::-webkit-slider-thumb{background:#d77a57;border-color:#f3d0a9}
+.page[data-signature=true] .range::-moz-range-thumb{background:#d77a57;border-color:#f3d0a9}
+.page[data-signature=true] .chapterStrip{background:linear-gradient(135deg,#2f5943,#244735);border:1px solid #8a9d7e;color:#fff9ed;box-shadow:0 3px 0 #173a2a,0 5px 12px #1e3c2c20}
+.page[data-signature=true] .chapterStrip span,.page[data-signature=true] .chapterStrip strong,.page[data-signature=true] .chapterStrip button{color:#fff5df}
+.page[data-signature=true] .chapterStrip button{border:1px solid #c4af7d;border-radius:999px;font-weight:650;background:#ffffff12;padding:6px 9px}
+@media(max-width:520px){.page[data-signature=true] .content>h1{font-size:32px!important}.page[data-signature=true] .chapterStrip button{font-size:10px}.page[data-signature=true] .listeningLabel{padding:4px 9px}}
+@media(max-height:760px){.page[data-signature=true] .listeningLabel{padding-block:3px}.page[data-signature=true] .content>h1{font-size:29px!important}}

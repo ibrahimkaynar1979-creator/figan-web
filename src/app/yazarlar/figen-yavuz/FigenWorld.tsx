@@ -34,6 +34,22 @@ const pinhan = "/figen-yavuz/pinhan-collection.webp";
 export default function FigenWorld({ author }: { author: AuthorProfile }) {
   const [en, setEn] = useState(false);
   const [activeHash, setActiveHash] = useState("");
+  const [visibleSection, setVisibleSection] = useState("");
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const sections = ["by-fi-collection", "kitaplar", "hakkinda", "galeri", "calismalar"];
+        const active = sections.filter(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 140).pop();
+        setVisibleSection(active ? "#" + active : "");
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, []);
   const [galleryFilter, setGalleryFilter] = useState<"all" | "portraits" | "symbols" | "literature">("all");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
@@ -117,6 +133,13 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
     { id:"/", label:"22 Yayınevi", icon:"link" },
   ] as const;
   const quickNav = [...nav.slice(0, -1), { id:"#hakkinda", label:tr("Hakkında","About"), icon:"user" as const }];
+  const sectionNav = [
+    { href:"#by-fi-collection", icon:"compass", label:"By Fi" },
+    { href:"#kitaplar", icon:"book", label:tr("Kitaplar","Books") },
+    { href:"#hakkinda", icon:"user", label:tr("Yazar","Author") },
+    { href:"#galeri", icon:"gallery", label:tr("Galeri","Gallery") },
+    { href:"#calismalar", icon:"pen", label:tr("Yazılar","Writing") },
+  ] as const;
   const cards = [
     { href:"#galeri", icon:"pen", title:tr("Çizimler","Gallery"), subtitle:tr("Galeri ve görseller","Artwork and portraits") },
     { href:"/", icon:"book", title:"22 Yayınevi", subtitle:tr("Yayınevini keşfet","Explore the publisher") },
@@ -204,6 +227,10 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
         </section>
       </div>
       <div className={styles.content}>
+        <nav className={styles.sectionNav} aria-label={tr("Bölüm gezintisi","Section navigation")}>
+          <a className={styles.sectionHome} href="#fy-top" aria-label={tr("Ana ekrana dön","Return to main screen")}><span aria-hidden="true">Fy</span><Icon name="chevron" size={13}/></a>
+          <div>{sectionNav.map(item=><a key={item.href} href={item.href} aria-label={item.label} aria-current={visibleSection===item.href ? "location" : undefined}><Icon name={item.icon} size={19}/><small>{item.label}</small></a>)}</div>
+        </nav>
         <section className={styles.collectionSection} id="by-fi-collection" aria-labelledby="by-fi-title">
         <div className={styles.collection}>
           <div className={styles.collectionPhoto}>
@@ -228,40 +255,47 @@ export default function FigenWorld({ author }: { author: AuthorProfile }) {
           <div className={styles.sectionHeading}><h2>{tr("PİNHAN koleksiyon parçaları","PİNHAN collection pieces")}</h2></div>
           <div className={styles.pieceGrid}>{pieces.map(piece=><article className={styles.pieceCard} key={piece.key}>
             <button className={`${styles.piecePhoto} ${piece.photo}`} type="button" onClick={()=>setLightbox(pinhan)} aria-label={tr("Koleksiyon görselini büyüt: ","Enlarge collection image: ")+piece.name}/>
-            <div className={styles.pieceCopy}><h3>{piece.name}</h3><p>{piece.description}</p><a href={pieceInquiry(piece.name)}>{tr("Bilgi al","Enquire")} <Icon name="arrow" size={16}/></a></div>
+            <div className={styles.pieceCopy}><h3>{piece.name}</h3><p>{piece.description}</p><a href={pieceInquiry(piece.name)}>{tr("Bilgi al","Enquire")} <span className={styles.inlineArrow}><Icon name="arrow" size={15}/></span></a></div>
           </article>)}</div>
         </div>
         </section>
         <section className={styles.bookSection} id="kitaplar">
-          <div className={styles.sectionHeading}><span>{tr("YAZARIN KİTAPLIĞI","THE AUTHOR'S LIBRARY")}</span><h2>{tr("Eserlerim","My works")}</h2></div>
+          <div className={styles.sectionHeading}><h2>{tr("Kitaplarım","My books")}</h2></div>
           {author.books.map(b=><article key={b.slug} className={styles.featureBook}>
-            <div className={styles.coverStage}><img src={b.cover} alt={b.title} loading="lazy"/></div>
-            <div className={styles.bookDetail}><span className={styles.eyebrow}>{b.year} · {tr("İÇSEL YOLCULUK","INNER JOURNEY")}</span><h3>{b.title}</h3><p className={styles.subtitle}>{tr(b.subtitle,"The journey of returning to oneself")}</p><p>{tr("Bazen en derin acılar en güzel kanatları büyütür. Bir insanın kendini yeniden keşfetmesine uzanan bir yolculuk.","Sometimes the deepest pain grows the most beautiful wings. A journey of rediscovering oneself.")}</p>
+            <div className={styles.bookShowcase}>
+              <div className={styles.coverStage}><img src={b.cover} alt={b.title} loading="lazy"/></div>
+              <div className={styles.bookDetail}><span className={styles.bookEdition}>{b.year} · {tr("İÇSEL YOLCULUK","INNER JOURNEY")}</span><h3>{b.title}</h3><p className={styles.subtitle}>{tr(b.subtitle,"The journey of returning to oneself")}</p><p className={styles.bookByline}>{author.name}</p></div>
+            </div>
+            <div className={styles.bookAccess}>
+              <p>{tr("Bazen en derin acılar en güzel kanatları büyütür. Bir insanın kendini yeniden keşfetmesine uzanan bir yolculuk.","Sometimes the deepest pain grows the most beautiful wings. A journey of rediscovering oneself.")}</p>
               <div className={styles.bookFormats}>
-                {b.readerUrl && <a className={styles.formatCard} href={b.readerUrl}><Icon name="reader" size={25}/><span><strong>{tr("E-kitabı oku","Read e-book")}</strong><small>{b.reader ? `${b.reader.chapterCount} ${tr("bölüm","chapters")} · ${en ? "~ 1 h 16 min" : b.reader.estimatedReadTime} · ${b.reader.format}`:"22 Reader"}</small></span><Icon name="arrow" size={18}/></a>}
-                {b.audioUrl && <a className={styles.formatCard} href={b.audioUrl}><Icon name="headphones" size={25}/><span><strong>{tr("Sesli kitabı dinle","Listen to audiobook")}</strong><small>{b.audio ? `${b.audio.chapters} ${tr("bölüm","chapters")} · ${b.audio.duration} · ${b.audio.narrator}`:"22 Audio"}</small></span><Icon name="arrow" size={18}/></a>}
-                {b.printUrl && <a className={`${styles.formatCard} ${styles.printFormat}`} href={b.printUrl} target="_blank" rel="noreferrer"><Icon name="book" size={25}/><span><strong>{tr("Basılı kitap hakkında bilgi","Printed book information")}</strong><small>{tr("WhatsApp ile iletişim","Contact via WhatsApp")}</small></span><Icon name="arrow" size={18}/></a>}
+                {b.audioUrl && <a className={styles.formatCard} href={b.audioUrl}><span className={styles.formatIcon}><Icon name="headphones" size={22}/></span><span><strong>{tr("Şimdi dinle","Listen now")}</strong><small>{b.audio ? `22 Audio · ${b.audio.duration} · ${b.audio.narrator}`:"22 Audio"}</small></span><span className={styles.formatArrow}><Icon name="play" size={18}/></span></a>}
+                {b.readerUrl && <a className={`${styles.formatCard} ${styles.formatReader}`} href={b.readerUrl}><span className={styles.formatIcon}><Icon name="reader" size={22}/></span><span><strong>{tr("Şimdi oku","Read now")}</strong><small>{b.reader ? `22 Reader · ${b.reader.chapterCount} ${tr("bölüm","chapters")} · ${b.reader.format}`:"22 Reader"}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>}
+                {b.printUrl && <a className={`${styles.formatCard} ${styles.printFormat}`} href={b.printUrl} target="_blank" rel="noreferrer"><span className={styles.formatIcon}><Icon name="book" size={23}/></span><span><strong>{tr("Basılı kitap hakkında bilgi","Printed book information")}</strong><small>{tr("WhatsApp ile iletişim","Contact via WhatsApp")}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>}
               </div>
             </div>
           </article>)}
         </section>
-        <section className={styles.about} id="hakkinda">
+        <section className={styles.aboutSection} id="hakkinda">
+          <div className={styles.sectionHeading}><h2>{tr("Hakkında","About")}</h2></div>
+          <div className={styles.about}>
           <div className={styles.aboutPhoto}><img src={profile} alt={tr("Figen Yavuz, suluboya profil portresi","Figen Yavuz, watercolor profile portrait")} loading="lazy" width={831} height={1248}/></div>
-          <div className={styles.aboutCopy}><span className={styles.eyebrow}>{tr("YAZARI TANIYIN","MEET THE AUTHOR")}</span><h2>{author.name}</h2><p>{tr(author.bio,"Writing is a way for me to reconnect with life. I love telling human stories, the quiet yet profound transformation of healing, and the strength within us.")}</p><blockquote>“{tr(author.heroQuote,"Some journeys lead us back to ourselves.")}”</blockquote><div className={styles.authorPaths}>
+          <div className={styles.aboutCopy}><span className={styles.role}>{tr("YAZAR · ŞAİR · YAYINCI","AUTHOR · POET · PUBLISHER")}</span><h2>{author.name}</h2><p>{tr(author.bio,"Writing is a way for me to reconnect with life. I love telling human stories, the quiet yet profound transformation of healing, and the strength within us.")}</p><blockquote>“{tr(author.heroQuote,"Some journeys lead us back to ourselves.")}”</blockquote><div className={styles.authorPaths}>
             <a href="#kitaplar"><Icon name="book"/><span><strong>{tr("Yazar ve şair","Author and poet")}</strong><small>{tr("Eserler ve seçkiler","Books and selected works")}</small></span><Icon name="chevron" size={16}/></a>
             <a href="/"><Icon name="book"/><span><strong>22 Yayınevi</strong><small>{tr("Kurucu · yayıncılık","Founder · publishing")}</small></span><Icon name="chevron" size={16}/></a>
             <a href="#by-fi-collection"><Icon name="compass"/><span><strong>By Fi Collection</strong><small>{tr("Semboller ve sanat","Symbols and art")}</small></span><Icon name="chevron" size={16}/></a>
           </div><a href={contact} className={styles.primary}><Icon name="mail"/>{tr("İletişime geçin","Get in touch")}</a></div>
+          </div>
         </section>
         <section className={styles.gallerySection} id="galeri">
-          <div className={styles.sectionHeading}><span>{tr("GÖRSEL DÜNYA","VISUAL WORLD")}</span><h2>{tr("Çizimler ve Portreler","Artwork and portraits")}</h2></div>
+          <div className={styles.sectionHeading}><h2>{tr("Çizimler ve Portreler","Artwork and portraits")}</h2></div>
           <div className={styles.galleryTabs} aria-label={tr("Galeri kategorileri","Gallery categories")}>
             {([{key:"all",label:tr("Tümü","All")},{key:"portraits",label:tr("Portreler","Portraits")},{key:"symbols",label:tr("Semboller","Symbols")},{key:"literature",label:tr("Edebiyat","Literature")}] as const).map(filter=><button key={filter.key} type="button" aria-pressed={galleryFilter===filter.key} onClick={()=>setGalleryFilter(filter.key)}>{filter.label}</button>)}
           </div>
-          <div className={styles.signatureGallery}>{gallery.filter(item=>galleryFilter==="all"||item.category===galleryFilter).map(item=><button className={styles.galleryItem} key={item.src} type="button" onClick={()=>setLightbox(item.src)} aria-label={tr("Görseli büyüt: ","Enlarge image: ")+item.title}><span className={styles.galleryVisual}><img src={item.src} alt={item.title} loading="lazy"/><span className={styles.galleryExpand}><Icon name="gallery" size={18}/></span></span><span className={styles.galleryCaption}>{item.title}</span></button>)}</div>
+          <div className={styles.signatureGallery}>{gallery.filter(item=>galleryFilter==="all"||item.category===galleryFilter).map(item=><button className={styles.galleryItem} data-portrait={item.category==="portraits" ? "true" : "false"} data-cover={item.src===book?.cover ? "true" : "false"} key={item.src} type="button" onClick={()=>setLightbox(item.src)} aria-label={tr("Görseli büyüt: ","Enlarge image: ")+item.title}><span className={styles.galleryVisual}><img src={item.src} alt={item.title} loading="lazy"/><span className={styles.galleryExpand}><Icon name="gallery" size={18}/></span></span><span className={styles.galleryCaption}>{item.title}</span></button>)}</div>
         </section>
         <section className={styles.signatureWriting} id="calismalar">
-          <div className={styles.sectionHeading}><span>{tr("ÇALIŞMALAR","WRITING")}</span><h2>{tr("İçsel Yolculuk","Inner journey")}</h2></div>
+          <div className={styles.sectionHeading}><h2>{tr("İçsel Yolculuk","Inner journey")}</h2></div>
           <div className={styles.writingGrid}>
             {book && <article className={styles.editorialCard}><img src={bookWorld} alt="" loading="lazy"/><div><span className={styles.eyebrow}>{tr("KİTAPTAN SEÇKİ","FROM THE BOOK")}</span><h3>{tr("Arayışın Yolculuğu","The journey of seeking")}</h3><p>{book.title} · {tr("İlk bölüm","First chapter")}</p><a href={book.readerUrl||"/oku"}>{tr("Kitabı oku","Read the book")} <Icon name="arrow" size={17}/></a></div></article>}
             <article className={styles.editorialCard}><img src={pinhan} alt="" loading="lazy"/><div><span className={styles.eyebrow}>{tr("SEMBOLLER VE SANAT","SYMBOLS AND ART")}</span><h3>PİNHAN</h3><p>{tr("Sembolün anlamı ve koleksiyonun hikâyesi.","The meaning of the symbol and the collection’s story.")}</p><a href="#by-fi-collection">{tr("Koleksiyonu incele","Explore the collection")} <Icon name="arrow" size={17}/></a></div></article>

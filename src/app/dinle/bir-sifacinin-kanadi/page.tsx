@@ -421,7 +421,7 @@ export default function BirSifacininKanadiPlayer() {
   };
 
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-signature={pathname === "/dinle/bir-sifacinin-kanadi" ? "true" : undefined}>
       <audio
         ref={audioRef}
         src={audioSrc}
@@ -495,7 +495,7 @@ export default function BirSifacininKanadiPlayer() {
           <a href="/" className={styles.logo} aria-label="22 Yayınevi ana sayfa">
             <img src="/22_yayinevi_logo_1.webp" alt="22 Yayınevi" />
           </a>
-          {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz">← Yazar</a><a href="/oku/bir-sifacinin-kanadi">▤ Oku</a></nav>}
+          {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href="/oku/bir-sifacinin-kanadi">▤ Oku</a></nav>}
           <button className={styles.menuButton} onClick={()=>setChaptersOpen(true)} aria-label="Bölümler">⋮</button>
         </header>
 
