@@ -785,3 +785,32 @@
 @media(min-width:900px) and (max-width:1199px){
   .world .heroImage{--fy-portrait-start:1.0;--fy-portrait-scale:1.01}
 }
+
+/* Mobile Aegean panorama: both landmarks remain inside the narrow canvas,
+   while the same original portrait stays centered above the artwork. */
+@media(max-width:899px){
+  .topWrap{position:relative;isolation:isolate}
+  .topWrap::before,.topWrap::after{
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    top:33px;left:0;width:100%;height:clamp(265px,78vw,435px);
+    background-image:url("/figen-yavuz/portrait-panorama-background.webp");
+    background-repeat:no-repeat;background-size:100% 95%;
+    opacity:.91;mix-blend-mode:multiply;
+  }
+  .topWrap::before{
+    background-position:left 0;
+    mask-image:linear-gradient(90deg,#000 0%,#000 29%,transparent 56%),linear-gradient(180deg,transparent,#000 9%,#000 78%,transparent);
+    mask-composite:intersect;
+  }
+  .topWrap::after{
+    background-position:calc(100% - clamp(30px,9vw,49px)) 0;
+    mask-image:linear-gradient(90deg,transparent 51%,#000 68%,#000 91%,transparent 100%),linear-gradient(180deg,transparent,#000 9%,#000 78%,transparent);
+    mask-composite:intersect;
+  }
+  .world .art{background:transparent}
+  .world .heroImage{
+    mask-image:linear-gradient(90deg,transparent 0%,#0003 8%,#000 27%,#000 68%,#0004 85%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 83%,transparent 100%);
+    mask-composite:intersect;
+  }
+  .world .artFade{background:none}
+}
