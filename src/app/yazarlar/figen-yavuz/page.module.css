@@ -1391,3 +1391,7 @@
 }
 /* Remove the unused publisher-dock inset after the author's own footer. */
 :global(body):has(.world){padding-bottom:0!important}
+/* Portraits are composed around the face, not the geometric image centre.
+   This keeps the author's hair and eyes in view on the wider journal cards. */
+.content .editorialCard:last-child>img{object-position:50% 18%}
+.content .galleryItem[data-portrait=true] .galleryVisual img{object-position:50% 20%}
