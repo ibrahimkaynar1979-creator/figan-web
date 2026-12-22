@@ -51,3 +51,9 @@
 .homeMore a{background:linear-gradient(140deg,#fffdf5,#eae5d3);border:1px solid #bbac85;color:#224738;border-radius:100px;padding:11px 20px;min-height:44px;box-shadow:0 2px 0 #b9aa85;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:9px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.grid{grid-template-columns:1fr;gap:17px}.feature,.collectionHero{grid-template-columns:1fr;gap:20px}.feature{padding:16px}.feature .cover{aspect-ratio:1.25}.cover{aspect-ratio:1.35;padding:18px}.collectionHero>img{min-height:0;height:auto;aspect-ratio:1.5}.collectionHero>div{padding:24px}.detail h1{font-size:45px}.cardCopy{padding:17px}.cardVisual{aspect-ratio:1.65}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.format{padding:13px}.actions>a{min-width:0}.block{margin-top:28px}}
+/* Keep the entire cover visible regardless of its source proportions. */
+.cover{position:relative;display:block;padding:0}
+.cover img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);max-height:none;max-width:none;object-fit:contain;object-position:center;display:block}
+.cover .placeholder{position:absolute;inset:0;display:grid;place-items:center}
+.detail .featuredTitle{font:600 clamp(42px,5.5vw,68px)/1.04 var(--serif);margin:10px 0;letter-spacing:-.035em}
+@media(max-width:620px){.detail .featuredTitle{font-size:45px}}
