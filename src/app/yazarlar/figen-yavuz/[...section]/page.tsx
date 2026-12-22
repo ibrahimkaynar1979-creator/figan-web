@@ -22,7 +22,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  if(!info)return {title:"Sayfa bulunamadı"};
  if(path[0]==="kitaplar"&&path[1]){const book=(await getFigenWorld()).books.find(b=>b.slug===path[1]);if(book)info=[book.title,book.description||book.subtitle||book.title]}
  if(path[0]==="by-fi-collection"&&path[2]){const piece=pieces.find(p=>p.slug===path[2]);if(piece)info=[piece.title+" · PİNHAN",piece.summary]}
- return {title:{absolute:info[0]+" | Figen Yavuz"},description:info[1],alternates:{canonical:root+"/"+path.join("/")},openGraph:{title:info[0]+" | Figen Yavuz",description:info[1],images:[path[0]==="by-fi-collection"?assets.pinhan:assets.portrait]},...(process.env.VERCEL_ENV==="preview"?{robots:{index:false,follow:false}}:{})}
+ return {title:{absolute:info[0]+" | Figen Yavuz"},description:info[1],alternates:{canonical:root+"/"+path.join("/")},openGraph:{title:info[0]+" | Figen Yavuz",description:info[1],images:[path[0]==="by-fi-collection"?assets.pinhan:assets.portrait]},twitter:{card:"summary_large_image",title:info[0]+" | Figen Yavuz",description:info[1],images:[path[0]==="by-fi-collection"?assets.pinhan:assets.portrait]},...(process.env.VERCEL_ENV==="preview"?{robots:{index:false,follow:false}}:{})}
 }
 export default async function Page({params}:Props){
  const path=(await params).section;const [section,slug,pieceSlug]=path;const info=sections[section];if(!info)notFound();
