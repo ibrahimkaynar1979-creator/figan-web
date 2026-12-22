@@ -130,6 +130,8 @@ export default function BirSifacininKanadiPlayer() {
   const [sleepLeft,setSleepLeft] = useState<number | null>(null);
   const [audioError,setAudioError] = useState(false);
   const [audioSrc,setAudioSrc] = useState(FALLBACK_AUDIO);
+  const [resolvedPath,setResolvedPath]=useState("");
+  const [unavailable,setUnavailable]=useState(false);
   const [bookMeta,setBookMeta] = useState({
     slug:"bir-sifacinin-kanadi",
     title:"Bir Şifacının Kanadı",
@@ -164,14 +166,17 @@ export default function BirSifacininKanadiPlayer() {
   useEffect(()=>{
     const segments=pathname.split("/").filter(Boolean);
     const slug=segments[0]==="dinle" && segments.length>1 ? segments[1] : "";
+    let cancelled=false;
     const endpoint=slug ? `/api/sesli-kitap/${slug}` : "/api/sesli-kitap/current";
 
     void fetch(endpoint,{cache:"no-store"})
       .then((response)=>response.ok?response.json():null)
       .then((data)=>{
+        if(cancelled)return;
         const params=new URLSearchParams(window.location.search);
         const preview=params.get("preview")==="1";
-        if(!data?.ready && !preview) return;
+        if((!data?.ready || (slug&&data.slug!==slug)) && !preview){setUnavailable(true);setResolvedPath(pathname);return;}
+        setUnavailable(false);
 
         const nextAudio=
           typeof data?.audioUrl==="string" && data.audioUrl
@@ -189,7 +194,7 @@ export default function BirSifacininKanadiPlayer() {
             ? "/bir_sifaci_png.png"
             : typeof data?.coverUrl==="string" && data.coverUrl
               ? data.coverUrl
-              : "/bir_sifaci_png.png";
+              : "/figen-yavuz/book-world.webp";
 
         setBookMeta({
           slug:dataSlug,
@@ -204,20 +209,23 @@ export default function BirSifacininKanadiPlayer() {
           setDuration(previewDuration);
         }else if(typeof data?.duration==="number" && Number.isFinite(data.duration) && data.duration>0){
           setDuration(data.duration);
-        }
+        }else if(data?.slug!=="bir-sifacinin-kanadi"){setDuration(0);}
         if(Array.isArray(data?.chapters) && data.chapters.length){
           const nextChapters=data.chapters
             .filter((item:Chapter)=>item && typeof item.id==="number" && typeof item.title==="string" && typeof item.start==="number")
             .sort((a:Chapter,b:Chapter)=>a.start-b.start);
           if(nextChapters.length) setActiveChapters(nextChapters);
+          else if(dataSlug!=="bir-sifacinin-kanadi")setActiveChapters([{id:1,title:"Kitabın Tamamı",start:0}]);
         }else if(data?.slug && data.slug!=="bir-sifacinin-kanadi"){
           setActiveChapters([{id:1,title:"Kitabın Tamamı",start:0}]);
         }
         setChapterIndex(0);
         setCurrentTime(0);
         pendingResumeRef.current=0;
+        setResolvedPath(pathname);
       })
-      .catch(()=>{});
+      .catch(()=>{if(!cancelled){setUnavailable(true);setResolvedPath(pathname)}});
+    return()=>{cancelled=true};
   },[pathname]);
 
   useEffect(()=>{
@@ -436,6 +444,7 @@ export default function BirSifacininKanadiPlayer() {
     setSleepMinutes(order[(order.indexOf(sleepMinutes)+1)%order.length]);
   };
 
+  if(pathname!=="/dinle/bir-sifacinin-kanadi"&&pathname!=="/dinle"&&(resolvedPath!==pathname||unavailable))return <main style={{minHeight:"100vh",background:"#f5f2e6",color:"#193e2f",display:"grid",placeItems:"center",padding:24}}><div><h1>{resolvedPath!==pathname?"Sesli kitap hazırlanıyor…":"Sesli kitap bulunamadı"}</h1><p>{resolvedPath===pathname?"Bu eser için yayınlanmış bir ses kaydı bulunmuyor.":""}</p><a href="/dinle">Sesli kitaplara dön →</a></div></main>;
   return (
     <main className={styles.page} data-signature={pathname === "/dinle/bir-sifacinin-kanadi" ? "true" : undefined}>
       <audio

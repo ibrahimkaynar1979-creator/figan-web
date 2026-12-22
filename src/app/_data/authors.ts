@@ -6,6 +6,12 @@ export type AuthorBook = {
   year: string;
   genre: string;
   featured?: boolean;
+  description?: string;
+  descriptionEn?: string;
+  publisher?: string;
+  language?: string;
+  isbn?: string;
+  pages?: string;
   printUrl?: string;
   readerUrl?: string;
   audioUrl?: string;
@@ -70,6 +76,10 @@ export const authors: AuthorProfile[] = [
         year: "2026",
         genre: "İçsel Yolculuk",
         featured: true,
+        description: "Bazen en derin acılar en güzel kanatları büyütür. Bir insanın kendini yeniden keşfetmesine uzanan bir yolculuk.",
+        descriptionEn: "Sometimes the deepest pain grows the most beautiful wings. A journey of rediscovering oneself.",
+        publisher: "22 Yayınevi",
+        language: "Türkçe",
         printUrl: "https://wa.me/905532419397?text=Bir%20%C5%9Eifac%C4%B1n%C4%B1n%20Kanad%C4%B1%20bas%C4%B1l%C4%B1%20kitab%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.",
         readerUrl: "/oku/bir-sifacinin-kanadi",
         audioUrl: "/dinle/bir-sifacinin-kanadi",

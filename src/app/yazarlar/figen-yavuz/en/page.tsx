@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAuthor } from "../../../_data/authors";
+import { getFigenWorld } from "../worldData";
 import FigenWorld from "../FigenWorld";
 import AuthorSchema from "../AuthorSchema";
 const path = "/yazarlar/figen-yavuz";
@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   openGraph:{title:"Figen Yavuz | Official Author Website",description:"Some journeys lead us back to ourselves.",locale:"en_US",url:path+"/en",images:["/figen-yavuz/portrait-izmir-foca-sketch.webp"]},
   ...(process.env.VERCEL_ENV==="preview"?{robots:{index:false,follow:false}}:{})
 };
-export default function Page(){
-  const author=getAuthor("figen-yavuz");
+export const dynamic = "force-dynamic";
+export default async function Page(){
+  const author=await getFigenWorld();
   if(!author)return null;
   return <><AuthorSchema author={author}/><FigenWorld author={author} initialEnglish/></>;
 }

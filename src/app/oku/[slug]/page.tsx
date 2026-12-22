@@ -26,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         title: book.title,
         author: book.author || "22 Yayınevi",
         authorHref: book.authorHref || `/yazarlar/${book.authorSlug}`,
-        coverUrl: book.coverUrl || "/bir_sifaci_png.png",
+        coverUrl: book.coverUrl || "/figen-yavuz/book-world.webp",
         epubUrl: book.epubUrl,
       }}
     />

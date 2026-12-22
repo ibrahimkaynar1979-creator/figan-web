@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAuthor } from "../../_data/authors";
+import { getFigenWorld } from "./worldData";
 import FigenWorld from "./FigenWorld";
 import AuthorSchema from "./AuthorSchema";
 
@@ -16,8 +16,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Figen Yavuz | Resmî Yazar Sitesi", description: "Eserler, 22 Reader, 22 Audio ve By Fi Collection PİNHAN.", images: ["/figen-yavuz/portrait-izmir-foca-sketch.webp"] },
 };
 
-export default function Page() {
-  const author = getAuthor("figen-yavuz");
+export const dynamic = "force-dynamic";
+export default async function Page() {
+  const author = await getFigenWorld();
   if (!author) return null;
   return <><AuthorSchema author={author}/><FigenWorld author={author}/></>;
 }
