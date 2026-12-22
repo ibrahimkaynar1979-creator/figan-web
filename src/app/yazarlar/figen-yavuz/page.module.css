@@ -1268,3 +1268,126 @@
 @media(min-width:900px){.content .bookFacts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.content .formatCard.signatureGreen strong,.content .formatCard.signatureGold strong{font-size:17px}.content .pinhanTileMini strong{font-size:15px}.content .sectionNav>div a small{font-size:12px}}
 @media(max-width:440px){.content .pinhanTileMini strong{font-size:13px}.content .pinhanTileMini small{font-size:10px}.content .formatCard small,.content .authorPaths small{font-size:11px}.content .bookFacts dt{font-size:11px}.content .bookFacts dd{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.world *{scroll-behavior:auto!important}.world .wave i{animation:none!important}}
+
+/* Author-world refinement: the established above-fold composition is untouched.
+   All sizing, rhythm and surface changes below are limited to the lower world. */
+.content{
+  --body-copy:#364e40;--quiet-copy:#536557;
+  --lift:0 2px 0 #c5baa0,0 7px 18px #263d2a16;
+  --creamCard:linear-gradient(140deg,#fffdf5,#f2eddf);
+  gap:clamp(35px,4.3vw,58px);
+}
+.world .content section[id]{scroll-margin-top:92px;min-width:0}
+.content .sectionHeading{margin:0 0 clamp(18px,2.1vw,27px)}
+.content .sectionHeading h2{font:600 clamp(35px,8.7vw,52px)/1.12 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.content .sectionHeading h2::after{margin:9px auto 0;width:50px}
+.content .sectionNav{background:linear-gradient(130deg,#365e49,#173e2f 62%,#254b39);border-color:#b9aa7e;box-shadow:inset 0 1px 0 #fff3,0 3px 0 #15392b,0 7px 14px #203d2a25}
+.content .sectionNav>div a{min-height:46px}
+.content .sectionNav>div a small{font:650 11px/1.2 var(--sans)}
+.content .sectionNav>div a[aria-current="location"]{border-color:#efb89d;background:linear-gradient(145deg,#eb9d7d,#ce6446)}
+.content .pinhanHero::before{inset:-9px 0 12%}
+.content .pinhanIdentity h2{font-size:clamp(59px,13vw,88px);line-height:1.04;letter-spacing:.018em}
+.content .pinhanBrand small{font-size:10px;letter-spacing:.19em}
+.content .pinhanIntro,.content .pinhanStory p{font:400 15px/1.65 var(--sans);color:var(--body-copy)}
+.content .pinhanMeaning{line-height:1.17}
+.content .pinhanStory blockquote{line-height:1.3;text-wrap:balance}
+.content .pinhanStory p{margin:10px auto 0}
+.content .pinhanTileHero{min-height:166px}
+.content .pinhanTileText strong{font:600 clamp(24px,5.5vw,32px)/1.08 var(--serif);text-wrap:balance}
+.content .pinhanTileText small,.content .pinhanTileMini small{font-size:12px;line-height:1.3}
+.content .pinhanTileMini strong{font:700 15px/1.25 var(--sans);letter-spacing:-.015em}
+.content .pinhanTileMini{min-height:65px}
+.content .pinhanContact strong{font:700 16px/1.3 var(--sans);letter-spacing:-.01em}
+.content .pinhanContact small{font-size:12px;line-height:1.35;margin-top:3px}
+.content .pinhanContact{min-height:68px}
+.content .pinhanSceneZoom{font-size:12px}
+.content .bookShowcase{gap:clamp(12px,2vw,22px);padding:clamp(14px,2.1vw,27px)}
+.content .bookShowcase .coverStage img{transform:none;max-width:100%;width:100%}
+.content .bookShowcase .bookDetail{padding:0;min-width:0}
+.content .bookShowcase .bookDetail h3{font-size:clamp(29px,7.3vw,40px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.content .bookShowcase .bookDetail .subtitle{line-height:1.22}
+.content .bookShowcase .bookEdition{font-size:10px;line-height:1.4;letter-spacing:.065em}
+.content .bookShowcase .bookByline{font-size:13px;line-height:1.4}
+.content .bookAccess>p,.content .aboutCopy p{font-size:15px;line-height:1.72;color:var(--body-copy)}
+.content .bookFacts dt{font-size:12px;line-height:1.4;color:var(--quiet-copy)}
+.content .bookFacts dd{font-size:14px;line-height:1.4}
+.content .bookFacts{gap:12px 16px;margin-bottom:18px}
+.content .formatCard{min-height:66px;gap:9px;min-width:0}
+.content .formatCard.signatureGreen strong,.content .formatCard.signatureGold strong,.content .formatCard strong{font:700 16px/1.26 var(--sans);letter-spacing:-.015em}
+.content .formatCard small,.content .authorPaths small{font:450 12px/1.4 var(--sans)}
+.content .formatCard small{white-space:normal}
+.content .formatCard.printFormat .formatArrow{color:#fffaf2}
+.content .detailTextLink{font-size:14px;line-height:1.4;margin-top:12px}
+.content .aboutCopy h2{font-size:clamp(42px,10vw,60px);line-height:1.08;letter-spacing:-.04em}
+.content .aboutCopy blockquote{line-height:1.27;text-wrap:balance}
+.content .authorPaths a{min-height:62px}
+.content .authorPaths strong{font-size:15px;line-height:1.25}
+.world .content .aboutCopy>.signaturePill{font:700 16px/1.3 var(--sans);min-height:48px}
+.world .content .galleryTabs{gap:8px;margin-bottom:10px}
+.world .content .galleryTabs button{min-height:44px;font:650 13px/1.2 var(--sans);padding:7px 13px}
+.world .content .gallerySummary{font:500 13px/1.4 var(--sans);margin:0 0 15px;color:var(--quiet-copy)}
+.content .galleryCaption{font:650 13px/1.32 var(--sans);padding:10px 6px 11px 10px;overflow-wrap:break-word}
+.content .galleryVisual::after{background:linear-gradient(0deg,#16392afb,#16392abb 22%,transparent 55%)}
+.content .editorialCard h3{line-height:1.1;letter-spacing:-.026em;text-wrap:balance}
+.content .editorialCard .eyebrow{font-size:11px;letter-spacing:.07em;line-height:1.35}
+.content .editorialCard p{font-size:14px;line-height:1.5}
+.content .editorialCard a{font-size:14px;line-height:1.35;gap:8px}
+.content .editorialCard:not(:first-child)>div{min-width:0;gap:9px}
+.content .editorialCard:first-child>div{gap:10px}
+.content .writingNewsletter strong{font-size:27px;line-height:1.15}
+.world .content .writingNewsletter p{font-size:14px;line-height:1.5;margin-top:7px}
+.content .writingNewsletter .primary{font-size:14px;min-height:46px}
+.world .footer nav a,.world .footer>small,.world .footerIdentity small{font-size:13px;line-height:1.45}
+.world .footer nav a{min-height:32px;display:inline-flex;align-items:center}
+.world .pinhanProductCopy h2{line-height:1.14;text-wrap:balance}
+.world .pinhanProductCopy p,.world .pieceInfo p{font-size:15px;line-height:1.62}
+.world .pinhanProductCopy .signaturePill{font:700 16px/1.3 var(--sans);white-space:normal;min-height:48px}
+@media(min-width:900px){
+  .content .pinhanIdentity h2{font-size:clamp(73px,6.5vw,96px)}
+  .content .pinhanTileHero{min-height:180px}
+  .content .pinhanTileMini strong{font-size:16px}
+  .content .pinhanVisual{align-self:stretch;display:grid;align-items:center}
+  .content .bookShowcase{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+  .content .bookShowcase .bookDetail h3{font-size:clamp(42px,3.65vw,53px)}
+  .content .bookShowcase .bookEdition{font-size:11px}
+  .content .bookShowcase .coverStage img{max-height:345px}
+  .content .bookAccess>p,.content .aboutCopy p{font-size:16px}
+  .content .galleryCaption{font-size:15px;padding:13px}
+  .content .sectionNav>div a small{font-size:13px}
+  .content .editorialCard:not(:first-child)>div{align-content:start;grid-template-rows:auto auto 1fr auto}
+}
+@media(max-width:679px){
+  .content .sectionNav{padding:6px 5px;gap:4px}
+  .content .sectionNav>div{gap:2px}
+  .content .sectionHome{flex-basis:37px}
+  .content .sectionNav>div a small{font-size:10px}
+  .content .sectionNav>div a svg{width:18px;height:18px}
+  .content .pinhanContact strong{font-size:15px}
+  .content .pinhanIntro{max-width:32ch}
+  .content .bookAccess{padding:18px 15px}
+  .content .galleryTabs{gap:6px!important}
+  .world .content .galleryTabs button{padding-inline:10px;font-size:12px}
+  .content .writingNewsletter .primary{width:100%;justify-content:center}
+  .content .editorialCard:not(:first-child) h3{font-size:29px}
+  .content .editorialCard:first-child h3{font-size:36px}
+}
+@media(max-width:410px){
+  .content .pinhanTiles{grid-template-columns:minmax(0,1fr)}
+  .content .pinhanTileHero{min-height:150px;background-size:100% 100%,145%;padding:14px 15px;background-position:center,20% 43%}
+  .content .pinhanTileStack{gap:9px}
+  .content .pinhanTileMini{grid-template-columns:49px minmax(0,1fr) 15px;gap:11px;padding:7px 10px}
+  .content .pinhanTilePhoto{height:48px}
+  .content .pinhanTileText strong{font-size:29px}
+  .content .pinhanContact{grid-template-columns:36px minmax(0,1fr) 34px;gap:7px}
+  .content .pinhanContactIcon{width:36px;height:36px}
+  .content .bookShowcase{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:12px;padding:16px 12px}
+  .content .bookShowcase .bookDetail h3{font-size:clamp(28px,7.8vw,32px)}
+  .content .bookShowcase .bookDetail .subtitle{font-size:18px}
+  .content .bookShowcase .bookEdition{font-size:9.5px}
+  .content .galleryCaption{right:35px;font-size:12px;padding-left:8px}
+  .content .editorialCard:not(:first-child)>div{padding:13px 10px}
+  .content .editorialCard:not(:first-child) h3{font-size:27px}
+  .content .editorialCard p,.content .editorialCard a{font-size:13px}
+}
+/* Remove the unused publisher-dock inset after the author's own footer. */
+:global(body):has(.world){padding-bottom:0!important}
