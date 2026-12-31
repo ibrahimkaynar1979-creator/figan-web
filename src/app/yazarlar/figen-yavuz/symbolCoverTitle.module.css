@@ -1,0 +1,4 @@
+.title{position:relative;display:block;width:100%;max-width:100%;min-width:0}
+.crop{position:relative;display:block;width:100%;aspect-ratio:1086/417;overflow:hidden;border-radius:9px;background:#f8eae3}
+.crop>img{position:absolute;top:0;left:0;display:block;width:100%;max-width:none;height:auto;max-height:none;object-fit:initial;transform:translateY(-14.3646%);pointer-events:none}
+.semantic{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:-1px!important;padding:0!important;border:0!important}

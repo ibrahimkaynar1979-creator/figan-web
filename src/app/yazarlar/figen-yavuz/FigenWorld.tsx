@@ -6,6 +6,7 @@ import styles from "./page.module.css";
 import moreStyles from "./library.module.css";
 import AuthorFooter from "./AuthorFooter";
 import SymbolCountdown from "./SymbolCountdown";
+import SymbolCoverTitle from "./SymbolCoverTitle";
 import NewsletterForm from "./NewsletterForm";
 import {formatDuration} from "./formatDuration";
 
@@ -244,9 +245,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
             </button>
           </div>
           <div className={styles.pinhanIdentity}>
-            <h2 id="by-fi-title">SYMBOL</h2>
-            <div className={styles.symbolBrand}>BY FI COLLECTION</div>
-            <p className={styles.pinhanMeaning}>{tr("Görünmeyenin Görsel Dili","The Visual Language of the Unseen")}</p>
+            <SymbolCoverTitle id="by-fi-title" en={en}/>
           </div>
           <div className={styles.pinhanActions}>
             <a className={`${styles.pinhanContact} ${styles.signatureGold}`} href={root+"/by-fi-collection/symbol"}><span className={styles.pinhanContactIcon}><Icon name="compass" size={22}/></span><span><strong>{tr("Koleksiyonu keşfet","Explore the collection")}</strong><small>By Fi Collection · SYMBOL</small></span><span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span></a>

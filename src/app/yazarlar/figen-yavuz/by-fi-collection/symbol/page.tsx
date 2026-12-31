@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import styles from "./symbol.module.css";
 import SymbolCountdown from "../../SymbolCountdown";
+import SymbolCoverTitle from "../../SymbolCoverTitle";
 import AgencyCredit from "../../AgencyCredit";
 
 const root = "/yazarlar/figen-yavuz";
@@ -21,9 +22,7 @@ export default function SymbolPage() {
     <section className={styles.hero} aria-labelledby="symbol-title">
       <div className={styles.imageStage}><SymbolCountdown/><img src="/figen-yavuz/symbol-collection-2027.webp" alt="Zümrüt yeşili fonda üç SYMBOL kitabı: 1, 2 ve 3. cilt" width={1536} height={1024} fetchPriority="high"/></div>
       <div className={styles.copy}>
-        <h1 id="symbol-title">SYMBOL</h1>
-        <div className={styles.brand}>BY FI COLLECTION</div>
-        <p className={styles.subtitle}>Görünmeyenin Görsel Dili</p>
+        <SymbolCoverTitle id="symbol-title" primary/>
         <a className={styles.primary} href="#semboller">Sembolleri keşfet <span aria-hidden="true">↓</span></a>
       </div>
     </section>
