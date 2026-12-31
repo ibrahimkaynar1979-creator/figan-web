@@ -9,3 +9,9 @@
 .copy h1{font:350 clamp(46px,9vw,96px)/1.02 "Inter Variable",Arial,sans-serif;letter-spacing:-.055em;color:#141714}
 .copy .brand{font:550 clamp(10px,2.4vw,17px)/1.45 "Inter Variable",Arial,sans-serif;letter-spacing:.24em;color:#262d26}
 .copy .subtitle{font:400 clamp(26px,3.5vw,38px)/1.22 "Caveat Collection","Segoe Print","Bradley Hand",cursive;color:#8b651e;margin:8px 0 16px}
+
+.hero{background:radial-gradient(ellipse 105% 68% at -16% 115%,transparent 69%,#fff9efc7 69.2%,#fff9ef28 69.6%,transparent 70%),radial-gradient(ellipse 115% 60% at 112% 112%,transparent 72%,#fffdf4ba 72.3%,transparent 72.8%),linear-gradient(125deg,#f7eae4 0%,#f9f0e8 45%,#f2e3da 100%);border-color:#cdb9a5;box-shadow:0 3px 0 #cdbba4,0 9px 24px #594b3320;padding:clamp(13px,2.8vw,32px);gap:clamp(18px,3vw,32px)}
+.imageStage{border-radius:13px;box-shadow:0 2px 0 #b6a483,0 10px 22px #594b3329}
+.copy{gap:20px}
+.copy h1{font:400 clamp(49px,8vw,96px)/.98 "Symbol Jost","Inter Variable",Arial,sans-serif;letter-spacing:-.062em;color:#171612;margin:0!important}
+@media(max-width:800px){.copy{padding:0 0 4px;gap:15px}.copy h1{font-size:clamp(46px,12vw,65px)}}

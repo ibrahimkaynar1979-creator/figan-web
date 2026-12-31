@@ -1568,3 +1568,17 @@
  .world .content .galleryItem[data-wide=true]{grid-column:span 2}
  .world .content .galleryItem[data-wide=true] .galleryVisual{aspect-ratio:2.5}
 }
+
+/* Redesign the entire collection section as one cover-inspired editorial surface. */
+.world .content .collectionSection .pinhanHero{background:radial-gradient(ellipse 105% 68% at -16% 115%,transparent 69%,#fff9efc7 69.2%,#fff9ef28 69.6%,transparent 70%),radial-gradient(ellipse 115% 60% at 112% 112%,transparent 72%,#fffdf4ba 72.3%,transparent 72.8%),linear-gradient(125deg,#f7eae4 0%,#f9f0e8 45%,#f2e3da 100%);border:1px solid #cdb9a5;border-radius:20px;padding:clamp(13px,2.8vw,32px);box-shadow:0 3px 0 #cdbba4,0 9px 24px #594b3320;gap:clamp(18px,2.8vw,30px)}
+.world .content .collectionSection .pinhanHero::before{display:none}
+.world .content .collectionSection .pinhanIdentity{padding:0;min-width:0;text-align:center}
+.world .content .collectionSection .pinhanIdentity h2{font:400 clamp(49px,10.8vw,92px)/.98 "Symbol Jost","Inter Variable",Arial,sans-serif;letter-spacing:-.062em;color:#171612;margin:0!important}
+.world .content .collectionSection .pinhanActions{gap:10px}
+.world .content .collectionSection .pinhanContact{min-height:61px;border-radius:12px;padding:10px 13px}
+.world .content .collectionSection .pinhanContact.signatureGold{box-shadow:0 2px 0 #b8a780!important;background:linear-gradient(125deg,#f7e6b9,#d8bd81)!important}
+.world .content .collectionSection .pinhanContact.signatureGreen{box-shadow:0 2px 0 #17382b!important;background:linear-gradient(125deg,#2c513c,#15392c)!important}
+.world .content .collectionSection .pinhanVisual{border-radius:13px;box-shadow:0 2px 0 #b6a483,0 10px 22px #594b3329}
+@media(min-width:900px){.world .content .collectionSection .pinhanHero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"visual identity" "visual actions";gap:18px 32px}.world .content .collectionSection .pinhanIdentity{align-self:end}.world .content .collectionSection .pinhanActions{align-self:start;max-width:100%}}
+@media(max-width:899px){.world .content .collectionSection .pinhanHero{grid-template-areas:"visual" "identity" "actions";gap:15px}.world .content .collectionSection .pinhanIdentity h2{font-size:clamp(46px,12vw,65px)}}
+@media(max-width:375px){.world .content .collectionSection .pinhanIdentity h2{font-size:44px}}
