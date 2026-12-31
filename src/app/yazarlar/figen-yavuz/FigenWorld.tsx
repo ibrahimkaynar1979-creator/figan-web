@@ -291,6 +291,21 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
             </div>
           </article>)}
           {author.books.some(b=>b.slug!==book?.slug) && <div className={styles.otherBooks}><h3>{tr("Diğer eserler","Other books")}</h3><div className={styles.bookShelf}>{author.books.filter(b=>b.slug!==book?.slug).map(b=><a key={b.slug} href={root+"/kitaplar/"+b.slug}><span className={styles.shelfCover}>{b.cover?<img src={b.cover} alt={b.title} loading="lazy"/>:<strong>{b.title}</strong>}</span><strong>{b.title}</strong><span>{tr("Eseri keşfet","Explore book")} <Icon name="arrow" size={15}/></span></a>)}</div></div>}
+          <div className={styles.otherBooks}>
+            <h3>{tr("Yayımlanmış kitaplarım","Published books")}</h3>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:12}}>
+              {[
+                ["Suskunluğun Parçası","1998",tr("Şiir","Poetry"),""],
+                ["Figan Ay'ın 22'siydi",tr("Aralık 2016","December 2016"),tr("Şiir ve deneme","Poetry and essays"),"İkav Yayınları"],
+                ["Bir Şifacının Kalp İzi","2021",tr("Kişisel gelişim ve spiritüel denemeler","Personal development and spiritual essays"),"Kamer Yayınları"],
+                ["Bir Şifacının Parmak İzi","2022",tr("Kişisel gelişim ve ruhçuluk üzerine denemeler","Essays on personal development and spiritualism"),"Kamer Yayınları"]
+              ].map(([title,year,genre,publisher])=><article key={title} className={styles.aboutCopy} style={{padding:16,border:"1px solid rgba(128,128,128,.2)",borderRadius:12}}><span className={styles.bookEdition}>{year}</span><h4>{title}</h4><p>{genre}</p>{publisher&&<small>{publisher}</small>}</article>)}
+            </div>
+            <h3 style={{marginTop:24}}>{tr("Hazırlanmakta olan eserler","Works in progress")}</h3>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:12}}>
+              {["Arayışın Yolculuğu","Bir Şifacının Yolu","Bir Şifacının Işığı","Bir Şifacının Aşkı","Bir Şifacının Arayışı"].map(title=><article key={title} className={styles.aboutCopy} style={{padding:16,border:"1px solid rgba(128,128,128,.2)",borderRadius:12}}><span className={styles.bookEdition}>{tr("Hazırlık aşamasında","In preparation")}</span><h4>{title}</h4></article>)}
+            </div>
+          </div>
           <div className={moreStyles.homeMore}><a href={root+"/kitaplar"}>{tr("Tüm kitaplarım","All books")} <Icon name="arrow" size={17}/></a></div>
         </section>
         <section className={styles.aboutSection} id="hakkinda">
