@@ -1555,7 +1555,7 @@
 .world .content .collectionSection .pinhanScene{border:0;border-radius:0;box-shadow:none;display:block;width:100%;margin:0}
 .world .content .collectionSection .pinhanIdentity h2{font:350 clamp(43px,12vw,83px)/1.02 "Inter Variable",Arial,sans-serif;letter-spacing:-.055em;color:#141714;margin:0}
 .world .content .collectionSection .symbolBrand{font:550 clamp(10px,2.7vw,16px)/1.45 "Inter Variable",Arial,sans-serif;letter-spacing:.24em;color:#262d26;margin:8px 0}
-.world .content .collectionSection .pinhanMeaning{font:400 clamp(19px,4.6vw,30px)/1.35 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#8b651e;margin:10px 0!important}
+.world .content .collectionSection .pinhanMeaning{font:400 clamp(25px,5.8vw,36px)/1.22 "Caveat Collection","Segoe Print","Bradley Hand",cursive;color:#8b651e;margin:10px 0!important}
 .world .content .galleryItem[data-wide=true]{grid-column:1/-1}
 .world .content .galleryItem[data-wide=true] .galleryVisual{aspect-ratio:3/2;background:#143a2d}
 .world .content .galleryItem[data-wide=true] .galleryVisual img{object-fit:contain;object-position:center;padding:0}

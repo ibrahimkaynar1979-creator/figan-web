@@ -7,3 +7,5 @@
 .units strong{font-size:clamp(16px,3.7vw,24px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
 .units small{font-size:clamp(8px,2vw,11px);color:#f1e7d0}
 @media(max-width:380px){.band{padding:7px 5px}.heading{font-size:10px}.units>div{gap:2px}.units small{font-size:8px}}
+
+@font-face{font-family:"Caveat Collection";src:url("/figen-yavuz/fonts/caveat-latin.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
