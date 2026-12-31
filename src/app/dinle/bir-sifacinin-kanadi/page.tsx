@@ -539,7 +539,7 @@ export default function BirSifacininKanadiPlayer() {
       <section className={styles.stage}>
         <header className={styles.topbar}>
           <a href="/" className={styles.logo} aria-label="22 Yayınevi ana sayfa">
-            <span className={styles.audioWordmark}><i>22</i><b>AUDIO</b></span>
+            <span className={styles.audioWordmark} aria-label="22 Audio"><span className={styles.audioNumber}><img src="/22_reader_logo.png" alt="" /></span><b>AUDIO</b></span>
           </a>
           {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href={"/oku/bir-sifacinin-kanadi?bolum="+encodeURIComponent(chapter.title)}><MediaGlyph name="book"/> Oku</a></nav>}
           <button className={styles.menuButton} onClick={()=>setChaptersOpen(true)} aria-label="Bölümler"><MediaGlyph name="list"/></button>

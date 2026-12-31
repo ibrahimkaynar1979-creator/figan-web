@@ -1429,3 +1429,18 @@
   .reader[data-premium-media="true"][data-reading="false"] .coverStats span{font-size:11px!important}
   .reader[data-premium-media="true"] .coverQuickNav button{height:41px}
 }
+
+/* Keep the original art fully visible: intrinsic grid sizing must not grow
+   the image beyond its fixed editorial showcase height. */
+.reader[data-premium-media="true"][data-reading="false"] .coverHero img{
+  position:absolute!important;left:50%;top:50%;width:auto!important;height:100%!important;
+  max-height:100%!important;max-width:92%!important;
+  transform:translate(-50%,-50%)!important;object-fit:contain!important;
+}
+.reader[data-premium-media="true"][data-reading="true"] footer.progressArea input::-webkit-slider-thumb{
+  background:#bf9b56!important;border-color:var(--surface)!important;
+}
+.reader[data-premium-media="true"][data-reading="true"] footer.progressArea input::-moz-range-thumb{
+  background:#bf9b56!important;border-color:var(--surface)!important;
+}
+.reader[data-premium-media="true"] .creamSwatch{background:#f6f3ea}

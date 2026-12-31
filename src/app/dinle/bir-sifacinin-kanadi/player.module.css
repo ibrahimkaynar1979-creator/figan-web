@@ -924,3 +924,21 @@
 @media(prefers-reduced-motion:reduce){
   .page[data-premium-media="true"] *{scroll-behavior:auto!important;transition:none!important}
 }
+
+.page[data-premium-media="true"] .coverHero img{
+  position:absolute!important;left:50%;top:50%;width:auto!important;height:100%!important;
+  max-height:100%!important;max-width:92%!important;
+  transform:translate(-50%,-50%)!important;object-fit:contain!important;
+}
+/* Use the original shared 22 ligature from the existing Reader logo. */
+.audioWordmark .audioNumber{display:block;position:relative;width:47px;height:36px;overflow:hidden;flex:none}
+.page[data-premium-media="true"] .audioNumber img{
+  position:absolute;left:0;top:50%;width:143px!important;max-width:none!important;
+  height:auto!important;transform:translateY(-50%);object-fit:contain;
+}
+.audioWordmark b{font-size:13px;letter-spacing:.22em}
+@media(max-width:375px){
+  .audioWordmark .audioNumber{width:42px}
+  .page[data-premium-media="true"] .audioNumber img{width:128px!important}
+  .audioWordmark b{font-size:11px}
+}

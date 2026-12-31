@@ -907,7 +907,7 @@ export default function BirSifacininKanadiReader() {
         <a className={styles.backToBook} href="/yazarlar/figen-yavuz">← Figen Yavuz sayfasına dön</a>
       </aside>
 
-      <section className={styles.stage} onClick={revealChrome}>
+      <section className={styles.stage}>
         <header className={styles.topbar} onClick={e => e.stopPropagation()}>
           {index === -1 ? (
             <>
@@ -963,6 +963,7 @@ export default function BirSifacininKanadiReader() {
 
         <article
           className={styles.readingArea}
+          onClick={revealChrome}
           aria-label={index >= 0 && current ? `${current.title} okuma alanı` : "Kitap kapağı"}
         >
           {index === -1 ? (
