@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import styles from "./EbookReader.module.css";
+import MediaGlyph from "./MediaGlyph";
 import { bskEpubSections, legacyReaderIndexToEpubIndex } from "../_data/bskEpub/sections";
 
 type Theme = "light" | "cream" | "dark";
@@ -52,6 +53,7 @@ export default function BirSifacininKanadiReader() {
   const [readerPage, setReaderPage] = useState(0);
   const [readerPageCount, setReaderPageCount] = useState(1);
   const [storageReady, setStorageReady] = useState(false);
+  const [coverProgress, setCoverProgress] = useState(0);
   const [resumePosition, setResumePosition] = useState<{ index: number; page: number } | null>(null);
   const textWrapRef = useRef<HTMLDivElement | null>(null);
   const pendingReaderEdge = useRef<"start" | "end" | null>(null);
@@ -86,6 +88,7 @@ export default function BirSifacininKanadiReader() {
     }
     try {
       const saved = JSON.parse(raw);
+      if (typeof saved.lastReadingPercent === "number" && Number.isFinite(saved.lastReadingPercent)) setCoverProgress(Math.min(100, Math.max(0, saved.lastReadingPercent)));
       const needsEpubIndexMigration = saved.epubStructureVersion !== EPUB_STRUCTURE_VERSION;
       const migrateIndex = (value: number) =>
         needsEpubIndexMigration ? legacyReaderIndexToEpubIndex(value) : value;
@@ -310,6 +313,15 @@ export default function BirSifacininKanadiReader() {
     () => Number((readingFraction * 100).toFixed(1)),
     [readingFraction]
   );
+
+  useEffect(() => {
+    if (!storageReady || index < 0) return;
+    setCoverProgress(progress);
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE) || "{}");
+      localStorage.setItem(STORAGE, JSON.stringify({ ...saved, lastReadingPercent: progress }));
+    } catch {}
+  }, [storageReady, index, progress]);
 
   const remainingReadingTime = useMemo(() => {
     if (index < 0) return "";
@@ -859,6 +871,7 @@ export default function BirSifacininKanadiReader() {
   return (
     <main
       className={styles.reader}
+      data-premium-media="true"
       data-theme={theme}
       data-font={readerFont}
       data-reading={index >= 0 ? "true" : "false"}
@@ -898,11 +911,13 @@ export default function BirSifacininKanadiReader() {
         <header className={styles.topbar} onClick={e => e.stopPropagation()}>
           {index === -1 ? (
             <>
-              <div className={styles.coverTopLogo}>
-                <Image src="/22_yayinevi_logo_1.png" alt="22 Yayınevi" width={300} height={190} priority />
-              </div>
-              <nav className={styles.readerLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href={"/dinle/bir-sifacinin-kanadi"+(current ? "?bolum="+encodeURIComponent(current.title) : "")}>♫ Dinle</a></nav>
-              <button className={styles.coverMenuButton} onClick={() => setPanel("toc")} aria-label="Menü">⋮</button>
+              <a href="/" className={styles.coverTopLogo} aria-label="22 Yayınevi ana sayfa">
+                <Image src="/22_reader_logo.png" alt="22 Reader" width={260} height={85} priority />
+              </a>
+              <nav className={styles.readerLinks} aria-label="Kitap ve yazar bağlantıları">
+                <a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a>
+                <a href={"/dinle/bir-sifacinin-kanadi"+(resumePosition ? "?bolum="+encodeURIComponent(sections[resumePosition.index].title) : "")}><MediaGlyph name="headphones" /> Dinle</a>
+              </nav>
             </>
           ) : (
             <>
@@ -931,16 +946,16 @@ export default function BirSifacininKanadiReader() {
                   aria-label="Kitap kapağına dön"
                   title="Kitap kapağı"
                 >
-                  ⌂
+                  <MediaGlyph name="home" />
                 </button>
                 <span>{current?.title}</span>
               </div>
               <div className={styles.tools}>
-                <button onClick={() => setPanel(panel === "search" ? null : "search")} aria-label="Kitapta ara">⌕</button>
+                <button onClick={() => setPanel(panel === "search" ? null : "search")} aria-label="Kitapta ara"><MediaGlyph name="search" /></button>
                 <button onClick={() => setPanel(panel === "appearance" ? null : "appearance")} aria-label="Yazı ve görünüm">Aa</button>
-                <button onClick={() => setTheme(theme === "dark" ? "cream" : "dark")} aria-label="Tema değiştir">☼</button>
-                <button onClick={toggleBookmark} className={bookmarked ? styles.active : ""} aria-label="Yer işareti">{bookmarked ? "★" : "☆"}</button>
-                <button onClick={() => setPanel(panel === "toc" ? null : "toc")} aria-label="İçindekiler">☰</button>
+                <button onClick={() => setTheme(theme === "dark" ? "cream" : "dark")} aria-label="Tema değiştir"><MediaGlyph name={theme === "dark" ? "sun" : "moon"}/></button>
+                <button onClick={toggleBookmark} className={bookmarked ? styles.active : ""} aria-label="Yer işareti" aria-pressed={bookmarked}><MediaGlyph name="bookmark" fill={bookmarked ? "currentColor" : "none"} /></button>
+                <button onClick={() => setPanel(panel === "toc" ? null : "toc")} aria-label="İçindekiler"><MediaGlyph name="list"/></button>
               </div>
             </>
           )}
@@ -962,14 +977,11 @@ export default function BirSifacininKanadiReader() {
                   priority
                 />
               </div>
-              <div className={styles.coverAuthor}>Figen Yavuz</div>
-              <div className={styles.coverPublisher}>22 Yayınevi</div>
-              <button
-                onClick={(e) => { e.stopPropagation(); resumeReading(); }}
-                className={styles.startButton}
-              >
-                Okumaya Başla <span>→</span>
-              </button>
+              <div className={styles.coverIdentity}>
+                <h1>Bir Şifacının Kanadı</h1>
+                <p className={styles.coverAuthor}>Figen Yavuz</p>
+                <p className={styles.coverSubtitle}>İnsanın Kendine Dönüş Yolculuğu</p>
+              </div>
               <div className={styles.coverStats}>
                 <span>
                   <i aria-hidden="true">
@@ -990,7 +1002,21 @@ export default function BirSifacininKanadiReader() {
                   <b>EPUB</b>
                 </span>
               </div>
-              <div className={styles.coverReaderBrand}><Image src="/22_reader_logo.png" alt="22 Reader" width={520} height={170} priority /></div>
+              <button onClick={(e) => { e.stopPropagation(); resumeReading(); }} className={styles.startButton}>
+                <MediaGlyph name="book" />
+                {resumePosition ? "Kaldığın Yerden Oku" : "Okumaya Başla"}
+                <MediaGlyph name="arrow" />
+              </button>
+              <div className={styles.coverProgressCard}>
+                <div><span>Okuma ilerlemesi</span><strong>%{coverProgress.toLocaleString("tr-TR", { maximumFractionDigits: 1 })}</strong></div>
+                <div className={styles.coverProgressTrack} role="progressbar" aria-label="Okuma ilerlemesi" aria-valuenow={coverProgress} aria-valuemin={0} aria-valuemax={100}><i style={{width: coverProgress + "%"}} /></div>
+              </div>
+              <div className={styles.coverQuickNav}>
+                <button onClick={() => setPanel("toc")}><MediaGlyph name="list"/><span>İçindekiler</span><MediaGlyph name="chevron"/></button>
+                <button onClick={() => setPanel("bookmarks")}><MediaGlyph name="bookmark"/><span>Yer İşaretlerim</span><MediaGlyph name="chevron"/></button>
+                <button onClick={() => setPanel("appearance")}><MediaGlyph name="settings"/><span>Okuma Ayarları</span><MediaGlyph name="chevron"/></button>
+              </div>
+
             </div>
           ) : (
             <div

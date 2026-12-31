@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./player.module.css";
+import MediaGlyph from "../../_components/MediaGlyph";
 
 type Chapter = { id: number; title: string; start: number };
 
@@ -126,6 +127,7 @@ export default function BirSifacininKanadiPlayer() {
   const [duration,setDuration] = useState(BOOK_DURATION);
   const [rate,setRate] = useState(1);
   const [chaptersOpen,setChaptersOpen] = useState(false);
+  const [toolPanel,setToolPanel] = useState<"speed" | "sleep" | null>(null);
   const [sleepMinutes,setSleepMinutes] = useState<number | null>(null);
   const [sleepLeft,setSleepLeft] = useState<number | null>(null);
   const [audioError,setAudioError] = useState(false);
@@ -145,6 +147,20 @@ export default function BirSifacininKanadiPlayer() {
   const chapter = activeChapters[chapterIndex] ?? activeChapters[0] ?? {id:1,title:"Kitabın Tamamı",start:0};
   const chapterEnd = activeChapters[chapterIndex + 1]?.start ?? duration;
   const chapterDuration = Math.max(0,chapterEnd - chapter.start);
+  const chapterElapsed = Math.min(chapterDuration, Math.max(0, currentTime - chapter.start));
+  const chapterProgress = chapterDuration > 0 ? chapterElapsed / chapterDuration * 100 : 0;
+  const nextChapter = activeChapters[chapterIndex + 1];
+  const displayTitle = (title: string) => title === title.toLocaleUpperCase("tr-TR")
+    ? title.toLocaleLowerCase("tr-TR").replace(/(^|\s)\p{L}/gu, char => char.toLocaleUpperCase("tr-TR")) : title;
+
+  useEffect(() => {
+    if (!chaptersOpen && !toolPanel) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setChaptersOpen(false); setToolPanel(null); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [chaptersOpen, toolPanel]);
 
   useEffect(()=>{
     document.body.classList.add("reader-route");
@@ -414,9 +430,7 @@ export default function BirSifacininKanadiPlayer() {
     }catch{}
   };
 
-  const changeRate=()=>{
-    const order=[1,1.25,1.5,1.75,2,0.75];
-    const next=order[(order.indexOf(rate)+1)%order.length];
+  const changeRate=(next:number)=>{
     setRate(next);
     if(audioRef.current) audioRef.current.playbackRate=next;
     try{
@@ -439,14 +453,19 @@ export default function BirSifacininKanadiPlayer() {
     void audio.play().then(()=>setPlaying(true)).catch(()=>setAudioError(true));
   };
 
-  const cycleSleep=()=>{
-    const order:Array<number|null>=[15,30,45,60,null];
-    setSleepMinutes(order[(order.indexOf(sleepMinutes)+1)%order.length]);
+  const seekAbsolute=(value:number)=>{
+    const next=Math.max(0, Math.min(value,duration||BOOK_DURATION));
+    pendingResumeRef.current=next;
+    if(audioRef.current) audioRef.current.currentTime=next;
+    setCurrentTime(next);
+    try {
+      window.localStorage.setItem(progressKey,JSON.stringify({currentTime:next,rate:audioRef.current?.playbackRate ?? rate,updatedAt:Date.now()}));
+    } catch {}
   };
 
   if(pathname!=="/dinle/bir-sifacinin-kanadi"&&pathname!=="/dinle"&&(resolvedPath!==pathname||unavailable))return <main style={{minHeight:"100vh",background:"#f5f2e6",color:"#193e2f",display:"grid",placeItems:"center",padding:24}}><div><h1>{resolvedPath!==pathname?"Sesli kitap hazırlanıyor…":"Sesli kitap bulunamadı"}</h1><p>{resolvedPath===pathname?"Bu eser için yayınlanmış bir ses kaydı bulunmuyor.":""}</p><a href="/dinle">Sesli kitaplara dön →</a></div></main>;
   return (
-    <main className={styles.page} data-signature={pathname === "/dinle/bir-sifacinin-kanadi" ? "true" : undefined}>
+    <main className={styles.page} data-premium-media="true" data-signature={pathname === "/dinle/bir-sifacinin-kanadi" ? "true" : undefined}>
       <audio
         ref={audioRef}
         src={audioSrc}
@@ -520,10 +539,10 @@ export default function BirSifacininKanadiPlayer() {
       <section className={styles.stage}>
         <header className={styles.topbar}>
           <a href="/" className={styles.logo} aria-label="22 Yayınevi ana sayfa">
-            <img src="/22_yayinevi_logo_1.webp" alt="22 Yayınevi" />
+            <span className={styles.audioWordmark}><i>22</i><b>AUDIO</b></span>
           </a>
-          {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href={"/oku/bir-sifacinin-kanadi?bolum="+encodeURIComponent(chapter.title)}>▤ Oku</a></nav>}
-          <button className={styles.menuButton} onClick={()=>setChaptersOpen(true)} aria-label="Bölümler">⋮</button>
+          {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href={"/oku/bir-sifacinin-kanadi?bolum="+encodeURIComponent(chapter.title)}><MediaGlyph name="book"/> Oku</a></nav>}
+          <button className={styles.menuButton} onClick={()=>setChaptersOpen(true)} aria-label="Bölümler"><MediaGlyph name="list"/></button>
         </header>
 
         <div className={styles.content}>
@@ -531,53 +550,31 @@ export default function BirSifacininKanadiPlayer() {
             <img src={bookMeta.coverUrl} alt={`${bookMeta.title} - ${bookMeta.author}`} />
           </div>
 
-          <div className={styles.listeningLabel}>
-            <svg className={styles.waveIcon} viewBox="0 0 28 22" aria-hidden="true">
-              <path d="M2 8v6M6 5v12M10 2v18M14 7v8M18 4v14M22 6v10M26 9v4" />
-            </svg>
-            <span>{playing ? "ŞİMDİ DİNLİYORSUNUZ" : currentTime > 0 ? "DURAKLATILDI" : "DİNLEMEYE HAZIR"}</span>
-          </div>
-          <h1>{bookMeta.title}</h1>
-          <p className={styles.bookMeta}>{bookMeta.author}{bookMeta.voice ? ` · ${bookMeta.voice} sesi` : ""} · {formatTime(duration)}</p>
-
-          <div className={styles.divider}>
-            <svg className={styles.ornament} viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M10 2.5c1.2 3 2.8 4.9 5.7 6.1-2.9 1.2-4.5 3.1-5.7 6.1-1.2-3-2.8-4.9-5.7-6.1C7.2 7.4 8.8 5.5 10 2.5Z" />
-              <path d="M10 8.6v8.2M7.2 11.6c1.3.2 2.3.9 2.8 2 .5-1.1 1.5-1.8 2.8-2" />
-            </svg>
+          <div className={styles.bookIdentity}>
+            <h1>{bookMeta.title}</h1>
+            <p className={styles.bookMeta}>{bookMeta.author}{bookMeta.voice ? ` · ${bookMeta.voice} sesi` : ""}</p>
           </div>
 
           <div className={styles.nowPlaying}>
-            <span>{bookMeta.title.toLocaleUpperCase("tr-TR")}</span>
-            <h2>{chapter.id}. Bölüm — {chapter.title}</h2>
-            <p>Bölüm: {formatTime(Math.max(0,currentTime-chapter.start))} / {formatTime(chapterDuration)} · {bookMeta.author}</p>
+            <div className={styles.chapterEyebrow}>
+              <span>BÖLÜM {chapterIndex + 1} / {activeChapters.length}</span>
+              <span className={styles.playState} aria-live="polite"><i data-playing={playing}/>{playing ? "Dinleniyor" : currentTime > 0 ? "Duraklatıldı" : "Hazır"}</span>
+            </div>
+            <h2>{displayTitle(chapter.title)}</h2>
           </div>
 
           <div className={styles.progressWrap}>
             <input
               className={styles.range}
-              aria-label="Dinleme konumu"
-              type="range"
-              min="0"
-              max={duration||BOOK_DURATION}
-              step="0.1"
-              value={Math.min(currentTime,duration||BOOK_DURATION)}
-              onChange={(e)=>{
-                const value=Number(e.target.value);
-                pendingResumeRef.current=value;
-                if(audioRef.current) audioRef.current.currentTime=value;
-                setCurrentTime(value);
-                try{
-                  window.localStorage.setItem(progressKey,JSON.stringify({
-                    currentTime:value,
-                    rate:audioRef.current?.playbackRate ?? rate,
-                    updatedAt:Date.now(),
-                  }));
-                }catch{}
-              }}
-              style={{"--progress":`${progress}%`} as React.CSSProperties}
+              aria-label="Bölüm dinleme konumu"
+              aria-valuetext={formatTime(chapterElapsed) + " / " + formatTime(chapterDuration)}
+              type="range" min="0" max={chapterDuration || 1} step="0.1"
+              value={chapterElapsed}
+              disabled={chapterDuration <= 0}
+              onChange={(e)=>seekAbsolute(chapter.start + Number(e.target.value))}
+              style={{"--progress":`${chapterProgress}%`} as React.CSSProperties}
             />
-            <div className={styles.timeRow}><span>Kitap: {formatTime(currentTime)}</span><span>Kalan: {formatTime(Math.max(0,duration-currentTime))}</span></div>
+            <div className={styles.timeRow}><span>{formatTime(chapterElapsed)}</span><span>{formatTime(chapterDuration)}</span></div>
           </div>
 
           <div className={styles.transport}>
@@ -623,8 +620,8 @@ export default function BirSifacininKanadiPlayer() {
           )}
 
           <div className={styles.tools}>
-            <button onClick={changeRate}><b>{rate}x</b><span>Hız</span></button>
-            <button onClick={cycleSleep}>
+            <button onClick={()=>setToolPanel("speed")} aria-haspopup="dialog"><b>{rate}×</b><span>Hız</span></button>
+            <button onClick={()=>setToolPanel("sleep")} aria-haspopup="dialog" aria-pressed={sleepMinutes !== null}>
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23.5 22.5A10.8 10.8 0 0 1 10 9a10 10 0 1 0 13.5 13.5Z" /></svg>
               <span>{sleepLabel}</span>
             </button>
@@ -638,17 +635,30 @@ export default function BirSifacininKanadiPlayer() {
           </div>
 
           <div className={styles.chapterStrip}>
-            <div><span>BÖLÜM {chapter.id} / {activeChapters.length}</span><strong>{chapter.title}</strong></div>
-            <button onClick={()=>setChaptersOpen(true)}>Tüm bölümler <span>→</span></button>
+            <div><span>{nextChapter ? "Sıradaki bölüm" : "Son bölüm"}</span><strong>{nextChapter ? displayTitle(nextChapter.title) : displayTitle(chapter.title)}</strong></div>
+            <button onClick={()=>nextChapter ? selectChapter(chapterIndex+1) : setChaptersOpen(true)} aria-label={nextChapter ? "Sıradaki bölümü oynat" : "Tüm bölümler"}><MediaGlyph name="chevron"/></button>
+          </div>
+          <div className={styles.bookProgress}>
+            <div><span>Kitap: {formatTime(currentTime)}</span><span>Toplam: {formatTime(duration)}</span></div>
+            <input className={styles.range} aria-label="Kitap genel dinleme konumu" type="range" min="0" max={duration||BOOK_DURATION} step="0.1" value={Math.min(currentTime,duration||BOOK_DURATION)} onChange={e=>seekAbsolute(Number(e.target.value))} style={{"--progress":`${progress}%`} as React.CSSProperties}/>
+            <div><small>%{Math.round(progress)} dinlendi</small><small>{formatTime(Math.max(0,duration-currentTime))} kaldı</small></div>
           </div>
         </div>
       </section>
 
+      {toolPanel && <div className={styles.toolModal}>
+        <button className={styles.drawerBackdrop} aria-label="Ayarları kapat" onClick={()=>setToolPanel(null)}/>
+        <section className={styles.toolDialog} role="dialog" aria-modal="true" aria-label={toolPanel === "speed" ? "Oynatma hızı" : "Uyku zamanlayıcısı"}>
+          <header><h2>{toolPanel === "speed" ? "Oynatma hızı" : "Uyku zamanlayıcısı"}</h2><button onClick={()=>setToolPanel(null)} aria-label="Kapat">×</button></header>
+          {toolPanel === "speed" ? <div className={styles.toolOptions}>{[0.75,1,1.25,1.5,1.75,2].map(value=><button key={value} aria-pressed={rate===value} onClick={()=>{changeRate(value);setToolPanel(null)}}>{value}×{value===1 && <small>Normal</small>}</button>)}</div>
+          : <div className={styles.toolOptions}>{([null,15,30,45,60] as const).map(value=><button key={value??"off"} aria-pressed={sleepMinutes===value} onClick={()=>{setSleepMinutes(value);setToolPanel(null)}}>{value===null?"Kapalı":value+" dk"}</button>)}</div>}
+        </section>
+      </div>}
       <aside className={`${styles.drawer} ${chaptersOpen?styles.drawerOpen:""}`} aria-hidden={!chaptersOpen}>
         <button className={styles.drawerBackdrop} aria-label="Bölümleri kapat" onClick={()=>setChaptersOpen(false)} />
         <div className={styles.drawerPanel}>
           <div className={styles.drawerHead}>
-            <div><span>22 YAYINEVİ</span><h2>Bölümler</h2></div>
+            <div><span>22 AUDIO</span><h2>Bölümler</h2></div>
             <button onClick={()=>setChaptersOpen(false)} aria-label="Kapat">×</button>
           </div>
           <div className={styles.drawerBook}>
@@ -661,7 +671,7 @@ export default function BirSifacininKanadiPlayer() {
               return (
                 <button key={item.id} className={index===chapterIndex?styles.activeChapter:""} aria-current={index===chapterIndex?"true":undefined} onClick={()=>selectChapter(index)}>
                   <span className={styles.chapterNo}>{item.id.toString().padStart(2,"0")}</span>
-                  <span className={styles.chapterText}><strong>{item.title}</strong><small>{formatTime(Math.max(0,end-item.start))}{index===chapterIndex?" · Şu an burada":index<chapterIndex?" · Önceki bölüm":""}</small></span>
+                  <span className={styles.chapterText}><strong>{displayTitle(item.title)}</strong><small>{formatTime(Math.max(0,end-item.start))}{index===chapterIndex?" · Şu an burada":index<chapterIndex?" · Önceki bölüm":""}</small></span>
                   <span className={styles.chapterPlay}>{index===chapterIndex&&playing?"Ⅱ":"▶"}</span>
                 </button>
               );
