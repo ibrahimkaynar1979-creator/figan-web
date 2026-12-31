@@ -1395,3 +1395,111 @@
    This keeps the author's hair and eyes in view on the wider journal cards. */
 .content .editorialCard:last-child>img{object-position:50% 18%}
 .content .galleryItem[data-portrait=true] .galleryVisual img{object-position:50% 20%}
+
+
+/* 31 December — refinement of the approved Figen Yavuz identity.
+   Preserve the portrait, illustration, card order and editorial typefaces. */
+.world{
+  --fy-gold:linear-gradient(125deg,#f6e8bf 0%,#e1c993 55%,#c8aa6d 100%);
+  --fy-green:linear-gradient(135deg,#355e48 0%,#174131 55%,#113428 100%);
+  --fy-cream:linear-gradient(145deg,#fffdf5,#f1ecdf);
+  --fy-edge:#bba577;--fy-lift:inset 0 1px 0 #fff8,0 2px 0 #bbae8d,0 6px 13px #213c2a13;
+  --fy-dark-lift:inset 0 1px 1px #fff4,0 2px 0 #17382b,0 7px 15px #213c2a23;
+}
+.world .header .mark span{background:linear-gradient(150deg,#cfb37b,#92713b 54%,#a98a4c);background-clip:text;-webkit-background-clip:text}
+.world .header .menuButton{min-width:44px;min-height:44px}
+.world .language button{padding:8px 5px;min-height:40px}
+.world .language button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ae9158}
+.world .heroCopy .credentials{font-size:clamp(11px,2.7vw,13px);line-height:1.45}
+.world .heroCopy .role{letter-spacing:.1em}
+.world .hero .miniCard,.world .hero .newsBar{border-color:#cbbd9f;box-shadow:var(--fy-lift)}
+.world .hero .miniCard .cardCopy strong{font-size:clamp(11px,3vw,14px);line-height:1.2}
+.world .hero .miniCard .cardCopy small{font-size:clamp(10px,2.5vw,12px);line-height:1.18}
+.world .hero .audioBar{border-color:#8e9a7d;box-shadow:var(--fy-dark-lift)}
+.world .hero .collectionBar{border-color:#bca16b;box-shadow:inset 0 1px 0 #fae6ba75,0 2px 0 #9b8556,0 6px 13px #223e2920}
+.world .hero .audioCopy small:first-child{font-size:clamp(11px,2.6vw,13px);font-weight:650}
+.world .hero .audioCopy strong{line-height:1.25}
+.world .hero .readerBar{background:var(--fy-gold)!important;color:#15392a!important;border-color:#b3965d!important;box-shadow:var(--fy-lift)!important}
+.world .hero .readerBar .audioCopy strong,.world .hero .readerBar .audioCopy small,.world .hero .readerBar .readerMark{color:#193a2b!important}
+.world .hero .readerBar .playBtn{background:linear-gradient(145deg,#365e46,#164131);color:#fff4d4;border-color:#4d694c;box-shadow:inset 0 1px 0 #ffffff55,0 2px 0 #765f36}
+.world .hero .wave i,.world .hero .audioBar:hover .wave i{animation:none!important}
+.world .hero .thumbRail a{border-color:#c5b995}
+.world .hero .thumbRail a span{font-weight:700;font-size:11px;line-height:1.25}
+.world .hero .subscribe{background:linear-gradient(145deg,#a84c34,#883d2c);color:#fffaf0;border:1px solid #bd775c}
+.world .hero .miniCard:active,.world .hero .audioBar:active,.world .hero .bookCard:active,.world .hero .newsBar:active,.world .content .pinhanContact:active,.world .content .formatCard:active{transform:translateY(1px);filter:none}
+.content{--lift:var(--fy-lift);--creamCard:var(--fy-cream);gap:clamp(40px,4vw,56px)}
+.world .content .sectionNav{top:5px;min-height:56px;padding:4px 6px;margin:0 0 -14px;gap:5px;border-radius:14px;box-shadow:0 2px 0 #183b2e,0 6px 12px #203d2a20,inset 0 1px 0 #fff3;align-items:center}
+.world .content .sectionNav>div a{min-height:46px;border:1px solid transparent;gap:3px}
+.world .content .sectionNav>div a[aria-current="location"]{background:linear-gradient(140deg,#cb7757,#a64d34);border-color:#edab8b;color:#fffaf0}
+.world .content .sectionHome{min-height:44px}
+.world .content section[id]{scroll-margin-top:86px}
+.world .content .sectionHeading h2{font-size:clamp(34px,8.5vw,53px);line-height:1.12}
+.world .content .pinhanContact.signatureGold,.world .content .formatCard.signatureGold{
+  background:var(--fy-gold)!important;color:#17392b!important;border:1px solid #b39559!important;box-shadow:var(--fy-lift)!important;
+}
+.world .content .pinhanContact.signatureGold small,.world .content .formatCard.signatureGold small{color:#354936!important;opacity:1}
+.world .content .pinhanContact.signatureGold .pinhanContactIcon,.world .content .formatCard.signatureGold .formatIcon{color:#234734!important;background:#fff1d065;border-color:#a78a52}
+.world .content .pinhanContact.signatureGold .pinhanContactArrow,.world .content .formatCard.signatureGold .formatArrow{background:var(--fy-green);color:#fff6df;border:1px solid #7b855f;box-shadow:0 2px 0 #8d7445,inset 0 1px 1px #fff3}
+.world .content .pinhanContact.signatureGold .pinhanContactArrow svg{color:#fff6df!important}
+.world .content .pinhanContact.signatureGreen,.world .content .formatCard.signatureGreen{background:var(--fy-green)!important;box-shadow:var(--fy-dark-lift)!important}
+.world .content .pinhanScene{box-shadow:0 2px 0 #b4a076,0 7px 16px #2b392d1e;border-radius:16px}
+.world .content .pinhanSceneZoom{padding:8px 10px;min-height:34px;background:#15392bea;font-size:11px}
+.world .content .featureBook,.world .content .about,.world .content .editorialCard,.world .content .writingNewsletter{border-color:#c9b998;box-shadow:var(--fy-lift)}
+.world .content .bookShowcase .coverStage img{filter:drop-shadow(5px 9px 7px #050f09a0)}
+.world .content .bookAccess>p,.world .content .aboutCopy>p{font-size:15px;line-height:1.68;color:#354b3c}
+.world .content .bookFacts dd{font-size:14px}
+.world .content .detailTextLink{min-height:44px;display:inline-flex;padding:7px 14px;border:1px solid #b8a477;border-radius:999px;text-decoration:none!important;background:#fffaf0}
+.otherBooks{margin-top:26px}
+.otherBooks h3{font:600 29px/1.1 var(--serif);margin:0 0 12px}
+.bookShelf{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(142px,42%,225px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 2px 12px}
+.bookShelf>a{display:grid;gap:8px;scroll-snap-align:start;min-width:0;background:var(--fy-cream);padding:10px;border:1px solid #c9b998;border-radius:14px;box-shadow:var(--fy-lift)}
+.shelfCover{aspect-ratio:4/5;display:grid;place-items:center;background:#e6ddc8;border-radius:8px;padding:10px}
+.shelfCover img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(3px 5px 4px #1a261f3d)}
+.bookShelf>a>strong{font:600 23px/1.08 var(--serif);overflow-wrap:anywhere}
+.bookShelf>a>span:last-child{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.world .content .authorPaths a{background:var(--fy-cream);box-shadow:var(--fy-lift);border-color:#d1c4a8}
+.world .content .aboutCopy>p{margin-bottom:20px}
+.world .content .gallerySummary{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.world .content .galleryTabs{margin-bottom:18px;justify-content:center;flex-wrap:wrap}
+.world .content .galleryTabs button{border-color:#c7b992}
+.world .content .galleryItem{display:flex;flex-direction:column;position:relative;background:var(--fy-cream);color:#173d2d;box-shadow:var(--fy-lift);border-color:#c6b898;border-radius:15px;overflow:hidden}
+.world .content .galleryVisual{position:relative;width:100%;aspect-ratio:.95;overflow:hidden}
+.world .content .galleryVisual::after{display:none}
+.world .content .galleryItem[data-cover=true] .galleryVisual img{object-fit:contain;padding:9px;background:#e8dfc9}
+.world .content .galleryItem[data-portrait=true] .galleryVisual img{object-position:50% 15%}
+.world .content .galleryCaption{position:static;display:flex;align-items:center;text-align:left;min-height:48px;flex:1;width:100%;padding:10px 11px;color:#1c4231;text-shadow:none;font-size:13px;line-height:1.3;border-top:1px solid #c9b99866}
+.world .content .galleryExpand{position:absolute;top:9px;bottom:auto;right:9px;width:30px;height:30px;background:#193a2ce8;border:1px solid #cfb778;color:#fff7df;box-shadow:0 2px 5px #1a291e30}
+.world .content .editorialCard:first-child{display:grid;grid-template-columns:36% minmax(0,1fr);background:radial-gradient(ellipse at 0 10%,#52735a,transparent 65%),var(--fy-green);min-height:210px;align-items:center}
+.world .content .editorialCard:first-child::after{display:none}
+.world .content .editorialCard:first-child>img{position:static;z-index:auto;object-fit:contain;width:100%;height:100%;padding:13px 0 13px 12px;filter:drop-shadow(3px 5px 5px #071c15aa);max-height:260px}
+.world .content .editorialCard:first-child>div{min-height:0;height:auto;justify-content:center;padding:18px 13px}
+.world .content .editorialCard:first-child h3{font-size:clamp(28px,7.6vw,41px)}
+.world .content .editorialCard:not(:first-child)>div{padding:16px 13px}
+.world .content .writingNewsletter{display:grid;grid-template-columns:minmax(0,1fr);padding:20px;margin-top:10px;gap:15px}
+.world .content .writingNewsletter>div>svg{color:#a08549;margin-bottom:8px}
+.world .content .writingNewsletter h3{font:600 clamp(29px,6vw,39px)/1.1 var(--serif);letter-spacing:-.02em}
+.world .content .writingNewsletter p{font-size:15px;color:#354b3c}
+@media(min-width:900px){
+ .world .content .galleryVisual{aspect-ratio:1.25}
+ .world .content .galleryCaption{font-size:15px;padding:13px}
+ .world .content .editorialCard:first-child{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:0}
+ .world .content .editorialCard:first-child>img{height:210px;padding:14px}
+ .world .content .editorialCard:first-child>div{padding:16px}
+ .world .content .writingNewsletter{grid-template-columns:1fr 1.1fr;align-items:center;gap:30px;padding:30px}
+ .world .hero .rail a{width:44px;height:41px}
+}
+@media(max-width:899px){
+ .world .hero .rail{padding:6px 3px;gap:2px}
+ .world .hero .rail a{width:37px;height:36px}
+ .world .hero .collectionBar .mediaCover{width:46px;height:46px;flex-basis:46px}
+}
+@media(min-width:430px) and (max-width:899px){.world .hero .rail a{width:39px;height:39px}.world .hero .rail{top:20px}}
+@media(max-width:375px){
+ .world .hero .rail{top:18px;padding:5px 2px;gap:1px}
+ .world .hero .rail a{height:32px;width:34px}
+ .world .hero .collectionBar .mediaCover{height:38px;width:38px;flex-basis:38px}
+ .world .hero .audioCopy small:last-child{font-size:10px}
+ .world .content .sectionNav>div a small{font-size:9px}
+ .world .content .galleryCaption{font-size:12px;padding:9px}
+}
+@media(prefers-reduced-motion:reduce){.world .heroImage,.world .wave i{animation:none!important}.world *{transition:none!important}}
