@@ -337,6 +337,17 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
           </div><div className={moreStyles.homeMore}><a href={root+"/hakkinda"}>{tr("Yazarı daha yakından tanıyın","About the author (Turkish)")} <Icon name="arrow" size={17}/></a></div>
         </section>
         <section className={styles.gallerySection} id="galeri">
+          <div className={styles.sectionHeading}><h2>{tr("Sanatsal Çalışmalarım","My artistic works")}</h2></div>
+          <p>{tr("Benim için sanat, içsel yolculuğumun sessiz dili ve kelimelerin yetmediği yerde konuşan bir alandır.","For me, art is the silent language of my inner journey, speaking where words are insufficient.")}</p>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:12,marginBottom:24}}>
+            {[
+              [tr("Resimlerim","Paintings"),tr("Tuval çalışmaları ve farklı tekniklerle üretilen özgün resimler.","Original paintings on canvas and in other media.")],
+              [tr("Mandala Çalışmalarım","Mandala art"),tr("El çizimi mandalalar, geometrik desenler ve renkli tasarımlar.","Hand-drawn mandalas, geometric patterns and colourful designs.")],
+              [tr("Sembolik Çalışmalarım","Symbolic art"),tr("Özgün semboller ve semboller aracılığıyla anlam arayışı.","Original symbols and the search for meaning through symbolism.")],
+              [tr("Diğer Yaratıcı Projelerim","Other creative projects"),tr("Edebiyat ve görsel sanatla kesişen yaratıcı fikirler.","Creative ideas at the intersection of literature and visual art.")]
+            ].map(([title,description])=><article key={title} className={styles.aboutCopy} style={{padding:16,border:"1px solid rgba(128,128,128,.2)",borderRadius:12}}><h3>{title}</h3><p>{description}</p></article>)}
+          </div>
+          <div className={styles.aboutCopy} style={{marginBottom:24}}><h3>By Fi Collection</h3><p>{tr("Sembol sanatından doğan, kendi kimliğiyle sunulan özel koleksiyon.","A dedicated collection rooted in symbolic art, presented with its own identity.")}</p><a className={styles.detailTextLink} href="#by-fi-collection">{tr("Koleksiyonu keşfet","Explore the collection")} <Icon name="arrow" size={17}/></a></div>
           <div className={styles.sectionHeading}><h2>{tr("Çizimler ve Portreler","Artwork and portraits")}</h2></div>
           <div className={styles.galleryTabs} aria-label={tr("Galeri kategorileri","Gallery categories")}>
             {([{key:"all",label:tr("Tümü","All")},{key:"portraits",label:tr("Portreler","Portraits")},{key:"symbols",label:tr("Koleksiyon","Collection")},{key:"literature",label:tr("Kitaplar ve edebiyat","Books & literature")}] as const).map(filter=><button key={filter.key} type="button" aria-pressed={galleryFilter===filter.key} onClick={()=>setGalleryFilter(filter.key)}>{filter.label}</button>)}
