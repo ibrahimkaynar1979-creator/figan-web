@@ -34,6 +34,26 @@ const front = "/figen-yavuz/portrait-front.webp";
 const profile = "/figen-yavuz/portrait-profile.webp";
 const bookWorld = "/figen-yavuz/book-world.webp";
 const pinhan = "/figen-yavuz/pinhan-collection.webp";
+const symbol = "/figen-yavuz/symbol-collection-2027.webp";
+const symbolLaunch = Date.parse("2027-02-19T00:00:00+03:00");
+
+function SymbolCountdown({ en }: { en: boolean }) {
+  const [remaining,setRemaining] = useState<number | null>(null);
+  useEffect(() => {
+    const tick = () => setRemaining(Math.max(0, symbolLaunch - Date.now()));
+    tick();
+    const timer = window.setInterval(tick,1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const seconds = remaining === null ? null : Math.floor(remaining/1000);
+  const values = seconds === null ? ["—","—","—","—"] : [Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0"));
+  const labels = en ? ["Days","Hours","Minutes","Seconds"] : ["Gün","Saat","Dakika","Saniye"];
+  return <div className={styles.symbolCountdown}>
+    <p>{remaining === 0 ? (en ? "Launch date" : "Yayın tarihi") : (en ? "Collection launches on" : "Koleksiyon yayına giriyor")}</p>
+    <time dateTime="2027-02-19">19.02.2027</time>
+    <div className={styles.countdownGrid} role="timer" aria-label={en ? "Time until launch" : "Yayına kalan süre"}>{values.map((value,i)=><div key={labels[i]}><strong>{value}</strong><small>{labels[i]}</small></div>)}</div>
+  </div>;
+}
 
 export default function FigenWorld({ author, initialEnglish = false }: { author: AuthorProfile; initialEnglish?: boolean }) {
   const en = initialEnglish;
@@ -124,7 +144,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
     ...author.books.filter(b=>b.cover).map(b=>({src:b.cover,title:b.title,category:"literature"})),
   ];
   const filteredGallery = gallery.filter(item => galleryFilter === "all" || item.category === galleryFilter);
-  const previewGallery = lightboxScope === "collection" ? gallery.filter(item => item.src === pinhan) : filteredGallery;
+  const previewGallery = lightboxScope === "collection" ? [{src:symbol,title:"SYMBOL · By Fi Collection",category:"symbols"}] : filteredGallery;
   function openImage(src: string, scope: "gallery" | "collection" = "gallery") {
     setLightboxScope(scope);
     setLightbox(src);
@@ -167,8 +187,8 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
     window.scrollTo({top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   }
   const cards = [
-    { href:"#galeri", icon:"pen", title:tr("Çizimler","Gallery"), subtitle:tr("Galeri ve görseller","Artwork and portraits") },
     { href:"/", icon:"book", title:"22 Yayınevi", subtitle:tr("Yayınevini keşfet","Explore the publisher") },
+    { href:"#galeri", icon:"pen", title:tr("Çizimler","Gallery"), subtitle:tr("Galeri ve görseller","Artwork and portraits") },
     { href:"#calismalar", icon:"compass", title:tr("Çalışmalar","Writing"), subtitle:tr("Yazılar ve seçkiler","Writing and excerpts") },
   ] as const;
   return (
@@ -198,9 +218,9 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
             <h1>{author.name}</h1>
             <blockquote>“{tr(author.heroQuote,"Some journeys lead us back to ourselves.")}”</blockquote>
             <p className={styles.credentials}>{tr("22 Yayınevi Kurucusu","Founder of 22 Publishing")} <span>|</span> {tr("Spiritüel Araştırmacı","Spiritual Researcher")}</p>
-            <a className={`${styles.audioBar} ${styles.collectionBar}`} href="#by-fi-collection" aria-label={tr("By Fi Collection – PİNHAN koleksiyonunu keşfet","By Fi Collection – Explore the PİNHAN collection")}>
-              <span className={styles.mediaCover}><img src={pinhan} alt="" width={56} height={56}/></span>
-              <span className={styles.audioCopy}><small>{tr("Koleksiyonu Keşfet","Explore the collection")}</small><strong>By Fi Collection</strong><small>{tr("PİNHAN · Sembol, takı ve kitapçık","PİNHAN · Symbol, jewelry and booklet")}</small></span>
+            <a className={`${styles.audioBar} ${styles.collectionBar}`} href="#by-fi-collection" aria-label={tr("By Fi Collection – SYMBOL koleksiyonunu keşfet","By Fi Collection – Explore the SYMBOL collection")}>
+              <span className={styles.mediaCover}><img src={symbol} alt="" width={56} height={56}/></span>
+              <span className={styles.audioCopy}><small>{tr("Koleksiyonu Keşfet","Explore the collection")}</small><strong>By Fi Collection</strong></span>
               <span className={styles.collectionBarMark} aria-hidden="true">by fi<span>COLLECTION</span></span>
               <span className={styles.playBtn}><Icon name="arrow" size={19}/></span>
             </a>
@@ -212,22 +232,12 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
               <div className={styles.bookCardText}><h2>{tr("Kitaplarım","My books")}</h2><p>{tr("Eserler ve edebiyat yolculuğu.","Books and literary journey.")}</p><span className={styles.circle}><Icon name="arrow"/></span></div>
             </a>
             <div className={styles.miniCards}>
-              {cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}><span className={styles.miniIcon}><Icon name={c.icon} size={21}/></span><span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={15}/></a>)}
+              {cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}><span className={`${styles.miniIcon} ${c.href === "/" ? styles.publisherIcon : ""}`}>{c.href === "/" ? <img src="/22_yayinevi_logo_1.png" alt="" loading="lazy"/> : <Icon name={c.icon} size={21}/>}</span><span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={15}/></a>)}
             </div>
           </div>
           {book && <div className={styles.mediaBars} aria-label={tr("Dijital kitap erişimi","Digital book access")}>
-            <a className={styles.audioBar} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}>
-              <span className={styles.mediaCover}><img src={book.cover} alt="" width={56} height={56}/></span>
-              <span className={styles.audioCopy}><small>{tr("Şimdi Dinle","Listen now")}</small><strong>{book.title}</strong><small>{author.name}</small></span>
-              <span className={styles.wave} aria-hidden="true">{Array.from({length:27},(_,i)=><i key={i} style={{height: 6 + Math.round(Math.abs(Math.sin(i*2.13)*Math.cos(i*.32))*31), animationDelay: (i%7)*65+"ms"}}/>)}</span>
-              <span className={styles.playBtn}><Icon name="play" size={19}/></span>
-            </a>
-            <a className={`${styles.audioBar} ${styles.readerBar}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}>
-              <span className={styles.mediaCover}><img src={book.cover} alt="" width={56} height={56}/></span>
-              <span className={styles.audioCopy}><small>{tr("Şimdi Oku","Read now")}</small><strong>{book.title}</strong><small>{author.name}</small></span>
-              <span className={styles.readerMark} aria-hidden="true"><Icon name="reader" size={21}/><span>22 Reader</span></span>
-              <span className={styles.playBtn}><Icon name="arrow" size={19}/></span>
-            </a>
+            <a className={`${styles.formatCard} ${styles.signatureGreen} ${styles.heroFormat}`} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}><span className={styles.formatIcon}><Icon name="headphones" size={22}/></span><span><strong>{tr("Şimdi dinle","Listen now")}</strong><small>{book.audio ? `22 Audio · ${formatDuration(book.audio.duration,en)} · ${book.audio.chapters} ${tr("bölüm","chapters")}`:"22 Audio"}</small></span><span className={styles.formatArrow}><Icon name="play" size={18}/></span></a>
+            <a className={`${styles.formatCard} ${styles.formatReader} ${styles.signatureGold} ${styles.heroFormat}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}><span className={styles.formatIcon}><Icon name="reader" size={22}/></span><span><strong>{tr("Şimdi oku","Read now")}</strong><small>{book.reader ? `22 Reader · ${book.reader.chapterCount} ${tr("bölüm","chapters")} · ${book.reader.format}`:"22 Reader"}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>
           </div>}
           <div className={styles.newsletter}>
             <a className={styles.newsBar} href="#bulten">
@@ -235,41 +245,37 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
             </a>
           </div>
           <div className={styles.thumbRail} aria-label={tr("Görsel dünya","Visual world")}>
-            {[{src:book?.cover||bookWorld,href:"#kitaplar",label:tr("Eserler","Books")},{src:pinhan,href:"#by-fi-collection",label:"PİNHAN"},{src:profile,href:"#hakkinda",label:tr("Yazarı tanı","About")},{src:front,href:"#galeri",label:tr("Galeri","Gallery")}].map(item=><a key={item.href} href={item.href} aria-label={item.label}><img src={item.src} alt="" loading="lazy"/><span>{item.label}</span></a>)}
+            {[{src:book?.cover||bookWorld,href:"#kitaplar",label:tr("Eserler","Books")},{src:symbol,href:"#by-fi-collection",label:"SYMBOL"},{src:profile,href:"#hakkinda",label:tr("Yazarı tanı","About")},{src:front,href:"#galeri",label:tr("Galeri","Gallery")}].map(item=><a key={item.href} href={item.href} aria-label={item.label}><img src={item.src} alt="" loading="lazy"/><span>{item.label}</span></a>)}
           </div>
         </section>
       </div>
       <div className={styles.content}>
         <nav className={styles.sectionNav} data-section-nav aria-label={tr("Bölüm gezintisi","Section navigation")}>
-          <a className={styles.sectionHome} href="#fy-top" aria-label={tr("Ana ekrana dön","Return to main screen")}><span aria-hidden="true">Fy</span><Icon name="chevron" size={13}/></a>
           <div>{sectionNav.map(item=><a key={item.href} href={item.href} aria-label={item.label} aria-current={visibleSection===item.href ? "location" : undefined}><Icon name={item.icon} size={19}/><small>{item.label}</small></a>)}</div>
         </nav>
         <section className={styles.collectionSection} id="by-fi-collection" aria-labelledby="by-fi-title">
         <div className={styles.pinhanHero}>
           <div className={styles.pinhanVisual}>
-            <button type="button" className={styles.pinhanScene} onClick={()=>openImage(pinhan,"collection")} aria-label={tr("PİNHAN koleksiyon görselini büyüt","Enlarge PİNHAN collection image")}>
-              <img src={pinhan} width={1344} height={756} alt={tr("PİNHAN koleksiyonu: siyah çerçeve, altın renkli sembol kolye ve açık kitapçık","PİNHAN collection: black frame, gold-toned symbol pendant and open booklet")} loading="lazy"/>
+            <button type="button" className={styles.pinhanScene} onClick={()=>openImage(symbol,"collection")} aria-label={tr("SYMBOL koleksiyon görselini büyüt","Enlarge SYMBOL collection image")}>
+              <img src={symbol} width={1536} height={1024} alt={tr("SYMBOL By Fi Collection kitap serisi, zümrüt yeşili fonda üç kitap","Three SYMBOL By Fi Collection volumes on an emerald green background")} loading="lazy"/>
               <span className={styles.pinhanSceneZoom}><Icon name="gallery" size={17}/>{tr("Görseli büyüt","View image")}</span>
             </button>
           </div>
           <div className={styles.pinhanIdentity}>
             <div className={styles.pinhanBrand}><span/><div>by fi<small>COLLECTION</small></div><span/></div>
-            <h2 id="by-fi-title">PİNHAN</h2>
-            <p className={styles.pinhanMeaning}>{tr("Gizli, saklı, örtülü…","Hidden, concealed, veiled…")}</p>
-            <p className={styles.pinhanIntro}>{tr("Sembolün anlamını sanata, takıya ve söze taşıyan bir koleksiyon.","A collection bringing the meaning of a symbol into art, jewelry and words.")}</p>
+            <h2 id="by-fi-title">SYMBOL</h2>
+            <p className={styles.pinhanMeaning}>{tr("Görünmeyenin Görsel Dili","The Visual Language of the Unseen")}</p>
+            <p className={styles.pinhanIntro}>{tr("250 sembol, 250 anlam.","250 symbols, 250 meanings.")}</p>
           </div>
           <div className={styles.pinhanActions}>
-            <a className={`${styles.pinhanContact} ${styles.signatureGold}`} href={root+"/by-fi-collection"}><span className={styles.pinhanContactIcon}><Icon name="compass" size={22}/></span><span><strong>{tr("Koleksiyonu keşfet","Explore the collection")}</strong><small>By Fi Collection · PİNHAN</small></span><span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span></a>
-            <a className={`${styles.pinhanContact} ${styles.signatureGreen}`} href={collectionContact}>
+            <a className={`${styles.pinhanContact} ${styles.signatureGold}`} href={root+"/by-fi-collection"}><span className={styles.pinhanContactIcon}><Icon name="compass" size={22}/></span><span><strong>{tr("Koleksiyonu keşfet","Explore the collection")}</strong><small>By Fi Collection · SYMBOL</small></span><span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span></a>
+            <a className={`${styles.pinhanContact} ${styles.signatureGreen}`} href={contact}>
               <span className={styles.pinhanContactIcon}><Icon name="mail" size={22}/></span>
-              <span><strong>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}</strong><small>By Fi Collection · PİNHAN</small></span>
+              <span><strong>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}</strong><small>By Fi Collection · SYMBOL</small></span>
               <span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span>
             </a>
           </div>
-          <div className={styles.pinhanStory}>
-            <blockquote>“{tr("Her sır görünmek için değil, bazı hakikatler gönülde pinhan kalmak için vardır.","Not every secret is meant to be seen; some truths are meant to remain hidden in the heart.")}”</blockquote>
-            <p>{tr("PİNHAN, insanın içinde taşıdığı manevi sırları ve ruhun mahremiyetini anlatır.","PİNHAN speaks of the spiritual secrets one carries within and the intimacy of the soul.")}</p>
-          </div>
+          <div className={styles.pinhanStory}><SymbolCountdown en={en}/></div>
         </div>
         </section>
         <section className={styles.bookSection} id="kitaplar">
@@ -344,7 +350,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
         </div>}
       </dialog>
       <dialog ref={dialogRef} className={styles.lightbox} aria-label={tr("Görsel önizleme","Image preview")} onCancel={e=>{e.preventDefault();setLightbox(null)}} onClick={e=>{if(e.target===e.currentTarget)setLightbox(null)}} onKeyDown={e=>{if(e.key==="ArrowRight")changeImage(1);if(e.key==="ArrowLeft")changeImage(-1)}}>
-        {lightbox && <><button className={styles.lightboxClose} autoFocus aria-label={tr("Kapat","Close")} onClick={()=>setLightbox(null)}><Icon name="close" size={28}/></button><figure onTouchStart={e=>{swipe.current=e.touches[0].clientX}} onTouchEnd={e=>{const start=swipe.current;swipe.current=null;if(start!==null&&Math.abs(e.changedTouches[0].clientX-start)>55)changeImage(e.changedTouches[0].clientX<start?1:-1)}}><img src={lightbox} alt={gallery.find(item=>item.src===lightbox)?.title || tr("Seçili görsel","Selected image")}/><figcaption>{gallery.find(item=>item.src===lightbox)?.title}</figcaption></figure>{previewGallery.length > 1 && <div className={styles.lightboxControls}><button type="button" aria-label={tr("Önceki görsel","Previous image")} onClick={()=>changeImage(-1)}>‹</button><span className={styles.imageCount}>{previewGallery.findIndex(item=>item.src===lightbox)+1} / {previewGallery.length}</span><button type="button" aria-label={tr("Sonraki görsel","Next image")} onClick={()=>changeImage(1)}>›</button></div>}</>}
+        {lightbox && <><button className={styles.lightboxClose} autoFocus aria-label={tr("Kapat","Close")} onClick={()=>setLightbox(null)}><Icon name="close" size={28}/></button><figure onTouchStart={e=>{swipe.current=e.touches[0].clientX}} onTouchEnd={e=>{const start=swipe.current;swipe.current=null;if(start!==null&&Math.abs(e.changedTouches[0].clientX-start)>55)changeImage(e.changedTouches[0].clientX<start?1:-1)}}><img src={lightbox} alt={previewGallery.find(item=>item.src===lightbox)?.title || tr("Seçili görsel","Selected image")}/><figcaption>{previewGallery.find(item=>item.src===lightbox)?.title}</figcaption></figure>{previewGallery.length > 1 && <div className={styles.lightboxControls}><button type="button" aria-label={tr("Önceki görsel","Previous image")} onClick={()=>changeImage(-1)}>‹</button><span className={styles.imageCount}>{previewGallery.findIndex(item=>item.src===lightbox)+1} / {previewGallery.length}</span><button type="button" aria-label={tr("Sonraki görsel","Next image")} onClick={()=>changeImage(1)}>›</button></div>}</>}
       </dialog>
     </main>
   );

@@ -1509,3 +1509,43 @@
 .world .header .siteWordmark:focus-visible{outline:2px solid #a98a4c;outline-offset:4px;border-radius:3px}
 @media(min-width:900px){.world .header .siteWordmark{font-size:clamp(24px,2.3vw,31px)}.world .header .desktopNav{gap:clamp(10px,1.6vw,25px)}}
 @media(max-width:375px){.world .header{gap:8px}.world .header .siteWordmark{font-size:23px}.world .headerActions{gap:5px}}
+
+
+/* Homepage batch: shared book-format buttons, collection launch and stable section band. */
+.world .hero .mediaBars{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;min-width:0;width:100%}
+.world .hero .mediaBars .heroFormat{display:grid;grid-template-columns:38px minmax(0,1fr) 33px;align-items:center;gap:9px;min-height:66px;padding:9px 12px;border-radius:12px;min-width:0;text-decoration:none}
+.world .hero .mediaBars .heroFormat>span:nth-child(2){display:grid;gap:2px;min-width:0}
+.world .hero .mediaBars .heroFormat strong{font:700 16px/1.26 var(--sans);letter-spacing:-.015em}
+.world .hero .mediaBars .heroFormat small{font:450 12px/1.4 var(--sans);white-space:normal;opacity:1}
+.world .hero .mediaBars .heroFormat.signatureGreen{background:var(--fy-green)!important;border-color:#b6a177!important;box-shadow:var(--fy-dark-lift)!important;color:#fff7e8!important}
+.world .hero .mediaBars .heroFormat.signatureGreen .formatIcon{background:#ffffff0d;border-color:#c6a97066;color:#f5e3b9}
+.world .hero .mediaBars .heroFormat.signatureGreen .formatArrow{background:#163d30;color:#fff4d4;border-color:#8d9b7c}
+.world .hero .mediaBars .heroFormat.signatureGold{background:var(--fy-gold)!important;color:#17392b!important;border-color:#b39559!important;box-shadow:var(--fy-lift)!important}
+.world .hero .mediaBars .heroFormat.signatureGold small{color:#354936!important}
+.world .hero .mediaBars .heroFormat.signatureGold .formatIcon{color:#234734!important;background:#fff1d065;border-color:#a78a52}
+.world .hero .mediaBars .heroFormat.signatureGold .formatArrow{background:var(--fy-green);color:#fff6df;border:1px solid #7b855f;box-shadow:0 2px 0 #8d7445,inset 0 1px 1px #fff3}
+.world .hero .miniIcon.publisherIcon{padding:2px;overflow:hidden;display:grid;place-items:center}
+.world .hero .miniIcon.publisherIcon img{display:block;width:100%;height:100%;object-fit:contain;max-width:none}
+.world .hero .collectionBar .audioCopy{align-self:center;gap:3px}
+.world .hero .collectionBar .audioCopy strong{line-height:1.25}
+.world .content .sectionNav{position:sticky;top:8px;width:100%;max-width:760px;justify-self:center;align-self:start;min-height:56px;box-sizing:border-box;margin:0;padding:4px 6px;z-index:30;transform:none;transition:none}
+.world .content .sectionNav>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;min-width:0;gap:3px}
+.world .content .sectionNav>div a{display:grid;justify-content:center;justify-items:center;align-content:center;min-height:46px;min-width:0;padding:3px 2px;gap:3px;box-sizing:border-box;border:1px solid transparent;transform:none;transition:background-color .15s ease}
+.world .content .sectionNav>div a[aria-current="location"]{border:1px solid #edab8b;transform:none}
+.world .content .collectionSection .pinhanHero{border:1px solid #c9b998;border-radius:18px;background:var(--fy-cream);box-shadow:var(--fy-lift);padding:clamp(12px,2.5vw,26px);overflow:hidden}
+.world .content .collectionSection .pinhanHero::before{inset:0;border-radius:inherit}
+.world .content .collectionSection .pinhanScene{aspect-ratio:3/2;background:#173c2d}
+.world .content .collectionSection .pinhanScene img{object-fit:contain;object-position:center}
+.world .content .collectionSection .pinhanIdentity h2{font-size:clamp(48px,12vw,85px);letter-spacing:.025em}
+.world .content .collectionSection .pinhanMeaning{font-size:clamp(21px,4vw,31px)}
+.world .content .collectionSection .pinhanStory{border:0;padding:0;margin:0}
+.symbolCountdown{border:1px solid #b9a576;border-radius:14px;background:linear-gradient(145deg,#2f5943,#163b2d);box-shadow:var(--fy-dark-lift);padding:clamp(14px,2.5vw,24px);text-align:center;color:#fff6e2;display:grid;gap:10px}
+.world .content .symbolCountdown p{font:650 13px/1.4 var(--sans);color:#e9d7ac;margin:0!important}
+.symbolCountdown time{font:600 clamp(30px,6vw,42px)/1 var(--serif);letter-spacing:.045em;color:#f8e7bc}
+.countdownGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;max-width:460px;margin:0 auto}
+.countdownGrid>div{display:grid;gap:3px;padding:9px 3px;border:1px solid #b8a473;border-radius:9px;background:#ffffff0c;min-width:0}
+.countdownGrid strong{font:650 clamp(24px,5.5vw,33px)/1.1 var(--sans);font-variant-numeric:tabular-nums;color:#f3dba1}
+.countdownGrid small{font:500 10px/1.25 var(--sans);color:#f5eddb}
+@media(min-width:900px){.world .content .collectionSection .pinhanHero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"visual identity" "visual actions" "story story";gap:18px 24px}.world .content .sectionNav>div a small{font-size:11px}.world .hero .mediaBars .heroFormat strong{font-size:17px}}
+@media(max-width:440px){.world .hero .mediaBars .heroFormat small{font-size:11px}.world .hero .mediaBars .heroFormat{padding:8px 10px}.world .content .sectionNav>div a small{font-size:10px}}
+@media(max-width:360px){.world .content .sectionNav>div a small{font-size:9px}.countdownGrid small{font-size:9px}}
