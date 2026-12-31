@@ -318,23 +318,23 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
             <a href="#by-fi-collection"><Icon name="compass"/><span><strong>By Fi Collection</strong><small>{tr("Semboller ve sanat","Symbols and art")}</small></span><Icon name="chevron" size={16}/></a>
           </div><a href={contact} className={`${styles.signaturePill} ${styles.signatureGreen}`}><Icon name="mail"/>{tr("İletişime geçin","Get in touch")}</a></div>
           </div>
-          <div className={styles.aboutCopy} style={{marginTop:24}}><h3>{tr("Yayıncılık kimliğim","My publishing identity")}</h3><p>{tr("22 Yayınevi kurucu ortağı olarak edebiyat ve dijital yayıncılık alanında çalışmalarımı sürdürüyorum. Yayınevinin kurumsal faaliyetleri hakkında bilgiye kendi web sitesinden ulaşabilirsiniz.","As co-founder of 22 Publishing, I continue my work in literature and digital publishing. Visit the publisher’s website for information about its activities.")}</p><a className={styles.detailTextLink} href="/">22 Yayınevi <Icon name="arrow" size={17}/></a></div>
-          <div className={styles.aboutCopy} style={{marginTop:24}}>
-            <h2>{tr("Bir Yazarlık Yolculuğu","A literary journey")}</h2>
-            <p>{tr("Yazın yolculuğum 1993 yılında, henüz on beş yaşındayken başladı. İlk olarak küçük denemeler kaleme aldım; zamanla şiire yöneldim.","My literary journey began in 1993, when I was fifteen. I began with short essays and gradually turned to poetry.")}</p>
-            <p>{tr("Göçün beraberinde getirdiği kopuş hissi, sevdiklerimi ve alıştığım düzeni geride bırakmak, yeniden başlamanın zorluğu ve yarım kalmışlık duygusu, o yıllardaki yazılarımın ve şiirlerimin temel izleklerini oluşturdu.","Displacement, leaving loved ones behind, starting anew and a sense of incompleteness shaped my early writing and poetry.")}</p>
-            <ol style={{display:"grid",gap:12,paddingInlineStart:24}}>
-              {[[ "1993",tr("Yazıyla ilk buluşma","First steps in writing")],["1998","Suskunluğun Parçası"],["2016","Figan Ay'ın 22'siydi"],["2021","Bir Şifacının Kalp İzi"],["2022","Bir Şifacının Parmak İzi"]].map(([year,title])=><li key={year}><strong>{year}</strong> · {title}</li>)}
-            </ol>
-            <h3>{tr("Sanatsal ve düşünsel yaklaşım","Artistic and philosophical approach")}</h3>
-            <p>{tr("Benim için sanat, içsel yolculuğumun sessiz dili ve kelimelerin yetmediği yerde konuşan bir alandır.","For me, art is the silent language of my inner journey, speaking where words are insufficient.")}</p>
-            <h2>{tr("Eğitim ve Yetkinlikler","Education and skills")}</h2>
+          <div style={{maxWidth:1000,margin:"32px auto 0",padding:"clamp(20px,4vw,48px)",border:"1px solid #c9bea4",borderRadius:18,background:"linear-gradient(145deg,#faf7ef,#eee9dc)",color:"#244839"}}>
+            <div style={{textAlign:"center",marginBottom:24}}><small style={{letterSpacing:3,color:"#92754c"}}>1993 — 2022</small><h2 style={{margin:"10px 0"}}>{tr("Bir Yazarlık Yolculuğu","A literary journey")}</h2><p style={{maxWidth:650,margin:"auto",lineHeight:1.8}}>{tr("Yazın yolculuğum 1993 yılında, henüz on beş yaşındayken başladı. İlk olarak küçük denemeler kaleme aldım; zamanla şiire yöneldim.","My literary journey began in 1993, when I was fifteen. I began with short essays and gradually turned to poetry.")}</p></div>
+            <div style={{display:"grid",gap:0,maxWidth:640,margin:"24px auto"}}>
+              {[[ "1993",tr("Yazıyla ilk buluşma","First steps in writing")],["1998","Suskunluğun Parçası"],["2016","Figan Ay'ın 22'siydi"],["2021","Bir Şifacının Kalp İzi"],["2022","Bir Şifacının Parmak İzi"]].map(([year,title])=><div key={year} style={{display:"grid",gridTemplateColumns:"76px 1fr",alignItems:"center",minHeight:60}}><strong style={{fontFamily:"Georgia,serif",fontSize:25,color:"#92754c"}}>{year}</strong><div style={{borderInlineStart:"1px solid #b6a47e",padding:"16px 20px",fontWeight:500}}>{title}</div></div>)}
+            </div>
+            <blockquote style={{margin:"24px auto",padding:"24px",background:"#e7e2d3",borderRadius:12,textAlign:"center",fontFamily:"Georgia,serif",fontSize:"clamp(18px,2vw,24px)",lineHeight:1.6}}>{tr("Edebiyatımda kelimeler yalnızca anlatmak için değil; düşündürmek, hissettirmek ve insanın içinde iz bırakmak için vardır.","In my literature, words exist not merely to tell, but to provoke thought, evoke feeling and leave a mark within a person.")}<footer style={{fontSize:14,marginTop:12,color:"#92754c"}}>Figen Yavuz</footer></blockquote>
+            <h2 style={{textAlign:"center",margin:"30px 0 20px"}}>{tr("Eğitim ve Yetkinlikler","Education and skills")}</h2>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,240px),1fr))",gap:12}}>
             {[
-              [tr("Akademik eğitim","Academic education"),tr("İşletme lisansı, Çevre Düzenleme ve Kontrol ön lisansı, devam eden Sosyoloji lisans eğitimi.","Business administration degree, associate degree in environmental planning and control, ongoing sociology studies.")],
-              [tr("Mesleki eğitimler","Professional training"),tr("Üç yıldız dalıcılık, Pilates eğitmenliği ve görsel dizayn uzmanlığı.","Three-star diving, Pilates instruction and visual design.")],
-              [tr("Spiritüel araştırmalar","Spiritual studies"),tr("Ergün Arıkdal Ruhsal Araştırmalar, dört yıllık spiritüalizm eğitimi, Reiki, bioenerji, sembolizm ve metafizik üzerine kişisel eğitim ve araştırmalar.","Four years of spiritualist studies, Reiki, bioenergy, symbolism and metaphysics as personal areas of study.")],
+              [tr("Akademik eğitim","Academic education"),tr("İşletme, Çevre Düzenleme ve Kontrol, devam eden Sosyoloji eğitimi.","Business administration, environmental planning and control, ongoing sociology studies.")],
+              [tr("Ruhsal araştırmalar","Spiritual studies"),tr("Ergün Arıkdal Ruhsal Araştırmalar ve dört yıllık ruhçuluk eğitimi.","Four years of spiritualist studies.")],
+              [tr("Mesleki eğitimler","Professional training"),tr("Üç yıldız dalıcılık, Pilates eğitmenliği ve görsel dizayn.","Three-star diving, Pilates instruction and visual design.")],
+              [tr("Spiritüel çalışmalar","Spiritual studies"),tr("Reiki, bioenerji, sembolizm ve metafizik üzerine kişisel araştırmalar.","Personal studies in Reiki, bioenergy, symbolism and metaphysics.")],
               [tr("Sanatsal yetkinlikler","Artistic skills"),tr("Resim, mandala ve sembol sanatı.","Painting, mandala and symbol art.")]
-            ].map(([title,description])=><div key={title}><h3>{title}</h3><p>{description}</p></div>)}
+            ].map(([title,description])=><article key={title} style={{padding:20,border:"1px solid #c9bea4",borderRadius:12,background:"#faf7ef"}}><Icon name="compass" size={24}/><h3 style={{margin:"10px 0",fontSize:18}}>{title}</h3><p style={{lineHeight:1.6,margin:0}}>{description}</p></article>)}
+            </div>
+            <div style={{marginTop:24,padding:24,borderRadius:12,background:"#244839",color:"#f5efe1",textAlign:"center"}}><h3 style={{fontFamily:"Georgia,serif",fontSize:28,margin:0}}>22 Yayınevi</h3><p>{tr("Kurucu ortak · Yayıncı","Co-founder · Publisher")}</p><a href="/" style={{color:"#e7d5ae",display:"inline-flex",gap:8,alignItems:"center"}}>{tr("Yayınevini keşfedin","Explore the publisher")} <Icon name="arrow" size={17}/></a></div>
           </div><div className={moreStyles.homeMore}><a href={root+"/hakkinda"}>{tr("Yazarı daha yakından tanıyın","About the author (Turkish)")} <Icon name="arrow" size={17}/></a></div>
         </section>
         <section className={styles.gallerySection} id="galeri">
