@@ -345,7 +345,16 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
           <div className={moreStyles.homeMore}><a href={root+"/galeri"}>{tr("Galeriye göz at","Explore the gallery")} <Icon name="arrow" size={17}/></a></div>
         </section>
         <section className={styles.signatureWriting} id="calismalar">
+          <div className={styles.sectionHeading}><h2>{tr("Şiirlerim","My poetry")}</h2></div>
+          <article className={styles.aboutCopy} id="siirlerim" style={{padding:20,border:"1px solid rgba(128,128,128,.2)",borderRadius:12,marginBottom:24}}>
+            <p>{tr("İlk dönem şiirlerimde yalnızlık, özlem, sevda, aşk, insan ilişkileri ve hayata dair sorgulamalar ön plandaydı.","My early poems explored loneliness, longing, love, human relationships and questions about life.")}</p>
+            <h3>{tr("19 yaşımda kaleme aldığım bir şiirden","From a poem I wrote at nineteen")}</h3>
+            <blockquote lang="tr" style={{margin:"16px 0",paddingInlineStart:16,borderInlineStart:"2px solid currentColor",fontStyle:"italic"}}>Sevdam, sevdam öyle bir sevda oldu ki sana taştan bile çiçek olup açtı. Sabır taşım, omuzlarım çatır çatır kırıldı ama yılmadı. Düşüp yerlere yüzüme gözüme sürdüm çakılları yine de vazgeçmedim bırakmadım sevdanı.</blockquote>
+            <p><small>Figen Yavuz</small></p>
+            <a className={styles.detailTextLink} href="#kitaplar">{tr("Şiir kitaplarımı keşfedin","Explore my poetry books")} <Icon name="arrow" size={17}/></a>
+          </article>
           <div className={styles.sectionHeading}><h2>{tr("Yazarın Defteri","The author’s journal")}</h2></div>
+          <p>{tr("Edebî ve düşünsel yazılar, denemeler ve kitaplardan seçkiler. İnsan, hayat, vicdan ve hakikat üzerine bir düşünce alanı.","Literary reflections, essays and excerpts from books. A space for exploring humanity, life, conscience and truth.")}</p>
           <div className={styles.writingGrid}>
             {book && <article className={styles.editorialCard}><img src={book.cover||bookWorld} alt="" loading="lazy"/><div><span className={styles.eyebrow}>{tr("KİTAPTAN SEÇKİ","FROM THE BOOK")}</span><h3>{tr("Arayışın Yolculuğu","The journey of seeking")}</h3><p>{book.title} · {tr("İlk bölüm","First chapter")}</p><a href="/yazarlar/figen-yavuz/yazilar/arayisin-yolculugu">{tr("Seçkiyi oku","Read the Turkish excerpt")} <Icon name="arrow" size={17}/></a></div></article>}
             <article className={styles.editorialCard}><img src={pinhan} alt="" loading="lazy"/><div><span className={styles.eyebrow}>{tr("SEMBOLLER VE SANAT","SYMBOLS AND ART")}</span><h3>PİNHAN</h3><p>{tr("Sembolün anlamı ve koleksiyonun hikâyesi.","The meaning of the symbol and the collection’s story.")}</p><a href="/yazarlar/figen-yavuz/yazilar/pinhan">{tr("Hikâyeyi keşfet","Read the Turkish story")} <Icon name="arrow" size={17}/></a></div></article>
