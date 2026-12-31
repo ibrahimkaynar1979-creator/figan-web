@@ -1444,3 +1444,32 @@
   background:#bf9b56!important;border-color:var(--surface)!important;
 }
 .reader[data-premium-media="true"] .creamSwatch{background:#f6f3ea}
+
+/* Let the cover use the formerly empty end of the mobile landing screen.
+   On a short viewport it shrinks before any control is displaced. */
+@media(max-width:900px) and (min-height:600px){
+  .reader[data-premium-media="true"][data-reading="false"] .readingArea{
+    height:100%;min-height:0;padding:10px 14px max(14px,env(safe-area-inset-bottom))!important;
+    overflow:hidden;overscroll-behavior:none;box-sizing:border-box;
+  }
+  .reader[data-premium-media="true"][data-reading="false"] .coverScreen{
+    height:100%;min-height:0;gap:clamp(8px,1.25dvh,12px);margin:0 auto;overflow:visible;
+  }
+  .reader[data-premium-media="true"][data-reading="false"] .coverScreen>*:not(.coverHero){flex:0 0 auto}
+  .reader[data-premium-media="true"][data-reading="false"] .coverHero{
+    height:0;flex:1 1 0;min-height:100px;max-height:none!important;box-sizing:border-box;
+  }
+  .reader[data-premium-media="true"][data-reading="false"] .coverQuickNav button{height:45px}
+}
+@media(max-width:900px) and (min-height:600px) and (max-height:720px){
+  .reader[data-premium-media="true"][data-reading="false"] .readingArea{padding-block:8px max(10px,env(safe-area-inset-bottom))!important}
+  .reader[data-premium-media="true"][data-reading="false"] .coverScreen{gap:7px}
+  .reader[data-premium-media="true"][data-reading="false"] .coverHero{min-height:85px}
+  .reader[data-premium-media="true"][data-reading="false"] .coverIdentity h1{font-size:28px}
+  .reader[data-premium-media="true"][data-reading="false"] .coverAuthor{font-size:14px!important;margin-top:3px}
+  .reader[data-premium-media="true"][data-reading="false"] .coverSubtitle{font-size:18px;margin-top:3px}
+  .reader[data-premium-media="true"][data-reading="false"] .coverStats{padding:6px 0!important}
+  .reader[data-premium-media="true"][data-reading="false"] .coverScreen .startButton{min-height:46px!important;padding:9px 12px!important}
+  .reader[data-premium-media="true"][data-reading="false"] .coverProgressCard{padding:8px 12px}
+  .reader[data-premium-media="true"][data-reading="false"] .coverQuickNav button{height:42px}
+}
