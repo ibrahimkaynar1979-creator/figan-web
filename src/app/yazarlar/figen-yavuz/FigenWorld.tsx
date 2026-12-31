@@ -302,6 +302,23 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
             <a href="/"><Icon name="book"/><span><strong>22 Yayınevi</strong><small>{tr("Kurucu · yayıncılık","Founder · publishing")}</small></span><Icon name="chevron" size={16}/></a>
             <a href="#by-fi-collection"><Icon name="compass"/><span><strong>By Fi Collection</strong><small>{tr("Semboller ve sanat","Symbols and art")}</small></span><Icon name="chevron" size={16}/></a>
           </div><a href={contact} className={`${styles.signaturePill} ${styles.signatureGreen}`}><Icon name="mail"/>{tr("İletişime geçin","Get in touch")}</a></div>
+          </div>
+          <div className={styles.aboutCopy} style={{marginTop:24}}>
+            <h2>{tr("Bir Yazarlık Yolculuğu","A literary journey")}</h2>
+            <p>{tr("Yazın yolculuğum 1993 yılında, henüz on beş yaşındayken başladı. İlk olarak küçük denemeler kaleme aldım; zamanla şiire yöneldim.","My literary journey began in 1993, when I was fifteen. I began with short essays and gradually turned to poetry.")}</p>
+            <p>{tr("Göçün beraberinde getirdiği kopuş hissi, sevdiklerimi ve alıştığım düzeni geride bırakmak, yeniden başlamanın zorluğu ve yarım kalmışlık duygusu, o yıllardaki yazılarımın ve şiirlerimin temel izleklerini oluşturdu.","Displacement, leaving loved ones behind, starting anew and a sense of incompleteness shaped my early writing and poetry.")}</p>
+            <ol style={{display:"grid",gap:12,paddingInlineStart:24}}>
+              {[[ "1993",tr("Yazıyla ilk buluşma","First steps in writing")],["1998","Suskunluğun Parçası"],["2016","Figan Ay'ın 22'siydi"],["2021","Bir Şifacının Kalp İzi"],["2022","Bir Şifacının Parmak İzi"]].map(([year,title])=><li key={year}><strong>{year}</strong> · {title}</li>)}
+            </ol>
+            <h3>{tr("Sanatsal ve düşünsel yaklaşım","Artistic and philosophical approach")}</h3>
+            <p>{tr("Benim için sanat, içsel yolculuğumun sessiz dili ve kelimelerin yetmediği yerde konuşan bir alandır.","For me, art is the silent language of my inner journey, speaking where words are insufficient.")}</p>
+            <h2>{tr("Eğitim ve Yetkinlikler","Education and skills")}</h2>
+            {[
+              [tr("Akademik eğitim","Academic education"),tr("İşletme lisansı, Çevre Düzenleme ve Kontrol ön lisansı, devam eden Sosyoloji lisans eğitimi.","Business administration degree, associate degree in environmental planning and control, ongoing sociology studies.")],
+              [tr("Mesleki eğitimler","Professional training"),tr("Üç yıldız dalıcılık, Pilates eğitmenliği ve görsel dizayn uzmanlığı.","Three-star diving, Pilates instruction and visual design.")],
+              [tr("Spiritüel araştırmalar","Spiritual studies"),tr("Ergün Arıkdal Ruhsal Araştırmalar, dört yıllık spiritüalizm eğitimi, Reiki, bioenerji, sembolizm ve metafizik üzerine kişisel eğitim ve araştırmalar.","Four years of spiritualist studies, Reiki, bioenergy, symbolism and metaphysics as personal areas of study.")],
+              [tr("Sanatsal yetkinlikler","Artistic skills"),tr("Resim, mandala ve sembol sanatı.","Painting, mandala and symbol art.")]
+            ].map(([title,description])=><div key={title}><h3>{title}</h3><p>{description}</p></div>)}
           </div><div className={moreStyles.homeMore}><a href={root+"/hakkinda"}>{tr("Yazarı daha yakından tanıyın","About the author (Turkish)")} <Icon name="arrow" size={17}/></a></div>
         </section>
         <section className={styles.gallerySection} id="galeri">
