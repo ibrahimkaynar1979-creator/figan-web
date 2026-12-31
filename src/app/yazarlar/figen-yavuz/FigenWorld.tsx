@@ -175,7 +175,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
     <main className={styles.world} id="fy-top" lang={en ? "en" : "tr"} onClick={navigateSection}>
       <div className={styles.topWrap}>
         <header className={styles.header}>
-          <a href="#fy-top" className={styles.mark} aria-label="Figen Yavuz"><span>F</span><span>Y</span></a>
+          <a href="#fy-top" className={styles.siteWordmark} aria-label="Figen Yavuz ana sayfa">figenyavuz.com</a>
           <nav className={styles.desktopNav} aria-label={tr("Ana menü","Main menu")}>
             <a href="#hakkinda">{tr("Hakkında","About")}</a><a href="#kitaplar">{tr("Kitaplarım","Books")}</a><a href="#galeri">{tr("Galeri","Gallery")}</a><a href="#calismalar">{tr("Çalışmalar","Writing")}</a><a className={styles.collectionNav} href="#by-fi-collection">By Fi Collection</a><a href="/">{tr("22 Yayınevi","22 Publishing")}</a>
           </nav>
