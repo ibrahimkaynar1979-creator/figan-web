@@ -281,7 +281,7 @@ export default function Home() {
               <div className="v9-library-entry-copy">
                 <p className="v9-library-label">SESLİ KİTAP · 22 AUDIO</p>
                 <h3>Kitabınızı dinleyin.</h3>
-                <p>Bir Şifacının Kanadı · Elif seslendirmesi</p>
+                <p>Bir Şifacının Kanadı · Figen Yavuz</p>
                 <div className="v9-library-actions">
                   <a className="v9-library-button" href="/dinle/bir-sifacinin-kanadi">Dinlemeye Başla <span aria-hidden="true">▶</span></a>
                   <a className="v9-library-textlink" href="/dinle">Sesli kitap kütüphanesi →</a>
