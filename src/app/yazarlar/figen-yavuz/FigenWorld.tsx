@@ -268,7 +268,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
             <p className={styles.pinhanIntro}>{tr("250 sembol, 250 anlam.","250 symbols, 250 meanings.")}</p>
           </div>
           <div className={styles.pinhanActions}>
-            <a className={`${styles.pinhanContact} ${styles.signatureGold}`} href={root+"/by-fi-collection"}><span className={styles.pinhanContactIcon}><Icon name="compass" size={22}/></span><span><strong>{tr("Koleksiyonu keşfet","Explore the collection")}</strong><small>By Fi Collection · SYMBOL</small></span><span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span></a>
+            <a className={`${styles.pinhanContact} ${styles.signatureGold}`} href={root+"/by-fi-collection/symbol"}><span className={styles.pinhanContactIcon}><Icon name="compass" size={22}/></span><span><strong>{tr("Koleksiyonu keşfet","Explore the collection")}</strong><small>By Fi Collection · SYMBOL</small></span><span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span></a>
             <a className={`${styles.pinhanContact} ${styles.signatureGreen}`} href={contact}>
               <span className={styles.pinhanContactIcon}><Icon name="mail" size={22}/></span>
               <span><strong>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}</strong><small>By Fi Collection · SYMBOL</small></span>
