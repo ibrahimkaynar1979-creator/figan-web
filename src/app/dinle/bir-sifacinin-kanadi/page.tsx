@@ -541,7 +541,7 @@ export default function BirSifacininKanadiPlayer() {
           <a href="/" className={styles.logo} aria-label="22 Yayınevi ana sayfa">
             <span className={styles.audioWordmark} aria-label="22 Audio"><span className={styles.audioNumber}><img src="/22_reader_logo.png" alt="" /></span><b>AUDIO</b></span>
           </a>
-          {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="7.3" r="3.6"/><path d="M4 21v-2.2a8 8 0 0 1 16 0V21z"/></svg> Yazar</a><a href={"/oku/bir-sifacinin-kanadi?bolum="+encodeURIComponent(chapter.title)}><MediaGlyph name="book"/> Oku</a></nav>}
+          {pathname === "/dinle/bir-sifacinin-kanadi" && <nav className={styles.authorLinks} aria-label="Kitap ve yazar bağlantıları"><a href="/yazarlar/figen-yavuz"><span className={styles.fyMark} aria-hidden="true">Fy</span> Yazar</a><a href={"/oku/bir-sifacinin-kanadi?bolum="+encodeURIComponent(chapter.title)}><MediaGlyph name="book"/> Oku</a></nav>}
           <button className={styles.menuButton} onClick={()=>setChaptersOpen(true)} aria-label="Bölümler"><MediaGlyph name="list"/></button>
         </header>
 
@@ -634,11 +634,15 @@ export default function BirSifacininKanadiPlayer() {
             </button>
           </div>
 
-          <button type="button" className={styles.playerSummary} title={nextChapter ? displayTitle(nextChapter.title) : "Tüm bölümler"} onClick={()=>nextChapter ? selectChapter(chapterIndex+1) : setChaptersOpen(true)} aria-label={nextChapter ? "Sıradaki bölümü oynat" : "Tüm bölümler"}>
-            <span className={styles.summaryNext}><span>{nextChapter ? "Sıradaki bölüm" : "Son bölüm"}</span><strong>{nextChapter ? chapterIndex+2 : chapterIndex+1}. Bölüm</strong></span>
-            <span className={styles.summaryTotal}><span>Toplam</span><strong>{Math.floor(duration/3600) > 0 ? Math.floor(duration/3600)+" sa " : ""}{Math.floor((duration%3600)/60)} dk</strong></span>
-            <MediaGlyph name="chevron"/>
-          </button>
+          <div className={styles.chapterStrip}>
+            <div><span>{nextChapter ? "Sıradaki bölüm" : "Son bölüm"}</span><strong>{nextChapter ? displayTitle(nextChapter.title) : displayTitle(chapter.title)}</strong></div>
+            <button onClick={()=>nextChapter ? selectChapter(chapterIndex+1) : setChaptersOpen(true)} aria-label={nextChapter ? "Sıradaki bölümü oynat" : "Tüm bölümler"}><MediaGlyph name="chevron"/></button>
+          </div>
+          <div className={styles.bookProgress}>
+            <div><span>Kitap: {formatTime(currentTime)}</span><span>Toplam: {formatTime(duration)}</span></div>
+            <input className={styles.range} aria-label="Kitap genel dinleme konumu" type="range" min="0" max={duration||BOOK_DURATION} step="0.1" value={Math.min(currentTime,duration||BOOK_DURATION)} onChange={e=>seekAbsolute(Number(e.target.value))} style={{"--progress":`${progress}%`} as React.CSSProperties}/>
+            <div><small>%{Math.round(progress)} dinlendi</small><small>{formatTime(Math.max(0,duration-currentTime))} kaldı</small></div>
+          </div>
         </div>
       </section>
 
@@ -660,11 +664,6 @@ export default function BirSifacininKanadiPlayer() {
           <div className={styles.drawerBook}>
             <img src={bookMeta.coverUrl} alt="" />
             <div><strong>{bookMeta.title}</strong><span>{bookMeta.author}</span><small>{activeChapters.length} bölüm · {formatTime(duration)}</small></div>
-          </div>
-          <div className={styles.bookProgress}>
-            <div><span>Kitap: {formatTime(currentTime)}</span><span>Toplam: {formatTime(duration)}</span></div>
-            <input className={styles.range} aria-label="Kitap genel dinleme konumu" type="range" min="0" max={duration||BOOK_DURATION} step="0.1" value={Math.min(currentTime,duration||BOOK_DURATION)} onChange={e=>seekAbsolute(Number(e.target.value))} style={{"--progress":`${progress}%`} as React.CSSProperties}/>
-            <div><small>%{Math.round(progress)} dinlendi</small><small>{formatTime(Math.max(0,duration-currentTime))} kaldı</small></div>
           </div>
           <div className={styles.chapterList}>
             {activeChapters.map((item,index)=>{
