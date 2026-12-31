@@ -40,14 +40,18 @@ const symbol = "/figen-yavuz/symbol-collection-2027.webp";
 export default function FigenWorld({ author, initialEnglish = false }: { author: AuthorProfile; initialEnglish?: boolean }) {
   const en = initialEnglish;
   const [visibleSection, setVisibleSection] = useState("");
+  const [navDocked,setNavDocked] = useState<{left:number;width:number}|null>(null);
+  const navSlot = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const sections = ["by-fi-collection", "kitaplar", "hakkinda", "galeri", "calismalar"];
-        const nav = document.querySelector<HTMLElement>("[data-section-nav]");
-        const navBottom = Math.max(0, Math.min(nav?.getBoundingClientRect().bottom ?? 64, 82));
+        const slot = navSlot.current?.getBoundingClientRect();
+        const dock = slot && slot.top <= 8 ? {left:Math.round(slot.left*100)/100,width:Math.round(slot.width*100)/100} : null;
+        setNavDocked(previous => previous?.left===dock?.left && previous?.width===dock?.width ? previous : dock);
+        const navBottom = dock ? 64 : Math.max(0, Math.min(slot?.bottom ?? 64, 82));
         const threshold = navBottom + Math.min(180, window.innerHeight * .22);
         const active = sections.filter(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= threshold).pop();
         setVisibleSection(active ? "#" + active : "");
@@ -56,7 +60,11 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    const observer = new ResizeObserver(update);
+    if (navSlot.current) observer.observe(navSlot.current);
+    const hero = document.querySelector<HTMLElement>("#fy-top > div:first-child");
+    if (hero) observer.observe(hero);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
   const [galleryFilter, setGalleryFilter] = useState<"all" | "portraits" | "symbols" | "literature">("all");
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -232,9 +240,11 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
         </section>
       </div>
       <div className={styles.content}>
-        <nav className={styles.sectionNav} data-section-nav aria-label={tr("Bölüm gezintisi","Section navigation")}>
+        <div ref={navSlot} className={styles.sectionNavSlot}>
+        <nav className={styles.sectionNav} data-section-nav data-docked={navDocked ? "true" : "false"} style={navDocked ? {left:navDocked.left,width:navDocked.width} : undefined} aria-label={tr("Bölüm gezintisi","Section navigation")}>
           <div>{sectionNav.map(item=><a key={item.href} href={item.href} aria-label={item.label} aria-current={visibleSection===item.href ? "location" : undefined}><Icon name={item.icon} size={19}/><small>{item.label}</small></a>)}</div>
         </nav>
+        </div>
         <section className={styles.collectionSection} id="by-fi-collection" aria-labelledby="by-fi-title">
         <div className={styles.pinhanHero}>
           <div className={styles.pinhanVisual}>
