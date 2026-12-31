@@ -942,3 +942,39 @@
   .page[data-premium-media="true"] .audioNumber img{width:128px!important}
   .audioWordmark b{font-size:11px}
 }
+
+/* Coordinated tactile playback controls; real media actions remain unchanged. */
+.page[data-premium-media="true"] .transport{
+  display:grid;grid-template-columns:58px 78px 58px;align-items:center;justify-content:center;
+  gap:clamp(19px,5.5vw,32px);height:84px;
+}
+.page[data-premium-media="true"] .seekButton{
+  width:58px;height:58px;padding:0;box-sizing:border-box;border-radius:50%;transform:none;
+  border:1px solid #cbb78d;background:linear-gradient(145deg,#fffcf3 10%,#f1e9d6 95%);
+  box-shadow:0 2px 0 #c2af88,0 4px 9px #233b2720,inset 0 1px 0 #fff;
+  color:#174936;transition:transform .15s,box-shadow .15s;touch-action:manipulation;
+}
+.page[data-premium-media="true"] .seekButton svg{width:40px;height:40px;stroke-width:2.1;stroke:currentColor;overflow:visible;pointer-events:none}
+.page[data-premium-media="true"] .seekButton small{
+  inset:50% auto auto 50%;transform:translate(-50%,-40%);font:800 12px/1 var(--media-ui);
+  font-variant-numeric:tabular-nums;letter-spacing:-.04em;pointer-events:none;
+}
+.page[data-premium-media="true"] .play{
+  box-sizing:border-box;width:78px;height:78px;padding:0;transform:none;
+  background:radial-gradient(circle at 30% 18%,#56846a 0,#285640 44%,#153c2d 80%);
+  border:1.5px solid #d5b675;color:#fff3d3;
+  box-shadow:0 3px 0 #143b2a,0 7px 14px #1335252e,inset 0 1px 1px #fff5;
+}
+.page[data-premium-media="true"] .play::before{inset:5px;background:linear-gradient(155deg,#ffffff13,transparent 48%)}
+.page[data-premium-media="true"] .play::after{inset:4px;box-shadow:inset 0 0 0 1px #d3b5785c}
+.page[data-premium-media="true"] .play svg{width:36px;height:36px;stroke-width:1.8;transform:translateX(1px);pointer-events:none}
+.page[data-premium-media="true"] .play[aria-label="Duraklat"] svg{transform:none;stroke-width:3.2}
+.page[data-premium-media="true"] .seekButton:active,.page[data-premium-media="true"] .play:active{transform:translateY(2px);box-shadow:0 1px 2px #183a2a20,inset 0 1px 2px #122e2422}
+@media(hover:hover){
+  .page[data-premium-media="true"] .seekButton:hover,.page[data-premium-media="true"] .play:hover{filter:brightness(1.035)}
+}
+@media(max-width:375px){
+  .page[data-premium-media="true"] .transport{grid-template-columns:54px 72px 54px;height:78px;gap:22px}
+  .page[data-premium-media="true"] .seekButton{width:54px;height:54px}
+  .page[data-premium-media="true"] .play{width:72px;height:72px}
+}
