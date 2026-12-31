@@ -1,8 +1,38 @@
 import type { AuthorProfile } from "../../_data/authors";
+
 export default function AuthorSchema({author}: {author: AuthorProfile}) {
   const base = "https://www.22yayinevi.com";
   const url = base + "/yazarlar/figen-yavuz";
-  const person = { "@type":"Person", "@id":url+"#author", name:author.name, url, image:base+"/figen-yavuz/portrait-izmir-foca-sketch.webp", jobTitle:["Yazar","Şair","Yayıncı"], worksFor:{"@id":base+"/#organization"} };
-  const books = author.books.map(b=>({"@type":"Book","@id":url+"#"+b.slug,name:b.title,alternateName:b.subtitle,author:{"@id":url+"#author"},publisher:{"@id":base+"/#organization"},image:base+b.cover,datePublished:b.year,inLanguage:"tr",url:b.readerUrl ? base+b.readerUrl : url+"#kitaplar",genre:b.genre}));
+  const absolute = (value?: string) => {
+    if (!value) return undefined;
+    try {
+      const address = new URL(value, base);
+      return address.protocol === "https:" ? address.href : undefined;
+    } catch { return undefined; }
+  };
+  const person = {
+    "@type": "Person",
+    "@id": url + "#author",
+    name: author.name,
+    url,
+    image: base + "/figen-yavuz/portrait-izmir-foca-sketch.webp",
+    jobTitle: ["Yazar", "Şair", "Yayıncı"],
+    worksFor: {"@id": base + "/#organization"}
+  };
+  const books = author.books.map(b => ({
+    "@type": "Book",
+    "@id": url + "#" + b.slug,
+    name: b.title,
+    alternateName: b.subtitle || undefined,
+    description: b.description || undefined,
+    author: {"@id": url + "#author"},
+    publisher: {"@id": base + "/#organization"},
+    image: absolute(b.cover),
+    datePublished: /^\d{4}(-\d{2}(-\d{2})?)?$/.test(b.year || "") ? b.year : undefined,
+    inLanguage: b.language || "tr",
+    isbn: b.isbn || undefined,
+    url: url + "/kitaplar/" + encodeURIComponent(b.slug),
+    genre: b.genre || undefined
+  }));
   return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@graph":[person,...books]}).replace(/</g,"\\u003c")}}/>;
 }
