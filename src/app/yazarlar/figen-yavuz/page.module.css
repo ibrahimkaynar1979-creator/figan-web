@@ -1549,3 +1549,22 @@
 @media(min-width:900px){.world .content .collectionSection .pinhanHero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"visual identity" "visual actions" "story story";gap:18px 24px}.world .content .sectionNav>div a small{font-size:11px}.world .hero .mediaBars .heroFormat strong{font-size:17px}}
 @media(max-width:440px){.world .hero .mediaBars .heroFormat small{font-size:11px}.world .hero .mediaBars .heroFormat{padding:8px 10px}.world .content .sectionNav>div a small{font-size:10px}}
 @media(max-width:360px){.world .content .sectionNav>div a small{font-size:9px}.countdownGrid small{font-size:9px}}
+
+/* SYMBOL – cover-inspired title, compact image header and wider editorial gallery. */
+.world .content .collectionSection .pinhanVisual{overflow:hidden;border:1px solid #b8a476;border-radius:13px;background:#153b2c;box-shadow:0 2px 0 #b4a076,0 7px 16px #2b392d1e}
+.world .content .collectionSection .pinhanScene{border:0;border-radius:0;box-shadow:none;display:block;width:100%;margin:0}
+.world .content .collectionSection .pinhanIdentity h2{font:350 clamp(43px,12vw,83px)/1.02 "Inter Variable",Arial,sans-serif;letter-spacing:-.055em;color:#141714;margin:0}
+.world .content .collectionSection .symbolBrand{font:550 clamp(10px,2.7vw,16px)/1.45 "Inter Variable",Arial,sans-serif;letter-spacing:.24em;color:#262d26;margin:8px 0}
+.world .content .collectionSection .pinhanMeaning{font:400 clamp(19px,4.6vw,30px)/1.35 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#8b651e;margin:10px 0!important}
+.world .content .galleryItem[data-wide=true]{grid-column:1/-1}
+.world .content .galleryItem[data-wide=true] .galleryVisual{aspect-ratio:3/2;background:#143a2d}
+.world .content .galleryItem[data-wide=true] .galleryVisual img{object-fit:contain;object-position:center;padding:0}
+.world .content .signatureGallery{grid-auto-flow:row}
+.world .content .sectionNav{z-index:30}
+.world .content .gallerySection{scroll-margin-top:88px}
+@media(min-width:900px){
+ .world .content .collectionSection .pinhanHero{grid-template-areas:"visual identity" "visual actions";grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+ .world .content .signatureGallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .world .content .galleryItem[data-wide=true]{grid-column:span 2}
+ .world .content .galleryItem[data-wide=true] .galleryVisual{aspect-ratio:2.5}
+}

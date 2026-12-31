@@ -5,6 +5,7 @@ import type { AuthorProfile } from "../../_data/authors";
 import styles from "./page.module.css";
 import moreStyles from "./library.module.css";
 import AuthorFooter from "./AuthorFooter";
+import SymbolCountdown from "./SymbolCountdown";
 import NewsletterForm from "./NewsletterForm";
 import {formatDuration} from "./formatDuration";
 
@@ -35,26 +36,6 @@ const profile = "/figen-yavuz/portrait-profile.webp";
 const bookWorld = "/figen-yavuz/book-world.webp";
 const pinhan = "/figen-yavuz/pinhan-collection.webp";
 const symbol = "/figen-yavuz/symbol-collection-2027.webp";
-const symbolLaunch = Date.parse("2027-02-19T00:00:00+03:00");
-
-function SymbolCountdown({ en }: { en: boolean }) {
-  const [remaining,setRemaining] = useState<number | null>(null);
-  useEffect(() => {
-    const tick = () => setRemaining(Math.max(0, symbolLaunch - Date.now()));
-    tick();
-    const timer = window.setInterval(tick,1000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const seconds = remaining === null ? null : Math.floor(remaining/1000);
-  const values = seconds === null ? ["—","—","—","—"] : [Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0"));
-  const labels = en ? ["Days","Hours","Minutes","Seconds"] : ["Gün","Saat","Dakika","Saniye"];
-  return <div className={styles.symbolCountdown}>
-    <p>{remaining === 0 ? (en ? "Launch date" : "Yayın tarihi") : (en ? "Collection launches on" : "Koleksiyon yayına giriyor")}</p>
-    <time dateTime="2027-02-19">19.02.2027</time>
-    <div className={styles.countdownGrid} role="timer" aria-label={en ? "Time until launch" : "Yayına kalan süre"}>{values.map((value,i)=><div key={labels[i]}><strong>{value}</strong><small>{labels[i]}</small></div>)}</div>
-  </div>;
-}
-
 export default function FigenWorld({ author, initialEnglish = false }: { author: AuthorProfile; initialEnglish?: boolean }) {
   const en = initialEnglish;
   const [visibleSection, setVisibleSection] = useState("");
@@ -138,8 +119,8 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
   const gallery = [
     {src:front,title:tr("Siyah-beyaz portre","Black-and-white portrait"),category:"portraits"},
     {src:profile,title:tr("Suluboya profil","Watercolor profile"),category:"portraits"},
+    {src:symbol,title:"SYMBOL · By Fi Collection",category:"symbols"},
     {src:heroPortrait,title:tr("Renkli sanatsal portre","Color artistic portrait"),category:"portraits"},
-    {src:pinhan,title:tr("PİNHAN · By Fi Collection","PİNHAN · By Fi Collection"),category:"symbols"},
     {src:bookWorld,title:tr("Edebiyatın atmosferi","Literary atmosphere"),category:"literature"},
     ...author.books.filter(b=>b.cover).map(b=>({src:b.cover,title:b.title,category:"literature"})),
   ];
@@ -218,7 +199,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
             <h1>{author.name}</h1>
             <blockquote>“{tr(author.heroQuote,"Some journeys lead us back to ourselves.")}”</blockquote>
             <p className={styles.credentials}>{tr("22 Yayınevi Kurucusu","Founder of 22 Publishing")} <span>|</span> {tr("Spiritüel Araştırmacı","Spiritual Researcher")}</p>
-            <a className={`${styles.audioBar} ${styles.collectionBar}`} href="#by-fi-collection" aria-label={tr("By Fi Collection – SYMBOL koleksiyonunu keşfet","By Fi Collection – Explore the SYMBOL collection")}>
+            <a className={`${styles.audioBar} ${styles.collectionBar}`} href={root+"/by-fi-collection/symbol"} aria-label={tr("By Fi Collection – SYMBOL koleksiyonunu keşfet","By Fi Collection – Explore the SYMBOL collection")}>
               <span className={styles.mediaCover}><img src={symbol} alt="" width={56} height={56}/></span>
               <span className={styles.audioCopy}><small>{tr("Koleksiyonu Keşfet","Explore the collection")}</small><strong>By Fi Collection</strong></span>
               <span className={styles.collectionBarMark} aria-hidden="true">by fi<span>COLLECTION</span></span>
@@ -256,26 +237,25 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
         <section className={styles.collectionSection} id="by-fi-collection" aria-labelledby="by-fi-title">
         <div className={styles.pinhanHero}>
           <div className={styles.pinhanVisual}>
+            <SymbolCountdown en={en}/>
             <button type="button" className={styles.pinhanScene} onClick={()=>openImage(symbol,"collection")} aria-label={tr("SYMBOL koleksiyon görselini büyüt","Enlarge SYMBOL collection image")}>
               <img src={symbol} width={1536} height={1024} alt={tr("SYMBOL By Fi Collection kitap serisi, zümrüt yeşili fonda üç kitap","Three SYMBOL By Fi Collection volumes on an emerald green background")} loading="lazy"/>
               <span className={styles.pinhanSceneZoom}><Icon name="gallery" size={17}/>{tr("Görseli büyüt","View image")}</span>
             </button>
           </div>
           <div className={styles.pinhanIdentity}>
-            <div className={styles.pinhanBrand}><span/><div>by fi<small>COLLECTION</small></div><span/></div>
             <h2 id="by-fi-title">SYMBOL</h2>
+            <div className={styles.symbolBrand}>BY FI COLLECTION</div>
             <p className={styles.pinhanMeaning}>{tr("Görünmeyenin Görsel Dili","The Visual Language of the Unseen")}</p>
-            <p className={styles.pinhanIntro}>{tr("250 sembol, 250 anlam.","250 symbols, 250 meanings.")}</p>
           </div>
           <div className={styles.pinhanActions}>
             <a className={`${styles.pinhanContact} ${styles.signatureGold}`} href={root+"/by-fi-collection/symbol"}><span className={styles.pinhanContactIcon}><Icon name="compass" size={22}/></span><span><strong>{tr("Koleksiyonu keşfet","Explore the collection")}</strong><small>By Fi Collection · SYMBOL</small></span><span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span></a>
-            <a className={`${styles.pinhanContact} ${styles.signatureGreen}`} href={contact}>
+            <a className={`${styles.pinhanContact} ${styles.signatureGreen}`} href={root+"/by-fi-collection/symbol"}>
               <span className={styles.pinhanContactIcon}><Icon name="mail" size={22}/></span>
               <span><strong>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}</strong><small>By Fi Collection · SYMBOL</small></span>
               <span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span>
             </a>
           </div>
-          <div className={styles.pinhanStory}><SymbolCountdown en={en}/></div>
         </div>
         </section>
         <section className={styles.bookSection} id="kitaplar">
@@ -318,9 +298,9 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
         <section className={styles.gallerySection} id="galeri">
           <div className={styles.sectionHeading}><h2>{tr("Çizimler ve Portreler","Artwork and portraits")}</h2></div>
           <div className={styles.galleryTabs} aria-label={tr("Galeri kategorileri","Gallery categories")}>
-            {([{key:"all",label:tr("Tümü","All")},{key:"portraits",label:tr("Portreler","Portraits")},{key:"symbols",label:tr("Semboller","Symbols")},{key:"literature",label:tr("Edebiyat","Literature")}] as const).map(filter=><button key={filter.key} type="button" aria-pressed={galleryFilter===filter.key} onClick={()=>setGalleryFilter(filter.key)}>{filter.label}</button>)}
+            {([{key:"all",label:tr("Tümü","All")},{key:"portraits",label:tr("Portreler","Portraits")},{key:"symbols",label:tr("Koleksiyon","Collection")},{key:"literature",label:tr("Kitaplar ve edebiyat","Books & literature")}] as const).map(filter=><button key={filter.key} type="button" aria-pressed={galleryFilter===filter.key} onClick={()=>setGalleryFilter(filter.key)}>{filter.label}</button>)}
           </div>
-          <p className={styles.gallerySummary} aria-live="polite">{filteredGallery.length} {tr("görsel","images")}</p><div className={styles.signatureGallery} data-count={filteredGallery.length}>{filteredGallery.map(item=><button className={styles.galleryItem} data-portrait={item.category==="portraits" ? "true" : "false"} data-cover={author.books.some(b=>b.cover===item.src) ? "true" : "false"} key={item.src} type="button" onClick={()=>openImage(item.src)} aria-label={tr("Görseli büyüt: ","Enlarge image: ")+item.title}><span className={styles.galleryVisual}><img src={item.src} alt={item.title} loading="lazy"/><span className={styles.galleryExpand}><Icon name="gallery" size={18}/></span></span><span className={styles.galleryCaption}>{item.title}</span></button>)}</div>
+          <p className={styles.gallerySummary} aria-live="polite">{filteredGallery.length} {tr("görsel","images")}</p><div className={styles.signatureGallery} data-count={filteredGallery.length}>{filteredGallery.map(item=><button className={styles.galleryItem} data-wide={item.src===symbol ? "true" : "false"} data-portrait={item.category==="portraits" ? "true" : "false"} data-cover={author.books.some(b=>b.cover===item.src) ? "true" : "false"} key={item.src} type="button" onClick={()=>openImage(item.src)} aria-label={tr("Görseli büyüt: ","Enlarge image: ")+item.title}><span className={styles.galleryVisual}><img src={item.src} alt={item.title} loading="lazy"/><span className={styles.galleryExpand}><Icon name="gallery" size={18}/></span></span><span className={styles.galleryCaption}>{item.title}</span></button>)}</div>
           <div className={moreStyles.homeMore}><a href={root+"/galeri"}>{tr("Galeriye göz at","Explore the gallery")} <Icon name="arrow" size={17}/></a></div>
         </section>
         <section className={styles.signatureWriting} id="calismalar">
