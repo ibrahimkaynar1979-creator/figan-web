@@ -1126,3 +1126,9 @@
   .page[data-premium-media="true"] .tools svg{width:20px;height:20px}
   .page[data-premium-media="true"] .playerSummary{min-height:53px;padding-block:6px}
 }
+
+/* Keep the speed readout and main play glyph legible at phone sizes. */
+.page[data-premium-media="true"] .tools b{font:750 20px/1 var(--media-ui)}
+.page[data-premium-media="true"] .play svg{width:41px;height:41px}
+@media(max-width:400px){.page[data-premium-media="true"] .play svg{width:37px;height:37px}}
+@media(max-width:899px) and (min-height:600px) and (max-height:740px){.page[data-premium-media="true"] .play svg{width:32px;height:32px}.page[data-premium-media="true"] .tools b{font-size:18px}}
