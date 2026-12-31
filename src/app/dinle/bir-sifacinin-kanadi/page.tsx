@@ -552,7 +552,7 @@ export default function BirSifacininKanadiPlayer() {
 
           <div className={styles.bookIdentity}>
             <h1>{bookMeta.title}</h1>
-            <p className={styles.bookMeta}>{bookMeta.author}{bookMeta.voice ? ` · ${bookMeta.voice} sesi` : ""}</p>
+            <p className={styles.bookMeta}>{bookMeta.author}</p>
           </div>
 
           <div className={styles.nowPlaying}>
