@@ -1682,3 +1682,7 @@
  .world .art::after{content:"";position:absolute;inset:0 0 0 45%;z-index:0;pointer-events:none;background:url("/figen-yavuz/aegean-blue-panorama.webp") right center/auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent,#000 72%);opacity:.65}
 }
 @media(max-width:375px){.world .art{height:284px}}
+/* Match the approved biography panorama's viewport-scaled composition. */
+@media(min-width:900px){
+ .world .topWrap::before{height:clamp(620px,56.28vw,1070px);bottom:auto;background-size:100% 100%,cover;background-position:center,center;mask-image:linear-gradient(180deg,#000 0%,#000 77%,transparent 100%)}
+}
