@@ -228,3 +228,8 @@
   mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);
  }
 }
+
+/* The approved portrait masthead and closing panorama remain unchanged.
+   Between them, remove the watercolor/paper overlays entirely. */
+.watercolorStory{background:var(--paper)}
+.watercolorStory::before,.watercolorStory::after{content:none;display:none;background:none}

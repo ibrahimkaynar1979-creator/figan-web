@@ -12,18 +12,15 @@ function Paragraphs({chapter,from=0,to}:{chapter:typeof early;from?:number;to?:n
 function More({chapter,from,label}:{chapter:typeof early;from:number;label:string}){
  return <details className={styles.more}><summary>{label}<span aria-hidden="true"/></summary><div className={styles.moreBody}><Paragraphs chapter={chapter} from={from}/></div></details>;
 }
-function Art({name,className=""}:{name:string;className?:string}){
- return <div className={styles.art+" "+className} aria-hidden="true"><img src={art+name} alt="" width={768} height={512} loading="lazy"/></div>;
-}
 export default function BiographyStory({managed,books,publisherHref="/"}:{managed?:Content;books:AuthorBook[];publisherHref?:string}){
  const historical=publishedBooks.map(item=>({...item,...books.find(b=>b.slug===item.slug)}));
  return <div className={styles.story}>
   <section id="biyografi" className={styles.opening}>
-   <div className={styles.openingTitle}><h2>Yazar ve <br/>şair kimliği</h2><Art name="editorial-foca.webp" className={styles.foca}/></div>
+   <div className={styles.openingTitle}><h2>Yazar ve şair kimliği</h2></div>
    <div className={styles.openingText}>{authorIntro.slice(1,3).map((p,i)=><p key={i}>{p}</p>)}</div>
   </section>
   <section id="zaman-cizelgesi" className={styles.chronicle} aria-label="Yazarlık yolculuğu">
-   <div className={styles.chronicleTitle}><h2>Bir Yazarlık <br/>Yolculuğu</h2><Art name="editorial-literature.webp" className={styles.literature}/></div>
+   <div className={styles.chronicleTitle}><h2>Bir Yazarlık Yolculuğu</h2></div>
    <ol className={styles.timeline}>{timeline.map(item=><li key={item.year} className={item.year==="2027"?styles.planned:undefined}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.year==="2027"?"Planlanan lansman · 19 Şubat 2027":item.description}</p></div></li>)}</ol>
   </section>
   <div className={styles.spread}>
@@ -41,8 +38,7 @@ export default function BiographyStory({managed,books,publisherHref="/"}:{manage
    <div className={styles.reflectText}><h2>{writing.title}</h2><Paragraphs chapter={writing} to={2}/></div>
   </section>
   <section id="sanat" className={styles.artSection}>
-   <div className={styles.artHeader}><div><h2>Sanatsal ve düşünsel yaklaşımım</h2><p className={styles.artLead}>{artistic.paragraphs[0]}</p></div><Art name="editorial-symbols.webp" className={styles.symbols}/></div>
-   <div className={styles.artReading}><Paragraphs chapter={artistic} from={1} to={2}/><More chapter={artistic} from={2} label="Sanat ve düşünce yolculuğumun devamı"/></div>
+   <div className={styles.artHeader}><h2>Sanatsal ve düşünsel yaklaşımım</h2><div className={styles.artReading}><p className={styles.artLead}>{artistic.paragraphs[0]}</p><Paragraphs chapter={artistic} from={1} to={2}/><More chapter={artistic} from={2} label="Sanat ve düşünce yolculuğumun devamı"/></div></div>
    <div className={styles.artSpread}>
     <div className={styles.collection}>
      <a href={root+"/by-fi-collection/symbol"} className={styles.collectionVisual}><img src={art+"symbol-collection-2027.webp"} alt="By Fi Collection SYMBOL kitap koleksiyonu" loading="lazy"/></a>
@@ -65,7 +61,7 @@ export default function BiographyStory({managed,books,publisherHref="/"}:{manage
    <p className={styles.note}>Spiritüel ve enerji çalışmaları, Figen Yavuz’un kişisel eğitimleri ve araştırma alanlarıdır; tıbbi bir tedavi iddiası taşımaz.</p>
   </section>
   <section id="yayincilik" className={styles.publisher}>
-   <div className={styles.publisherHeading}><img className={styles.publisherLogo} src="/22_yayinevi_logo_1.webp" alt="" loading="lazy"/><p>Kurucu ortak · Yayıncı</p><h2>22 Yayınevi</h2><a className={styles.primary} href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div>
+   <div className={styles.publisherHeading}><p>Kurucu ortak · Yayıncı</p><h2>22 Yayınevi</h2><a className={styles.primary} href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div>
    <div className={styles.publisherBody}><p>{publisherIntro}</p><ul>{publisherServices.map(service=><li key={service}>{service}</li>)}</ul><p>Temel çalışma alanımız, yazarların eserlerini yayıma hazırlamak, farklı yayın formatlarında okuyucularla buluşturmak ve yazarlık yolculuklarını desteklemektir.</p></div>
   </section>
   {managed?.body&&<section className={styles.managed}><h2>{managed.title}</h2>{managed.body.split(/\n\s*\n/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}</section>}
