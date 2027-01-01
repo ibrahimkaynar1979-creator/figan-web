@@ -59,3 +59,8 @@
 .page a:focus-visible,.page summary:focus-visible{outline:2px solid #b18c4c;outline-offset:3px}
 @media(max-width:900px){.watercolorStory::before{background-size:600px auto,610px auto,630px auto;background-position:left top,right 48%,left bottom;opacity:.29;mask-image:none}.heroWrap{padding-bottom:19px}.portrait{aspect-ratio:1.15/1;border-radius:17px 17px 48px 17px}.heroCopy{padding-top:14px}.hero blockquote{margin-bottom:12px}.roles{margin-bottom:14px}.story{padding-top:9px}.sectionNav a{font-size:10px}}
 @media(max-width:440px){.portrait{aspect-ratio:1.19/1}.hero h1{font-size:clamp(43px,11.7vw,55px)}.hero blockquote{font-size:clamp(24px,6.4vw,31px)}.heroCopy .intro{line-height:1.62}.sectionNav a{font-size:9px;gap:2px}.sectionNav a svg{width:17px;height:17px}.sectionNav{min-height:55px}.watercolorStory::before{background-size:490px auto,490px auto,490px auto}}
+
+/* A continuous watercolor-paper substrate; motifs appear within chapters, not as tiled wallpaper. */
+.watercolorStory::before{background-image:url("/figen-yavuz/editorial-paper.webp");background-position:center top;background-size:220px 220px;background-repeat:repeat;opacity:.59;mix-blend-mode:multiply;mask-image:none}
+.watercolorStory::after{background:linear-gradient(180deg,#f8f1e4 0,transparent 3%,transparent 97%,#f8f1e4 100%)}
+@media(max-width:900px){.watercolorStory::before{background-size:220px 220px;background-position:center top;opacity:.46}}

@@ -210,3 +210,16 @@
 .premium .chapter[data-chapter="sanat"] .chapterText .readingParagraph p{font:450 16.5px/1.82 var(--fy-sans);color:#2c4232}
 .premium .chapter[data-chapter="sanat"] .chapterText>.readingParagraph:first-child p{font:italic 550 clamp(23px,2.6vw,32px)/1.46 var(--fy-serif);color:#224936}
 @media(max-width:900px){.premium .chapter[data-chapter="sanat"] .chapterText .readingParagraph p{font:450 15px/1.75 var(--fy-sans)}.premium .chapter[data-chapter="sanat"] .chapterText>.readingParagraph:first-child p{font:italic 550 24px/1.44 var(--fy-serif)}}
+
+/* Fade each watercolor study naturally into its paper rather than ending in a rectangular edge. */
+.premium .intro,.premium .chapter,.premium .chapter[data-chapter],.premium .chapter[data-chapter="ilk-kitap"],.premium [id="zaman-cizelgesi"],.premium .biographyBooks,.premium [id="egitim"]{background-image:linear-gradient(115deg,#fff9ee95,#fffaf0c9 55%,#fff9eeaf);background-size:100% 100%;background-position:center}
+.premium .intro{--chapter-art:var(--water-foca);--art-opacity:.64;--art-position:left 59%}
+.premium [id="zaman-cizelgesi"]{--chapter-art:var(--water-literature);--art-opacity:.51;--art-position:left 64%}
+.premium .biographyBooks{--chapter-art:var(--water-literature);--art-opacity:.42;--art-position:left 62%}
+.premium [id="egitim"]{--chapter-art:var(--water-symbols);--art-opacity:.37;--art-position:left top}
+.premium .chapter{--art-opacity:.79;--art-position:left top}
+.premium .chapter[data-chapter="yolculuk"]{--art-position:right 65%;--art-opacity:.49}
+.premium .intro::before,.premium .chapter::before,.premium [id="zaman-cizelgesi"]::before,.premium .biographyBooks::before,.premium [id="egitim"]::before{content:"";position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;height:min(100%,720px);border-radius:inherit;background-image:linear-gradient(90deg,#fff9ed19 0%,#fff9ed50 25%,#fffaf0cc 42%,#fffaf0e4 88%,#fffaf0be),var(--chapter-art);background-size:100% 100%,cover;background-position:center,var(--art-position,center);background-repeat:no-repeat;opacity:var(--art-opacity,.68);mask-image:linear-gradient(180deg,#000 0%,#000 55%,#000b 80%,transparent 100%)}
+.premium [id="zaman-cizelgesi"]::before,.premium .biographyBooks::before,.premium [id="egitim"]::before{background-image:linear-gradient(90deg,#fff9ed22,#fff9ed6e 35%,#fffaf0ce 76%,#fffaf0e4),var(--chapter-art);mask-image:linear-gradient(180deg,#000 0%,#000 70%,transparent 100%)}
+.premium .chapter[data-chapter="yolculuk"]::before{background-image:linear-gradient(90deg,#fffaf0bf 0%,#fffaf0b5 24%,#fffaf0ca 43%,#fffaf0b9 100%),var(--chapter-art)}
+@media(max-width:900px){.premium .intro::before,.premium .chapter::before,.premium [id="zaman-cizelgesi"]::before,.premium .biographyBooks::before,.premium [id="egitim"]::before{height:min(100%,390px);background-image:linear-gradient(180deg,#fff9ed29 0%,#fff9ed70 40%,#fffaf0c0 85%,#fffaf0e0),var(--chapter-art);background-position:center,left top;opacity:.63;mask-image:linear-gradient(180deg,#000 0%,#000 53%,transparent 100%)}.premium [id="zaman-cizelgesi"]::before{height:min(100%,460px);opacity:.54}.premium .chapter[data-chapter="yolculuk"]::before{background-image:linear-gradient(180deg,#fff9ed21,#fff9ed70 42%,#fffaf0e0),var(--chapter-art);background-position:center,right bottom}}
