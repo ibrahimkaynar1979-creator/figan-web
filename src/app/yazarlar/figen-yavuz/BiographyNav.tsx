@@ -15,7 +15,7 @@ export default function BiographyNav(){
  const [active,setActive]=useState("");
  useEffect(()=>{
  let frame=0;
- const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const top=120;const current=entries.filter(x=>(document.getElementById(x.id)?.getBoundingClientRect().top??Infinity)<top).pop();setActive(current?.id||"");})};
+ const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const top=Math.max(125,(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+22);const current=entries.filter(x=>(document.getElementById(x.id)?.getBoundingClientRect().top??Infinity)<top).pop();setActive(current?.id||"");})};
  update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);return()=>{cancelAnimationFrame(frame);window.removeEventListener("scroll",update);window.removeEventListener("resize",update);};
  },[]);
  return <nav className={styles.sectionNav} aria-label="Hakkımda bölüm gezintisi">{entries.map(item=><a href={"#"+item.id} key={item.id} aria-current={active===item.id?"location":undefined}><Icon name={item.icon}/><span>{item.label}</span></a>)}</nav>;

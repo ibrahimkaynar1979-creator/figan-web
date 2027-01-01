@@ -12,7 +12,7 @@ export default function BiographyPage({author,managed,publisherHref}:{author:Aut
   <div className={styles.masthead}>
     <header className={styles.header}>
       <a href={root} className={styles.brand} aria-label="Figen Yavuz ana sayfası">figenyavuz.com</a>
-      <nav className={styles.desktopNav} aria-label="Ana menü">{nav.map(item=><a key={item.href} href={item.href} aria-current={item.href===root+"/hakkinda"?"page":undefined}>{item.label}</a>)}</nav>
+      <nav className={styles.desktopNav} aria-label="Ana menü">{nav.map(item=><a key={item.href} href={item.href} aria-current={item.href===root+"/hakkinda"?"page":undefined}>{item.label}</a>)}<a href={publisherHref}>22 Yayınevi</a></nav>
       <div className={styles.headerControls}>
        <details className={styles.mobileMenu}><summary aria-label="Menü"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Mobil ana menü">{nav.map(item=><a key={item.href} href={item.href} aria-current={item.href===root+"/hakkinda"?"page":undefined}>{item.label}<span aria-hidden="true">›</span></a>)}<a href={publisherHref}>22 Yayınevi<span aria-hidden="true">›</span></a></nav></details>
        <div className={styles.languages}><span aria-label="Türkçe" aria-current="true">TR</span><span aria-hidden="true">|</span><a href={root+"/en"} lang="en">EN</a></div>
@@ -38,7 +38,7 @@ export default function BiographyPage({author,managed,publisherHref}:{author:Aut
     <BiographyNav/>
     <BiographyBody managed={managed} books={author.books} publisherHref={publisherHref} premium/>
   </div>
-  <section className={styles.closing} aria-label="Foça ve İzmir">
+  <section id="foca-izmir" className={styles.closing} aria-label="Foça ve İzmir">
     <img src="/figen-yavuz/portrait-panorama-background.webp" alt="Foça sahilinin taş evleri, tekneleri ve İzmir Saat Kulesi’nin suluboya tasviri" width={1670} height={940} loading="lazy"/>
     <div className={styles.closingCopy}><p>Foça · İzmir</p><strong>Figen Yavuz</strong><a href={root}>Ana sayfaya dön <span aria-hidden="true">→</span></a></div>
   </section>
