@@ -298,6 +298,17 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
           {author.books.some(b=>b.slug!==book?.slug&&!publishedBooks.some(p=>p.slug===b.slug)) && <div className={styles.otherBooks}><h3>{tr("Diğer eserler","Other books")}</h3><div className={styles.bookShelf}>{author.books.filter(b=>b.slug!==book?.slug&&!publishedBooks.some(p=>p.slug===b.slug)).map(b=><a key={b.slug} href={root+"/kitaplar/"+b.slug}><span className={styles.shelfCover}>{b.cover?<img src={b.cover} alt={b.title} loading="lazy"/>:<strong>{b.title}</strong>}</span><strong>{b.title}</strong><span>{tr("Eseri keşfet","Explore book")} <Icon name="arrow" size={15}/></span></a>)}</div></div>}
           <div className={moreStyles.homeMore}><a href={root+"/kitaplar"}>{tr("Tüm kitaplarım","All books")} <Icon name="arrow" size={17}/></a></div>
         </section>
+        <section className={styles.aboutSection} id="hakkinda-tanitim">
+          <div className={styles.sectionHeading}><h2>{tr("Hakkında","About")}</h2></div>
+          <div className={styles.about}>
+          <div className={styles.aboutPhoto}><img src={profile} alt={tr("Figen Yavuz, suluboya profil portresi","Figen Yavuz, watercolor profile portrait")} loading="lazy" width={831} height={1248}/></div>
+          <div className={styles.aboutCopy}><span className={styles.role}>{tr("YAZAR · ŞAİR · YAYINCI","AUTHOR · POET · PUBLISHER")}</span><h2>{author.name}</h2><p>{tr("Figen Yavuz; insanı, hayatı, vicdanı ve hakikati sorgulayan; felsefi düşünceyi, tasavvufi derinliği ve psikolojik gözlemi edebî bir anlatımla buluşturan bir yazar ve şairdir.","Figen Yavuz is an author and poet who explores humanity, life, conscience and truth, bringing philosophical thought, Sufi depth and psychological observation together in literary expression.")}</p><div className={styles.authorPaths}>
+            <a href="#kitaplar"><Icon name="book"/><span><strong>{tr("Yazar ve şair","Author and poet")}</strong><small>{tr("Eserler ve seçkiler","Books and selected works")}</small></span><Icon name="chevron" size={16}/></a>
+            <a href={publisherHref}><Icon name="book"/><span><strong>22 Yayınevi</strong><small>{tr("Kurucu ortak · yayıncılık","Co-founder · publishing")}</small></span><Icon name="chevron" size={16}/></a>
+            <a href="#by-fi-collection"><Icon name="compass"/><span><strong>By Fi Collection</strong><small>{tr("Semboller ve sanat","Symbols and art")}</small></span><Icon name="chevron" size={16}/></a>
+          </div><a href={contact} className={`${styles.signaturePill} ${styles.signatureGreen}`}><Icon name="mail"/>{tr("İletişime geçin","Get in touch")}</a><div><a className={styles.detailTextLink} href={aboutHref}>{tr("Biyografimi Keşfet","Explore my biography (TR)")} <Icon name="arrow" size={17}/></a></div></div>
+          </div>
+        </section>
         <section className={styles.gallerySection} id="galeri">
           <div className={styles.sectionHeading}><h2>{tr("Sanatsal Çalışmalarım","My artistic works")}</h2></div>
           <p>{tr("Benim için sanat, içsel yolculuğumun sessiz dili ve kelimelerin yetmediği yerde konuşan bir alandır.","For me, art is the silent language of my inner journey, speaking where words are insufficient.")}</p>
