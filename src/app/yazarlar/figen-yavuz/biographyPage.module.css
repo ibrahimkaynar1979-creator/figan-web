@@ -81,7 +81,7 @@
 .heroCopy{padding-block:12px 18px}
 .hero blockquote{margin:10px 0 17px}
 .story{padding-bottom:0}.sectionNav{margin-bottom:0}
-.page section[id]{scroll-margin-top:86px}
+.page section[id]{scroll-margin-top:8px}
 .watercolorStory{background:radial-gradient(ellipse 100% 22% at 50% 0,#f6f3e9,transparent),var(--paper)}
 .watercolorStory::before{opacity:.14}
 .closing{position:relative;isolation:isolate;background:var(--paper);height:clamp(330px,39vw,560px);margin-top:0;overflow:hidden}

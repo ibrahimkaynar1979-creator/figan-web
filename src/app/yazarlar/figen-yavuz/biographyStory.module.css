@@ -7,8 +7,8 @@
  background:radial-gradient(ellipse 45% 17% at 0 17%,#d2d9c842,transparent 100%),radial-gradient(ellipse 40% 12% at 100% 42%,#e5d1aa42,transparent 100%),radial-gradient(ellipse 36% 20% at 0 67%,#d9dfca42,transparent 100%),radial-gradient(ellipse 45% 13% at 100% 89%,#e5d6b94a,transparent 100%);
 }
 .story::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("/figen-yavuz/editorial-paper.webp") repeat;opacity:.15;mix-blend-mode:multiply}
-.story>section,.spread{padding:var(--rhythm) var(--gutter);margin:0;min-width:0;position:relative;scroll-margin-top:85px}
-.story section[id]{scroll-margin-top:85px}
+.story>section,.spread{padding:var(--rhythm) var(--gutter);margin:0;min-width:0;position:relative;scroll-margin-top:8px}
+.story section[id]{scroll-margin-top:8px}
 .story h2{font:600 clamp(36px,4.25vw,58px)/1.03 var(--serif);letter-spacing:-.035em;color:var(--ink);text-wrap:balance;margin:0 0 24px}
 .story h3{font:600 clamp(25px,2.3vw,32px)/1.15 var(--serif);letter-spacing:-.014em;color:var(--ink);margin:0 0 9px}
 .story p{font:450 16px/1.78 var(--sans);color:var(--muted);margin:0 0 16px;text-wrap:pretty}
