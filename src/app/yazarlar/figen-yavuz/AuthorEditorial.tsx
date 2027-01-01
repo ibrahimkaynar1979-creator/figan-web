@@ -4,7 +4,7 @@ import type {AuthorBook} from "../../_data/authors";
 import styles from "./authorEditorial.module.css";
 const root="/yazarlar/figen-yavuz";
 export function Timeline({english=false}:{english?:boolean}){
- return <section className={styles.section} aria-label={english?"Literary journey":"Yazarlık yolculuğu"}><h2>{english?"A literary journey":"Bir Yazarlık Yolculuğu"}</h2><ol className={styles.timeline}>{timeline.map(item=><li key={item.year}><time>{item.year}</time><div><h3>{item.title==="Yazıyla ilk buluşma"&&english?item.en:item.title}</h3><p>{english?item.en:item.description}</p></div></li>)}</ol></section>;
+ return <section id="zaman-cizelgesi" className={styles.section} aria-label={english?"Literary journey":"Yazarlık yolculuğu"}><h2>{english?"A literary journey":"Bir Yazarlık Yolculuğu"}</h2><ol className={styles.timeline}>{timeline.map(item=><li key={item.year}><time>{item.year}</time><div><h3>{item.title==="Yazıyla ilk buluşma"&&english?item.en:item.title}</h3><p>{english?item.en:item.description}</p></div></li>)}</ol></section>;
 }
 export function Quote({english=false}:{english?:boolean}){return <figure className={styles.quote}><blockquote>{english?"In my literature, words exist not merely to tell, but to provoke thought, evoke feeling and leave a mark within a person.":authorQuote}</blockquote><figcaption>Figen Yavuz</figcaption></figure>}
 export function Education({compact=false,english=false}:{compact?:boolean;english?:boolean}){
@@ -13,12 +13,12 @@ export function Education({compact=false,english=false}:{compact?:boolean;englis
 export function BiographyOverview({english=false}:{english?:boolean}){
  return <div className={styles.overview}><Timeline english={english}/><Quote english={english}/><Education compact english={english}/><a className={styles.textButton} href={root+"/hakkinda"}>{english?"Read the complete biography (Turkish)":"Biyografinin tamamını okuyun"} <span aria-hidden="true">→</span></a></div>
 }
-export function BiographyBody({managed,books,publisherHref="/"}:{managed?:Content;books:AuthorBook[];publisherHref?:string}){
- return <div className={styles.biography}>
- <section className={styles.intro}><h2>Yazar ve şair kimliğim</h2>{authorIntro.slice(1).map(p=><p key={p}>{p}</p>)}</section>
- <nav className={styles.chapterNav} aria-label="Biyografi içindekiler">{[...biographyChapters.map(c=>({id:c.id,title:c.title})),{id:"kitap-gecmisi",title:"Kitaplarım"},{id:"egitim",title:"Eğitim ve yetkinlikler"},{id:"yayincilik",title:"22 Yayınevi"}].map(c=><a key={c.id} href={"#"+c.id}>{c.title}</a>)}</nav>
+export function BiographyBody({managed,books,publisherHref="/",premium=false}:{managed?:Content;books:AuthorBook[];publisherHref?:string;premium?:boolean}){
+ return <div className={premium?styles.biography+" "+styles.premium:styles.biography}>
+ <section id="biyografi" className={styles.intro}><h2>Yazar ve şair kimliğim</h2><div>{authorIntro.slice(1).map(p=><p key={p}>{p}</p>)}</div></section>
+ {!premium&&<nav className={styles.chapterNav} aria-label="Biyografi içindekiler">{[...biographyChapters.map(c=>({id:c.id,title:c.title})),{id:"kitap-gecmisi",title:"Kitaplarım"},{id:"egitim",title:"Eğitim ve yetkinlikler"},{id:"yayincilik",title:"22 Yayınevi"}].map(c=><a key={c.id} href={"#"+c.id}>{c.title}</a>)}</nav>}
  <Timeline/>
- {biographyChapters.map((chapter,i)=><section key={chapter.id} id={chapter.id} className={styles.chapter}><h2>{chapter.title}</h2>{chapter.paragraphs.map((p,j)=><p key={j}>{p}</p>)}{i===1&&<div className={styles.inlineLink}><a className={styles.textButton} href={root+"/siirler"}>İlk dönem şiirlerimden bir seçki <span aria-hidden="true">→</span></a></div>}</section>)}
+ {biographyChapters.map((chapter,i)=><section key={chapter.id} id={chapter.id} className={styles.chapter} data-chapter={chapter.id}><div className={styles.chapterSide}><h2>{chapter.title}</h2>{premium&&i===1&&<img className={styles.chapterImage} src="/figen-yavuz/book-world.webp" alt="" loading="lazy"/>}{premium&&chapter.id==="sanat"&&<a className={styles.artFeature} href={root+"/by-fi-collection/symbol"}><img className={styles.chapterImage} src="/figen-yavuz/symbol-collection-2027.webp" alt="By Fi Collection SYMBOL kitap koleksiyonu" loading="lazy"/><span>By Fi Collection <span aria-hidden="true">→</span></span></a>}</div><div className={styles.chapterText}>{chapter.paragraphs.map((p,j)=><p key={j}>{p}</p>)}{i===1&&<div className={styles.inlineLink}><a className={styles.textButton} href={root+"/siirler"}>İlk dönem şiirlerimden bir seçki <span aria-hidden="true">→</span></a></div>}</div></section>)}
  <section id="kitap-gecmisi" className={styles.biographyBooks} aria-label="Edebî eserlerim"><BookCatalog books={books}/><div className={styles.linkRow}><a className={styles.textButton} href={root+"/kitaplar"}>Tüm kitaplarım ve dijital yayınlarım →</a></div></section>
  <Quote/><Education/>
  <section id="yayincilik" className={styles.publisher}><div><span>Kurucu ortak · Yayıncı</span><h2>22 Yayınevi</h2><p>{publisherIntro}</p><ul>{publisherServices.map(service=><li key={service}>{service}</li>)}</ul><p>Temel çalışma alanımız, yazarların eserlerini yayıma hazırlamak, farklı yayın formatlarında okuyucularla buluşturmak ve yazarlık yolculuklarını desteklemektir.</p><a href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div></section>

@@ -55,3 +55,38 @@
 .biographyBooks{width:100%;max-width:950px;margin:0 auto;min-width:0;scroll-margin-top:90px;padding:clamp(20px,4vw,42px);border:1px solid var(--fy-rule);border-radius:18px;background:linear-gradient(145deg,#fffcf3,#f0ebdc);box-shadow:0 3px 0 #c5b89d66,0 9px 24px #183a2d0c;display:grid;gap:25px}
 .biographyBooks .catalog{margin:0;width:100%}.biographyBooks .bookRow{padding-inline:8px}.biographyBooks .bookRow:focus-visible,.biographyBooks .textButton:focus-visible{outline:2px solid var(--fy-gold);outline-offset:3px}.biographyBooks .upcoming article{background:linear-gradient(145deg,#fffdf5,#f3eee1)}
 @media(max-width:720px){.biographyBooks{padding:20px 13px;border-radius:14px;gap:20px}.biographyBooks .bookRow{padding-inline:1px;grid-template-columns:51px minmax(0,1fr) 15px;gap:9px}.biographyBooks .bookRow h3{font-size:22px}.biographyBooks .bookRow time{font-size:26px}.biographyBooks .section h2{font-size:clamp(27px,7.2vw,34px)}.biographyBooks .upcoming article{padding:14px}.biographyBooks .upcoming h3{font-size:22px}}
+
+/* A continuous, book-like biography, styled independently of other pages. */
+.premium{width:100%;max-width:1120px;margin:0 auto;gap:clamp(38px,5.5vw,72px);--fy-rule:#c9bb96;--fy-muted:#344c3b}
+.premium .intro{max-width:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);align-items:start;gap:clamp(22px,4vw,55px);padding:clamp(24px,4.2vw,48px);margin:0;border:1px solid #c9bb98;border-radius:20px;background:linear-gradient(140deg,#fffdf4,#ede8da);box-shadow:0 3px 0 #c5b89d77,0 10px 22px #183a2d0d}
+.premium .intro h2,.premium .chapter h2{font-size:clamp(32px,3.6vw,48px);line-height:1.06;letter-spacing:-.04em;margin:0;color:#153d2b}
+.premium .intro h2::after,.premium .chapter h2::after,.premium .section>h2::after{display:block;content:"";width:49px;height:1px;background:linear-gradient(90deg,#9e824c,#d9c9a2);margin:15px 0 0}
+.premium .intro p,.premium .chapter p{font:450 16px/1.85 var(--fy-sans);margin:0 0 18px;text-align:start;color:#324937;max-width:100%;white-space:pre-line}
+.premium .intro p:last-child,.premium .chapterText p:last-child{margin-bottom:0}
+.premium .section>h2{font-size:clamp(35px,4.6vw,55px);margin-bottom:27px;color:#153d2b}
+.premium .section>h2::after{margin:12px auto 0}
+.premium .timeline{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:0;padding:0}
+.premium .timeline li{position:relative;min-height:146px;padding:21px 19px 19px;gap:8px;border:1px solid #c8bb99;border-radius:14px;background:linear-gradient(130deg,#fcf9ef,#ede8d9);box-shadow:0 2px 0 #baab8977;align-content:start;display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center}
+.premium .timeline li time{font:600 clamp(32px,4vw,46px)/1 var(--fy-serif);color:#96713b;letter-spacing:-.045em}
+.premium .timeline li h3{font:600 23px/1.08 var(--fy-serif);margin:0 0 8px;color:#234734;overflow-wrap:normal}
+.premium .timeline li p{font:500 13px/1.5 var(--fy-sans);margin:0;color:#495b48}
+.premium .chapter{max-width:100%;display:grid;grid-template-columns:minmax(0,.81fr) minmax(0,1.75fr);gap:clamp(24px,4.5vw,58px);padding:36px 12px 0;border-top:1px solid #cbbd9c;margin:0;align-items:start}
+.premium .chapterSide{display:flex;flex-direction:column;gap:22px;min-width:0}
+.premium .chapterText{min-width:0}.premium .chapterImage{width:100%;max-width:290px;aspect-ratio:5/4;object-fit:cover;object-position:center;border:1px solid #bdac87;border-radius:13px;box-shadow:0 3px 0 #c5b89d77;margin:0}
+.premium .artFeature{display:grid;gap:9px;max-width:290px;color:#284b38!important;font:700 13px/1.45 var(--fy-sans);text-decoration:none}.premium .artFeature .chapterImage{object-fit:contain;background:#143629;aspect-ratio:1.4}.premium .artFeature>span{display:flex;justify-content:space-between;align-items:center;padding:0 3px}
+.premium .chapter[data-chapter="ilk-kitap"]{padding:clamp(20px,4vw,42px);background:linear-gradient(145deg,#fcf8eb,#f0ebde);border:1px solid #cbbd9c;border-radius:18px;box-shadow:0 3px 0 #c5b89d55}
+.premium .chapter[data-chapter="sanat"] .chapterText p:first-child{font:italic 550 clamp(21px,2.35vw,29px)/1.44 var(--fy-serif);color:#294c38}
+.premium .biographyBooks{max-width:100%;padding:clamp(23px,4vw,46px);background:linear-gradient(132deg,#fffdf4,#eee6d6);box-shadow:0 3px 0 #c0b08b88,0 9px 25px #203d2a10}
+.premium .biographyBooks .bookRow{gap:clamp(12px,2vw,28px);min-height:90px}
+.premium .biographyBooks .bookRow:hover{background:#e9e5d5}
+.premium .upcoming article{box-shadow:0 2px 0 #c5b89d66}
+.premium .quote{border:1px solid #c6b68e;border-radius:18px;box-shadow:0 3px 0 #c8b98f55;background:linear-gradient(125deg,#f0e7d2,#f9f6eb)}
+.premium .quote blockquote{color:#234c36}
+.premium .education article{padding:clamp(20px,3vw,30px);min-height:142px}
+.premium .education article h3{color:#1c4130}.premium .education article ul{line-height:1.8}
+.premium .publisher{border-radius:20px;box-shadow:0 3px 0 #af955d,0 14px 30px #1c3d281e}
+.premium .publisher>div{max-width:880px}
+.premium .publisher ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px;padding-left:18px}
+.premium .textButton{min-height:48px;border-color:#bca77a}
+@media(max-width:900px){.premium{gap:34px}.premium .intro{display:block;padding:23px 20px}.premium .intro h2,.premium .chapter h2{font-size:34px;margin-bottom:18px}.premium .intro h2::after,.premium .chapter h2::after{margin-top:11px}.premium .intro p,.premium .chapter p{font-size:15px;line-height:1.8;margin-bottom:15px}.premium .section>h2{font-size:36px;margin-bottom:20px}.premium .timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.premium .timeline li{grid-template-columns:minmax(0,1fr);padding:15px 14px;min-height:130px;align-content:start}.premium .timeline li time{font-size:36px}.premium .timeline li h3{font-size:21px;line-height:1.1}.premium .timeline li p{font-size:12px}.premium .chapter{grid-template-columns:1fr;gap:16px;padding:28px 6px 0}.premium .chapterSide{gap:10px}.premium .chapterSide h2{margin:0}.premium .chapterImage{max-width:100%;aspect-ratio:1.95;object-position:center 40%}.premium .artFeature{max-width:100%;margin:0 0 5px}.premium .artFeature .chapterImage{aspect-ratio:2.15}.premium .chapter[data-chapter="ilk-kitap"]{padding:20px 17px}.premium .biographyBooks{padding:20px 13px}.premium .biographyBooks .bookRow{min-height:76px;gap:8px}.premium .biographyBooks .section>h2{font-size:30px}.premium .education article{padding:20px 17px;min-height:0}.premium .publisher ul{grid-template-columns:1fr}.premium .textButton{font-size:13px}}
+@media(max-width:375px){.premium .timeline li{padding:13px 11px;min-height:132px}.premium .timeline li h3{font-size:20px}.premium .biographyBooks .bookRow time{font-size:24px}.premium .biographyBooks .bookRow h3{font-size:21px}.premium .biographyBooks .upcoming h3{font-size:22px}}
