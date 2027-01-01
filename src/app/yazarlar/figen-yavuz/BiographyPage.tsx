@@ -1,7 +1,7 @@
 import {preload} from "react-dom";
 import type {AuthorProfile} from "../../_data/authors";
 import type {Content} from "./worldData";
-import {BiographyBody} from "./AuthorEditorial";
+import BiographyStory from "./BiographyStory";
 import BiographyNav from "./BiographyNav";
 import AuthorFooter from "./AuthorFooter";
 import styles from "./biographyPage.module.css";
@@ -38,7 +38,7 @@ export default function BiographyPage({author,managed,publisherHref}:{author:Aut
   </div>
   <div className={styles.watercolorStory}><div className={styles.story}>
     <BiographyNav/>
-    <BiographyBody managed={managed} books={author.books} publisherHref={publisherHref} premium/>
+    <BiographyStory managed={managed} books={author.books} publisherHref={publisherHref}/>
   </div></div>
   <section id="foca-izmir" className={styles.closing} aria-label="Foça ve İzmir">
     <img src="/figen-yavuz/portrait-panorama-background.webp" alt="Foça sahilinin taş evleri, tekneleri ve İzmir Saat Kulesi’nin suluboya tasviri" width={1670} height={940} loading="lazy"/>
