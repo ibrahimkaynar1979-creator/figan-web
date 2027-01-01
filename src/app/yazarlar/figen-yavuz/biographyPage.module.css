@@ -40,7 +40,7 @@
 .breadcrumb{min-height:30px;font-size:12px}
 .hero{grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(24px,4.2vw,64px);padding:2px 0 12px;align-items:center}
 .portrait{height:clamp(480px,53vw,700px);border:0;border-radius:0;box-shadow:none;overflow:visible;background:transparent;isolation:auto;margin-inline:-12px}
-.portrait img{object-fit:cover;object-position:50% 25%;width:100%;height:100%;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 78%,#0008 91%,transparent 100%);mask-composite:intersect}
+.portrait img{object-fit:cover;object-position:50% 25%;width:100%;height:100%;mix-blend-mode:normal;mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 78%,#0008 91%,transparent 100%);mask-composite:intersect}
 .heroCopy{max-width:610px;position:relative;isolation:isolate;z-index:1;padding-inline:3px}
 .heroCopy::before{content:"";position:absolute;z-index:-1;inset:-28px -25px;background:radial-gradient(ellipse at 45% 50%,#f6f3e9dc 0%,#f6f3e96b 53%,transparent 78%);pointer-events:none}
 .hero h1{font-size:clamp(56px,7vw,100px);color:var(--ink);letter-spacing:-.046em}
