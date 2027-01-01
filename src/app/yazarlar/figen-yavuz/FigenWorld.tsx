@@ -9,7 +9,7 @@ import SymbolCountdown from "./SymbolCountdown";
 import SymbolCoverTitle from "./SymbolCoverTitle";
 import NewsletterForm from "./NewsletterForm";
 import {formatDuration} from "./formatDuration";
-import {BiographyOverview, BookCatalog, ArtLinks, PoetryExcerpt} from "./AuthorEditorial";
+import {ArtLinks, PoetryExcerpt} from "./AuthorEditorial";
 import {publishedBooks} from "./authorContent";
 
 type IconName = "book" | "reader" | "pen" | "compass" | "mail" | "user" | "arrow" | "chevron" | "headphones" | "gallery" | "link" | "menu" | "close" | "play";
@@ -45,11 +45,13 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
   const [navDocked,setNavDocked] = useState<{left:number;width:number}|null>(null);
   const navSlot = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    // Keep existing bookmarks to the former in-page biography usable.
+    if (window.location.hash === "#hakkinda") { window.location.replace("/yazarlar/figen-yavuz/hakkinda"); return; }
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const sections = ["by-fi-collection", "kitaplar", "hakkinda", "galeri", "calismalar"];
+        const sections = ["by-fi-collection", "kitaplar", "galeri", "calismalar"];
         const slot = navSlot.current?.getBoundingClientRect();
         const dock = slot && slot.top <= 8 ? {left:Math.round(slot.left*100)/100,width:Math.round(slot.width*100)/100} : null;
         setNavDocked(previous => previous?.left===dock?.left && previous?.width===dock?.width ? previous : dock);
@@ -155,11 +157,12 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     { id:contact, label:tr("İletişim","Contact"), icon:"mail" },
     { id:publisherHref, label:"22 Yayınevi", icon:"link" },
   ] as const;
-  const quickNav = [...nav.slice(0, -1), { id:"#hakkinda", label:tr("Hakkında","About"), icon:"user" as const }];
+  const aboutHref=root+"/hakkinda";
+  const quickNav = [...nav.slice(0, -1), { id:aboutHref, label:tr("Hakkımda","About (TR)"), icon:"user" as const }];
   const sectionNav = [
     { href:"#by-fi-collection", icon:"compass", label:"By Fi" },
     { href:"#kitaplar", icon:"book", label:tr("Kitaplar","Books") },
-    { href:"#hakkinda", icon:"user", label:tr("Yazar","Author") },
+    { href:aboutHref, icon:"user", label:tr("Hakkımda","About") },
     { href:"#galeri", icon:"gallery", label:tr("Galeri","Gallery") },
     { href:"#calismalar", icon:"pen", label:tr("Yazılar","Writing") },
   ] as const;
@@ -189,7 +192,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
         <header className={styles.header}>
           <a href="#fy-top" className={styles.siteWordmark} aria-label="Figen Yavuz ana sayfa">figenyavuz.com</a>
           <nav className={styles.desktopNav} aria-label={tr("Ana menü","Main menu")}>
-            <a href="#hakkinda">{tr("Hakkında","About")}</a><a href="#kitaplar">{tr("Kitaplarım","Books")}</a><a href="#galeri">{tr("Galeri","Gallery")}</a><a href="#calismalar">{tr("Çalışmalar","Writing")}</a><a className={styles.collectionNav} href="#by-fi-collection">By Fi Collection</a><a href={publisherHref}>{tr("22 Yayınevi","22 Publishing")}</a>
+            <a href={aboutHref}>{tr("Hakkımda","About")}</a><a href="#kitaplar">{tr("Kitaplarım","Books")}</a><a href="#galeri">{tr("Galeri","Gallery")}</a><a href="#calismalar">{tr("Çalışmalar","Writing")}</a><a className={styles.collectionNav} href="#by-fi-collection">By Fi Collection</a><a href={publisherHref}>{tr("22 Yayınevi","22 Publishing")}</a>
           </nav>
           <div className={styles.headerActions}>
             <button className={styles.menuButton} aria-label={tr("Menü","Menu")} aria-expanded={menuOpen} aria-controls="fy-menu" onClick={()=>setMenuOpen(!menuOpen)}><Icon name={menuOpen ? "close" : "menu"} size={23}/></button>
@@ -237,7 +240,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
             </a>
           </div>
           <div className={styles.thumbRail} aria-label={tr("Görsel dünya","Visual world")}>
-            {[{src:book?.cover||bookWorld,href:"#kitaplar",label:tr("Eserler","Books")},{src:symbol,href:"#by-fi-collection",label:"SYMBOL"},{src:profile,href:"#hakkinda",label:tr("Yazarı tanı","About")},{src:front,href:"#galeri",label:tr("Galeri","Gallery")}].map(item=><a key={item.href} href={item.href} aria-label={item.label}><img src={item.src} alt="" loading="lazy"/><span>{item.label}</span></a>)}
+            {[{src:book?.cover||bookWorld,href:"#kitaplar",label:tr("Eserler","Books")},{src:symbol,href:"#by-fi-collection",label:"SYMBOL"},{src:profile,href:aboutHref,label:tr("Yazarı tanı","About")},{src:front,href:"#galeri",label:tr("Galeri","Gallery")}].map(item=><a key={item.href} href={item.href} aria-label={item.label}><img src={item.src} alt="" loading="lazy"/><span>{item.label}</span></a>)}
           </div>
         </section>
       </div>
@@ -293,20 +296,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
             </div>
           </article>)}
           {author.books.some(b=>b.slug!==book?.slug&&!publishedBooks.some(p=>p.slug===b.slug)) && <div className={styles.otherBooks}><h3>{tr("Diğer eserler","Other books")}</h3><div className={styles.bookShelf}>{author.books.filter(b=>b.slug!==book?.slug&&!publishedBooks.some(p=>p.slug===b.slug)).map(b=><a key={b.slug} href={root+"/kitaplar/"+b.slug}><span className={styles.shelfCover}>{b.cover?<img src={b.cover} alt={b.title} loading="lazy"/>:<strong>{b.title}</strong>}</span><strong>{b.title}</strong><span>{tr("Eseri keşfet","Explore book")} <Icon name="arrow" size={15}/></span></a>)}</div></div>}
-          <BookCatalog books={author.books} english={en}/>
           <div className={moreStyles.homeMore}><a href={root+"/kitaplar"}>{tr("Tüm kitaplarım","All books")} <Icon name="arrow" size={17}/></a></div>
-        </section>
-        <section className={styles.aboutSection} id="hakkinda">
-          <div className={styles.sectionHeading}><h2>{tr("Hakkında","About")}</h2></div>
-          <div className={styles.about}>
-          <div className={styles.aboutPhoto}><img src={profile} alt={tr("Figen Yavuz, suluboya profil portresi","Figen Yavuz, watercolor profile portrait")} loading="lazy" width={831} height={1248}/></div>
-          <div className={styles.aboutCopy}><span className={styles.role}>{tr("YAZAR · ŞAİR · YAYINCI","AUTHOR · POET · PUBLISHER")}</span><h2>{author.name}</h2><p>{tr("Figen Yavuz; insanı, hayatı, vicdanı ve hakikati sorgulayan; felsefi düşünceyi, tasavvufi derinliği ve psikolojik gözlemi edebî bir anlatımla buluşturan bir yazar ve şairdir.","Figen Yavuz is an author and poet who explores humanity, life, conscience and truth, bringing philosophical thought, Sufi depth and psychological observation together in literary expression.")}</p><div className={styles.authorPaths}>
-            <a href="#kitaplar"><Icon name="book"/><span><strong>{tr("Yazar ve şair","Author and poet")}</strong><small>{tr("Eserler ve seçkiler","Books and selected works")}</small></span><Icon name="chevron" size={16}/></a>
-            <a href={publisherHref}><Icon name="book"/><span><strong>22 Yayınevi</strong><small>{tr("Kurucu ortak · yayıncılık","Co-founder · publishing")}</small></span><Icon name="chevron" size={16}/></a>
-            <a href="#by-fi-collection"><Icon name="compass"/><span><strong>By Fi Collection</strong><small>{tr("Semboller ve sanat","Symbols and art")}</small></span><Icon name="chevron" size={16}/></a>
-          </div><a href={contact} className={`${styles.signaturePill} ${styles.signatureGreen}`}><Icon name="mail"/>{tr("İletişime geçin","Get in touch")}</a></div>
-          </div>
-          <BiographyOverview english={en}/>
         </section>
         <section className={styles.gallerySection} id="galeri">
           <div className={styles.sectionHeading}><h2>{tr("Sanatsal Çalışmalarım","My artistic works")}</h2></div>

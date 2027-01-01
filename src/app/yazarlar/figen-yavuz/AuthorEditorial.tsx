@@ -13,12 +13,13 @@ export function Education({compact=false,english=false}:{compact?:boolean;englis
 export function BiographyOverview({english=false}:{english?:boolean}){
  return <div className={styles.overview}><Timeline english={english}/><Quote english={english}/><Education compact english={english}/><a className={styles.textButton} href={root+"/hakkinda"}>{english?"Read the complete biography (Turkish)":"Biyografinin tamamını okuyun"} <span aria-hidden="true">→</span></a></div>
 }
-export function BiographyBody({managed,publisherHref="/"}:{managed?:Content;publisherHref?:string}){
+export function BiographyBody({managed,books,publisherHref="/"}:{managed?:Content;books:AuthorBook[];publisherHref?:string}){
  return <div className={styles.biography}>
  <section className={styles.intro}><h2>Yazar ve şair kimliğim</h2>{authorIntro.slice(1).map(p=><p key={p}>{p}</p>)}</section>
- <nav className={styles.chapterNav} aria-label="Biyografi içindekiler">{[...biographyChapters.map(c=>({id:c.id,title:c.title})),{id:"egitim",title:"Eğitim ve yetkinlikler"},{id:"yayincilik",title:"22 Yayınevi"}].map(c=><a key={c.id} href={"#"+c.id}>{c.title}</a>)}</nav>
+ <nav className={styles.chapterNav} aria-label="Biyografi içindekiler">{[...biographyChapters.map(c=>({id:c.id,title:c.title})),{id:"kitap-gecmisi",title:"Kitaplarım"},{id:"egitim",title:"Eğitim ve yetkinlikler"},{id:"yayincilik",title:"22 Yayınevi"}].map(c=><a key={c.id} href={"#"+c.id}>{c.title}</a>)}</nav>
  <Timeline/>
  {biographyChapters.map((chapter,i)=><section key={chapter.id} id={chapter.id} className={styles.chapter}><h2>{chapter.title}</h2>{chapter.paragraphs.map((p,j)=><p key={j}>{p}</p>)}{i===1&&<div className={styles.inlineLink}><a className={styles.textButton} href={root+"/siirler"}>İlk dönem şiirlerimden bir seçki <span aria-hidden="true">→</span></a></div>}</section>)}
+ <section id="kitap-gecmisi" className={styles.biographyBooks} aria-label="Edebî eserlerim"><BookCatalog books={books}/><div className={styles.linkRow}><a className={styles.textButton} href={root+"/kitaplar"}>Tüm kitaplarım ve dijital yayınlarım →</a></div></section>
  <Quote/><Education/>
  <section id="yayincilik" className={styles.publisher}><div><span>Kurucu ortak · Yayıncı</span><h2>22 Yayınevi</h2><p>{publisherIntro}</p><ul>{publisherServices.map(service=><li key={service}>{service}</li>)}</ul><p>Temel çalışma alanımız, yazarların eserlerini yayıma hazırlamak, farklı yayın formatlarında okuyucularla buluşturmak ve yazarlık yolculuklarını desteklemektir.</p><a href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div></section>
  {managed?.body&&<section className={styles.chapter}><h2>{managed.title}</h2>{managed.body.split(/\n\s*\n/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}</section>}
