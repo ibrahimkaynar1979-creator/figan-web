@@ -94,3 +94,44 @@
    stays on one continuously painted sheet; no per-panel backgrounds. */
 .watercolorStory::after{background-image:linear-gradient(90deg,transparent 0%,#f6f3e94d 23%,#f6f3e972 50%,#f6f3e94d 77%,transparent 100%),url("/figen-yavuz/biography-continuous-wash.webp");background-repeat:no-repeat;background-position:center,center;background-size:100% 100%,cover;background-attachment:fixed,fixed;opacity:.68;mix-blend-mode:multiply;mask-image:linear-gradient(180deg,transparent 0,#000 110px,#000 calc(100% - 125px),transparent 100%)}
 @media(max-width:900px){.watercolorStory::after{opacity:.48;background-size:100% 100%,100% 100%;background-position:center;background-attachment:fixed,fixed}}
+
+/* Editorial edition: quieter masthead, shared navigation and edge-to-edge watercolor. */
+.masthead::before{background-image:linear-gradient(180deg,#f6f3e9e8 0%,#f6f3e986 12%,transparent 30%,transparent 73%,#f6f3e9 100%),var(--water-art);opacity:.94;mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%)}
+.header{min-height:81px;gap:22px;border-bottom-color:#ad956d45}
+.desktopNav{gap:clamp(14px,1.8vw,28px);font-size:13px}
+.mobileMenu{display:block}
+.mobileMenu summary:hover{background:#eee7d777}
+.mobileMenu nav{right:-60px}
+.heroWrap{padding-top:10px;padding-bottom:24px}
+.heroCopy::before{inset:-38px -36px;background:radial-gradient(ellipse at 37% 50%,#f6f3e9f4 0%,#f6f3e9d9 43%,#f6f3e977 68%,transparent 83%)}
+.heroSubtitle{font:italic 560 clamp(24px,2.7vw,37px)/1.2 var(--serif);letter-spacing:-.018em;color:#33503b;margin:10px 0 19px}
+.intro{font-size:16px;line-height:1.74;max-width:57ch}
+.sectionNav{top:8px;min-height:54px;height:54px;max-height:54px}
+.sectionNav a{height:44px;min-height:44px;max-height:44px}
+.watercolorStory::after{background-image:linear-gradient(90deg,transparent 0%,#f6f3e974 17%,#f6f3e9b8 36%,#f6f3e9b8 64%,#f6f3e974 83%,transparent 100%),url("/figen-yavuz/biography-continuous-wash.webp");background-size:100% 100%,100% 130vh;background-attachment:scroll,fixed;opacity:.76;mask-image:linear-gradient(180deg,transparent 0,#000 110px,#000 calc(100% - 95px),transparent 100%)}
+.closing{height:clamp(390px,42vw,610px)}
+.closing>img{object-position:center 57%}
+.closingCopy{top:46%;width:40%;gap:10px}
+.closingCopy::before{content:"";position:absolute;inset:-32px -10px;z-index:-1;background:radial-gradient(ellipse,#f6f3e9c7,transparent 75%);pointer-events:none}
+.closingCopy p{font-size:12px;text-transform:none;letter-spacing:.12em}
+.closingCopy strong{font-size:clamp(42px,5vw,72px)}
+@media(max-width:1080px){.header{gap:12px}.desktopNav{gap:12px;font-size:12px}}
+@media(max-width:900px){
+ .header{min-height:65px;gap:10px}
+ .heroWrap{padding-bottom:17px}
+ .heroSubtitle{font-size:clamp(23px,6vw,31px);margin:7px 0 13px}
+ .intro{font-size:15px;line-height:1.7}
+ .heroCopy::before{inset:0 -8px;background:radial-gradient(ellipse at 50% 44%,#f6f3e9f2,#f6f3e977 62%,transparent)}
+ .sectionNav{width:min(calc(100% - 24px),760px);height:55px;min-height:55px;max-height:55px}
+ .sectionNav a{height:45px;min-height:45px;max-height:45px}
+ .watercolorStory::after{background-image:linear-gradient(90deg,transparent,#f6f3e99c 17%,#f6f3e9b8 50%,#f6f3e99c 83%,transparent),url("/figen-yavuz/biography-continuous-wash.webp");background-repeat:no-repeat,repeat-y;background-size:100% 100%,100% 950px;background-attachment:scroll,scroll;opacity:.69}
+ .closing{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding-top:20px}
+ .closing>img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1670/940;object-fit:contain;mask-image:linear-gradient(180deg,transparent 0%,#000 15%,#000 100%);order:2;margin-top:-20px}
+ .closingCopy{position:relative;inset:auto;transform:none;width:min(94%,410px);gap:6px;z-index:1;order:1}
+ .closingCopy strong{font-size:clamp(32px,9vw,55px)}
+ .closingCopy a{min-height:40px;font-size:12px;margin-top:4px;padding:9px 13px}
+ .closingCopy p{font-size:11px}
+}
+@media(max-width:375px){.brand{font-size:23px}.headerControls{gap:3px}.languages{gap:5px}.sectionNav{width:calc(100% - 18px)}}
+
+@media(max-width:1000px){.desktopNav{display:none}}

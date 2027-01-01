@@ -6,7 +6,8 @@ import BiographyNav from "./BiographyNav";
 import AuthorFooter from "./AuthorFooter";
 import styles from "./biographyPage.module.css";
 const root="/yazarlar/figen-yavuz";
-const nav=[{href:root,label:"Ana Sayfa"},{href:root+"/hakkinda",label:"Hakkımda"},{href:root+"/kitaplar",label:"Kitaplarım"},{href:root+"/by-fi-collection/symbol",label:"By Fi Collection"},{href:root+"/galeri",label:"Galeri"},{href:root+"/yazilar",label:"Yazarın Defteri"},{href:root+"/iletisim",label:"İletişim"}];
+const nav=[{href:root+"/hakkinda",label:"Hakkımda"},{href:root+"/kitaplar",label:"Kitaplarım"},{href:root+"/galeri",label:"Galeri"},{href:root+"/yazilar",label:"Çalışmalar"},{href:root+"/by-fi-collection/symbol",label:"By Fi Collection"}];
+const menu=[{href:root,label:"Ana Sayfa"},...nav,{href:root+"/siirler",label:"Şiirlerim"},{href:root+"/iletisim",label:"İletişim"}];
 export default function BiographyPage({author,managed,publisherHref}:{author:AuthorProfile;managed?:Content;publisherHref:string}){
  preload("/figen-yavuz/portrait-profile.webp",{as:"image",fetchPriority:"high"});
  const book=author.books.find(b=>b.featured)||author.books[0];
@@ -16,8 +17,8 @@ export default function BiographyPage({author,managed,publisherHref}:{author:Aut
       <a href={root} className={styles.brand} aria-label="Figen Yavuz ana sayfası">figenyavuz.com</a>
       <nav className={styles.desktopNav} aria-label="Ana menü">{nav.map(item=><a key={item.href} href={item.href} aria-current={item.href===root+"/hakkinda"?"page":undefined}>{item.label}</a>)}<a href={publisherHref}>22 Yayınevi</a></nav>
       <div className={styles.headerControls}>
-       <details className={styles.mobileMenu}><summary aria-label="Menü"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Mobil ana menü">{nav.map(item=><a key={item.href} href={item.href} aria-current={item.href===root+"/hakkinda"?"page":undefined}>{item.label}<span aria-hidden="true">›</span></a>)}<a href={publisherHref}>22 Yayınevi<span aria-hidden="true">›</span></a></nav></details>
-       <div className={styles.languages}><span aria-label="Türkçe" aria-current="true">TR</span><span aria-hidden="true">|</span><a href={root+"/en"} lang="en">EN</a></div>
+       <details className={styles.mobileMenu}><summary aria-label="Menü"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Sayfalar">{menu.map(item=><a key={item.href} href={item.href} aria-current={item.href===root+"/hakkinda"?"page":undefined}>{item.label}<span aria-hidden="true">›</span></a>)}<a href={publisherHref}>22 Yayınevi<span aria-hidden="true">›</span></a></nav></details>
+       <div className={styles.languages}><span aria-label="Türkçe" aria-current="true">TR</span><span aria-hidden="true">|</span><a href={root+"/en"} lang="en" aria-label="English homepage">EN</a></div>
       </div>
     </header>
     <div className={styles.heroWrap}>
@@ -27,7 +28,7 @@ export default function BiographyPage({author,managed,publisherHref}:{author:Aut
        <div className={styles.heroCopy}>
         <span className={styles.role}>YAZAR · ŞAİR · YAYINCI</span>
         <h1>Figen Yavuz</h1>
-        <blockquote>“{author.heroQuote}”</blockquote>
+        <p className={styles.heroSubtitle}>Yazarlık ve sanat yolculuğum</p>
         <p className={styles.intro}>{author.bio}</p>
         <p className={styles.roles}>22 Yayınevi’nin kurucu ortağı · Ressam · Mandala ve sembol sanatçısı</p>
         <div className={styles.heroActions}><a className={styles.primary} href="#zaman-cizelgesi"><span>Yazarlık yolculuğum</span><span aria-hidden="true">↓</span></a><a className={styles.gold} href="#kitap-gecmisi"><span>Kitaplarım</span><span aria-hidden="true">↓</span></a></div>
