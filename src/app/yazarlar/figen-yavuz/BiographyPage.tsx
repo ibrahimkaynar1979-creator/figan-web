@@ -8,7 +8,7 @@ import styles from "./biographyPage.module.css";
 const root="/yazarlar/figen-yavuz";
 const nav=[{href:root+"/hakkinda",label:"Hakkımda"},{href:root+"/kitaplar",label:"Kitaplarım"},{href:root+"/galeri",label:"Galeri"},{href:root+"/yazilar",label:"Çalışmalar"},{href:root+"/by-fi-collection/symbol",label:"By Fi Collection"}];
 const menu=[{href:root,label:"Ana Sayfa"},...nav,{href:root+"/siirler",label:"Şiirlerim"},{href:root+"/iletisim",label:"İletişim"}];
-export default function BiographyPage({author,managed,publisherHref}:{author:AuthorProfile;managed?:Content;publisherHref:string}){
+export default function BiographyPage({author,managed,gallery=[],publisherHref}:{author:AuthorProfile;managed?:Content;gallery?:Content[];publisherHref:string}){
  preload("/figen-yavuz/portrait-profile-full.webp",{as:"image",fetchPriority:"high"});
  const book=author.books.find(b=>b.featured)||author.books[0];
  return <main id="fy-editorial-top" lang="tr" className={styles.page}>
@@ -39,7 +39,7 @@ export default function BiographyPage({author,managed,publisherHref}:{author:Aut
   </div>
   <div className={styles.watercolorStory}><div className={styles.story}>
     <BiographyNav/>
-    <BiographyStory managed={managed} books={author.books} publisherHref={publisherHref}/>
+    <BiographyStory managed={managed} gallery={gallery} books={author.books} publisherHref={publisherHref}/>
   </div></div>
   <section id="foca-izmir" className={styles.closing} aria-label="Foça ve İzmir">
     <img src="/figen-yavuz/aegean-blue-panorama.webp" alt="Foça sahilinin taş evleri, tekneleri ve İzmir Saat Kulesi’nin suluboya tasviri" width={1672} height={941} loading="lazy"/>

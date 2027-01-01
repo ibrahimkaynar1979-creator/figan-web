@@ -233,3 +233,13 @@
    Between them, remove the watercolor/paper overlays entirely. */
 .watercolorStory{background:var(--paper)}
 .watercolorStory::before,.watercolorStory::after{content:none;display:none;background:none}
+
+/* The full portrait and closing illustration are unchanged; only the
+   reading canvas and dedicated in-page navigation are refined. */
+.watercolorStory{background:linear-gradient(180deg,#f9f8f4 0,#f7f5ee 220px,#f7f5ee calc(100% - 80px),#f9f8f4 100%)}
+.watercolorStory::before{content:"";display:block;position:absolute;inset:0;background:url("/figen-yavuz/editorial-paper.webp") repeat;opacity:.13;z-index:-1;mix-blend-mode:multiply;pointer-events:none}
+.navDock{position:sticky;top:0;z-index:40;display:grid;place-items:center;min-height:76px;padding:10px 0 12px;background:#f8f6f0f7;box-shadow:0 1px 0 #b4a17c30;backdrop-filter:blur(9px)}
+.navDock .sectionNav{position:static;width:min(calc(100% - 40px),850px);margin:0;grid-template-columns:repeat(7,minmax(0,1fr));height:54px;max-height:54px;min-height:54px}
+.navDock .sectionNav a{min-width:0;white-space:nowrap}
+@media(max-width:900px){.navDock{padding:6px 0 8px;min-height:69px}.navDock .sectionNav{width:min(calc(100% - 18px),760px);height:55px;max-height:55px;min-height:55px;gap:2px;padding:4px}.navDock .sectionNav a{font-size:9px;gap:2px}.navDock .sectionNav svg{width:17px;height:17px}}
+@media(max-width:380px){.navDock .sectionNav{width:calc(100% - 12px);gap:1px;padding:3px}.navDock .sectionNav a{font-size:8.5px}}
