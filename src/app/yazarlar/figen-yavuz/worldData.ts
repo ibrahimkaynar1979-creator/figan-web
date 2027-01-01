@@ -1,6 +1,7 @@
 import {getAuthor, type AuthorBook} from "../../_data/authors";
 import {getPanelRepository} from "../../panel/_server/repository";
 import {getAudiobookCatalog} from "@/lib/audiobookCurrent";
+import {authorIntro,publishedBooks} from "./authorContent";
 import {neon} from "@neondatabase/serverless";
 export const root="/yazarlar/figen-yavuz";
 export const assets={portrait:"/figen-yavuz/portrait-izmir-foca-sketch.webp",profile:"/figen-yavuz/portrait-profile.webp",mono:"/figen-yavuz/portrait-front.webp",books:"/figen-yavuz/book-world.webp",pinhan:"/figen-yavuz/pinhan-collection.webp"};
@@ -13,7 +14,7 @@ const str=(v:unknown)=>typeof v==="string"?v.trim():"";
 function duration(n:number){const sec=Math.floor(n);return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,"0")).join(":")}
 export async function getFigenWorld(){
  const author=getAuthor("figen-yavuz")!;
- const books=[...author.books];
+ const books:AuthorBook[]=[...author.books,...publishedBooks.map(({genreEn,...b})=>({...b,subtitle:"",cover:"",language:"Türkçe"}))];
  try{
   const records=await getPanelRepository().listBooks();
   const published=records.filter(b=>b.authorSlug==="figen-yavuz"&&b.status==="Yayında"&&/^[a-z0-9-]+$/.test(b.slug));
@@ -25,7 +26,7 @@ export async function getFigenWorld(){
     // Retain the approved hero/title/cover while accepting editorial metadata.
     const overrides:Partial<AuthorBook>={};
     for(const key of ["description","descriptionEn","publisher","year","genre","isbn","pages"] as const)if(str(m[key]))overrides[key]=str(m[key]);
-    books[books.findIndex(b=>b.slug===row.slug)]={...existing,...overrides,printUrl:safeLink(m.printUrl)||existing.printUrl};
+    books[books.findIndex(b=>b.slug===row.slug)]={...existing,...overrides,printUrl:safeLink(m.printUrl)||existing.printUrl,...(!existing.featured?{cover:safeLink(row.coverUrl)||existing.cover}: {})};
     continue;
    }
    const a=audio.find(b=>b.slug===row.slug);
@@ -36,12 +37,12 @@ export async function getFigenWorld(){
    books.push(b);
   }
  }catch{ /* The known published title remains available if the catalog is offline. */ }
- return {...author,books};
+ return {...author,bio:authorIntro[0],books};
 }
 
-export type ContentKind="article"|"gallery"|"event"|"press"|"collection"|"bio";
+export type ContentKind="article"|"gallery"|"event"|"press"|"collection"|"bio"|"poem";
 export type Content={kind:ContentKind;slug:string;title:string;summary:string;body:string;image:string;link:string;date:string;category:string;published:boolean};
-export const kinds:ContentKind[]=["article","gallery","event","press","collection","bio"];
+export const kinds:ContentKind[]=["article","gallery","event","press","collection","bio","poem"];
 export async function contentRows(published=true):Promise<Content[]> {
  if(!process.env.DATABASE_URL)return [];
  try{
@@ -51,6 +52,7 @@ export async function contentRows(published=true):Promise<Content[]> {
  }catch{return []}
 }
 export const journal=[
+ {slug:"sanat-ve-icsel-yolculuk",title:"Sanat ve içsel yolculuk",category:"Sanatsal ve düşünsel yaklaşım",summary:"Figen Yavuz’un kendi anlatımından sanata ve yaratım sürecine dair bir seçki.",image:assets.profile},
  {slug:"arayisin-yolculugu",title:"Arayışın Yolculuğu",category:"Kitaptan seçki",summary:"Bir Şifacının Kanadı’nın ilk bölümünden bir seçki.",image:assets.books},
  {slug:"pinhan",title:"PİNHAN",category:"Koleksiyon dosyası",summary:"Gizli, saklı, örtülü… Sembolün sanata, takıya ve söze uzanan yorumu.",image:assets.pinhan},
  {slug:"yazmak-ve-yayimlamak",title:"Yazmak ve yayımlamak",category:"Yazarın dünyası",summary:"Figen Yavuz, 22 Yayınevi ve bir eserin okura ulaşmasının farklı yolları.",image:assets.profile}

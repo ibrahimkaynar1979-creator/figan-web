@@ -37,7 +37,7 @@ export async function POST(req:Request){
  if(v.action==="removeSubscriber"){const email=typeof v.email==="string"?v.email:"";if(!email)return reply({ok:false},400);await sql`DELETE FROM figen_newsletter_v1 WHERE email=${email}`;return reply({ok:true});}
  if(v.action==="content"){
   const x=v.content;if(!x||!kinds.includes(x.kind)||typeof x.slug!=="string"||!/^[a-z0-9-]{1,100}$/.test(x.slug)||typeof x.title!=="string"||!x.title.trim())return reply({ok:false},400);
-  if(x.kind==="article"&&["arayisin-yolculugu","pinhan","yazmak-ve-yayimlamak"].includes(x.slug)||x.kind==="collection"&&x.slug==="pinhan")return reply({ok:false,error:"Mevcut sabit içerik için farklı bir adres kullanın."},400);
+  if(x.kind==="article"&&["arayisin-yolculugu","pinhan","yazmak-ve-yayimlamak","sanat-ve-icsel-yolculuk"].includes(x.slug)||x.kind==="collection"&&x.slug==="pinhan")return reply({ok:false,error:"Mevcut sabit içerik için farklı bir adres kullanın."},400);
   const field=(k:string,n:number)=>typeof x[k]==="string"?x[k].trim().slice(0,n):"";
   const content:Content={kind:x.kind,slug:x.slug,title:field("title",150),summary:field("summary",700),body:field("body",10000),image:safeLink(x.image)||"",link:safeLink(x.link)||"",date:field("date",50),category:field("category",100),published:x.published===true};
   await sql`CREATE TABLE IF NOT EXISTS figen_content_v1 (kind text NOT NULL, slug text NOT NULL, published boolean NOT NULL DEFAULT false, data jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(kind,slug))`;

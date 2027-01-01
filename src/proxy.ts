@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import {isPersonalHost,personalOrigin,authorRoot,publisherOrigin} from "./app/yazarlar/figen-yavuz/authorSeo";
 
 // Public review deployment only. The existing private editor deployment and
 // production branch are deliberately unchanged. Deny administrative routes
@@ -24,6 +25,12 @@ export function proxy(request: NextRequest) {
 
   // No server-action or non-GET writes from this public review deployment.
   if (!read) return deny();
+  // Clean author routes are activated only when the domain is verified and configured.
+  if(personalOrigin&&isPersonalHost(request.headers.get("host")||"")){
+    if(path===authorRoot||path.startsWith(authorRoot+"/")){const u=new URL(request.nextUrl.pathname.slice(authorRoot.length)||"/",personalOrigin);u.search=request.nextUrl.search;return NextResponse.redirect(u,308);}
+    if(path==="/"||/^\\/(hakkinda|kitaplar|siirler|yazilar|galeri|by-fi-collection|iletisim|bulten|en|etkinlikler|basin)(\\/|$)/.test(path)){const u=request.nextUrl.clone();u.pathname=authorRoot+(path==="/"?"":request.nextUrl.pathname);return NextResponse.rewrite(u);}
+    if(!path.includes(".")){const u=new URL(request.nextUrl.pathname,publisherOrigin);u.search=request.nextUrl.search;return NextResponse.redirect(u,307);}
+  }
   return NextResponse.next();
 }
 

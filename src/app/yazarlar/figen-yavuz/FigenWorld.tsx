@@ -9,6 +9,8 @@ import SymbolCountdown from "./SymbolCountdown";
 import SymbolCoverTitle from "./SymbolCoverTitle";
 import NewsletterForm from "./NewsletterForm";
 import {formatDuration} from "./formatDuration";
+import {BiographyOverview, BookCatalog, ArtLinks, PoetryExcerpt} from "./AuthorEditorial";
+import {publishedBooks} from "./authorContent";
 
 type IconName = "book" | "reader" | "pen" | "compass" | "mail" | "user" | "arrow" | "chevron" | "headphones" | "gallery" | "link" | "menu" | "close" | "play";
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
@@ -37,7 +39,7 @@ const profile = "/figen-yavuz/portrait-profile.webp";
 const bookWorld = "/figen-yavuz/book-world.webp";
 const pinhan = "/figen-yavuz/pinhan-collection.webp";
 const symbol = "/figen-yavuz/symbol-collection-2027.webp";
-export default function FigenWorld({ author, initialEnglish = false }: { author: AuthorProfile; initialEnglish?: boolean }) {
+export default function FigenWorld({ author, initialEnglish = false, publisherHref="/" }: { author: AuthorProfile; initialEnglish?: boolean;publisherHref?:string }) {
   const en = initialEnglish;
   const [visibleSection, setVisibleSection] = useState("");
   const [navDocked,setNavDocked] = useState<{left:number;width:number}|null>(null);
@@ -151,7 +153,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
     { id:book?.readerUrl || "/oku", label:tr("Dijital kitap","E-books"), icon:"reader" },
     { id:"#calismalar", label:tr("Çalışmalar","Writing"), icon:"pen" },
     { id:contact, label:tr("İletişim","Contact"), icon:"mail" },
-    { id:"/", label:"22 Yayınevi", icon:"link" },
+    { id:publisherHref, label:"22 Yayınevi", icon:"link" },
   ] as const;
   const quickNav = [...nav.slice(0, -1), { id:"#hakkinda", label:tr("Hakkında","About"), icon:"user" as const }];
   const sectionNav = [
@@ -177,7 +179,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
     window.scrollTo({top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   }
   const cards = [
-    { href:"/", icon:"book", title:"22 Yayınevi", subtitle:tr("Yayınevini keşfet","Explore the publisher") },
+    { href:publisherHref, icon:"book", title:"22 Yayınevi", subtitle:tr("Yayınevini keşfet","Explore the publisher") },
     { href:"#galeri", icon:"pen", title:tr("Çizimler","Gallery"), subtitle:tr("Galeri ve görseller","Artwork and portraits") },
     { href:"#calismalar", icon:"compass", title:tr("Çalışmalar","Writing"), subtitle:tr("Yazılar ve seçkiler","Writing and excerpts") },
   ] as const;
@@ -187,13 +189,13 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
         <header className={styles.header}>
           <a href="#fy-top" className={styles.siteWordmark} aria-label="Figen Yavuz ana sayfa">figenyavuz.com</a>
           <nav className={styles.desktopNav} aria-label={tr("Ana menü","Main menu")}>
-            <a href="#hakkinda">{tr("Hakkında","About")}</a><a href="#kitaplar">{tr("Kitaplarım","Books")}</a><a href="#galeri">{tr("Galeri","Gallery")}</a><a href="#calismalar">{tr("Çalışmalar","Writing")}</a><a className={styles.collectionNav} href="#by-fi-collection">By Fi Collection</a><a href="/">{tr("22 Yayınevi","22 Publishing")}</a>
+            <a href="#hakkinda">{tr("Hakkında","About")}</a><a href="#kitaplar">{tr("Kitaplarım","Books")}</a><a href="#galeri">{tr("Galeri","Gallery")}</a><a href="#calismalar">{tr("Çalışmalar","Writing")}</a><a className={styles.collectionNav} href="#by-fi-collection">By Fi Collection</a><a href={publisherHref}>{tr("22 Yayınevi","22 Publishing")}</a>
           </nav>
           <div className={styles.headerActions}>
             <button className={styles.menuButton} aria-label={tr("Menü","Menu")} aria-expanded={menuOpen} aria-controls="fy-menu" onClick={()=>setMenuOpen(!menuOpen)}><Icon name={menuOpen ? "close" : "menu"} size={23}/></button>
             <div className={styles.language}><button aria-pressed={!en} onClick={()=>setLanguage(false)}>TR</button><span>|</span><button aria-pressed={en} onClick={()=>setLanguage(true)}>EN</button></div>
           </div>
-          {menuOpen && <nav id="fy-menu" className={styles.dropdown} aria-label={tr("Sayfalar","Pages")}>{nav.map(n=><a key={n.id+n.label} href={n.id} onClick={()=>setMenuOpen(false)}><Icon name={n.icon}/>{n.label}<Icon name="chevron" size={16}/></a>)}<a href="#hakkinda" onClick={()=>setMenuOpen(false)}><Icon name="user"/>{tr("Hakkında","About")}<Icon name="chevron" size={16}/></a><a className={styles.collectionNav} href="#by-fi-collection" onClick={()=>setMenuOpen(false)}><Icon name="compass"/>By Fi Collection<Icon name="chevron" size={16}/></a></nav>}
+          {menuOpen && <nav id="fy-menu" className={styles.dropdown} aria-label={tr("Sayfalar","Pages")}>{nav.map(n=><a key={n.id+n.label} href={n.id} onClick={()=>setMenuOpen(false)}><Icon name={n.icon}/>{n.label}<Icon name="chevron" size={16}/></a>)}<a href={root+"/hakkinda"} onClick={()=>setMenuOpen(false)}><Icon name="user"/>{tr("Hakkımda","About")}<Icon name="chevron" size={16}/></a><a href={root+"/siirler"} onClick={()=>setMenuOpen(false)}><Icon name="pen"/>{tr("Şiirlerim","Poetry")}<Icon name="chevron" size={16}/></a><a className={styles.collectionNav} href="#by-fi-collection" onClick={()=>setMenuOpen(false)}><Icon name="compass"/>By Fi Collection<Icon name="chevron" size={16}/></a></nav>}
         </header>
         <section className={styles.hero} aria-label={tr("Figen Yavuz","Figen Yavuz")}>
           <div className={styles.art}>
@@ -207,7 +209,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
             <span className={styles.role}>{tr("YAZAR · ŞAİR · YAYINCI","AUTHOR · POET · PUBLISHER")}</span>
             <h1>{author.name}</h1>
             <blockquote>“{tr(author.heroQuote,"Some journeys lead us back to ourselves.")}”</blockquote>
-            <p className={styles.credentials}>{tr("22 Yayınevi Kurucusu","Founder of 22 Publishing")} <span>|</span> {tr("Spiritüel Araştırmacı","Spiritual Researcher")}</p>
+            <p className={styles.credentials}>{tr("22 Yayınevi Kurucu Ortağı","Co-founder of 22 Publishing")} <span>|</span> {tr("Spiritüel Araştırmacı","Spiritual Researcher")}</p>
             <a className={`${styles.audioBar} ${styles.collectionBar}`} href={root+"/by-fi-collection/symbol"} aria-label={tr("By Fi Collection – SYMBOL koleksiyonunu keşfet","By Fi Collection – Explore the SYMBOL collection")}>
               <span className={styles.mediaCover}><img src={symbol} alt="" width={56} height={56}/></span>
               <span className={styles.audioCopy}><small>{tr("Koleksiyonu Keşfet","Explore the collection")}</small><strong>By Fi Collection</strong></span>
@@ -222,7 +224,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
               <div className={styles.bookCardText}><h2>{tr("Kitaplarım","My books")}</h2><p>{tr("Eserler ve edebiyat yolculuğu.","Books and literary journey.")}</p><span className={styles.circle}><Icon name="arrow"/></span></div>
             </a>
             <div className={styles.miniCards}>
-              {cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}><span className={`${styles.miniIcon} ${c.href === "/" ? styles.publisherIcon : ""}`}>{c.href === "/" ? <img src="/22_yayinevi_logo_1.png" alt="" loading="lazy"/> : <Icon name={c.icon} size={21}/>}</span><span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={15}/></a>)}
+              {cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}><span className={`${styles.miniIcon} ${c.href === publisherHref ? styles.publisherIcon : ""}`}>{c.href === publisherHref ? <img src="/22_yayinevi_logo_1.png" alt="" loading="lazy"/> : <Icon name={c.icon} size={21}/>}</span><span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={15}/></a>)}
             </div>
           </div>
           {book && <div className={styles.mediaBars} aria-label={tr("Dijital kitap erişimi","Digital book access")}>
@@ -259,7 +261,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
           </div>
           <div className={styles.pinhanActions}>
             <a className={`${styles.pinhanContact} ${styles.signatureGold}`} href={root+"/by-fi-collection/symbol"}><span className={styles.pinhanContactIcon}><Icon name="compass" size={22}/></span><span><strong>{tr("Koleksiyonu keşfet","Explore the collection")}</strong><small>By Fi Collection · SYMBOL</small></span><span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span></a>
-            <a className={`${styles.pinhanContact} ${styles.signatureGreen}`} href={root+"/by-fi-collection/symbol"}>
+            <a className={`${styles.pinhanContact} ${styles.signatureGreen}`} href={contact+(en?"&":"?")+"konu=symbol"}>
               <span className={styles.pinhanContactIcon}><Icon name="mail" size={22}/></span>
               <span><strong>{tr("Koleksiyon hakkında bilgi al","Enquire about the collection")}</strong><small>By Fi Collection · SYMBOL</small></span>
               <span className={styles.pinhanContactArrow}><Icon name="arrow" size={20}/></span>
@@ -290,22 +292,8 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
               <a className={styles.detailTextLink} href={root+"/kitaplar/"+b.slug}>{tr("Kitap detayını incele","Explore the book (Turkish)")} <Icon name="arrow" size={17}/></a>
             </div>
           </article>)}
-          {author.books.some(b=>b.slug!==book?.slug) && <div className={styles.otherBooks}><h3>{tr("Diğer eserler","Other books")}</h3><div className={styles.bookShelf}>{author.books.filter(b=>b.slug!==book?.slug).map(b=><a key={b.slug} href={root+"/kitaplar/"+b.slug}><span className={styles.shelfCover}>{b.cover?<img src={b.cover} alt={b.title} loading="lazy"/>:<strong>{b.title}</strong>}</span><strong>{b.title}</strong><span>{tr("Eseri keşfet","Explore book")} <Icon name="arrow" size={15}/></span></a>)}</div></div>}
-          <div className={styles.otherBooks}>
-            <h3>{tr("Yayımlanmış kitaplarım","Published books")}</h3>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:12}}>
-              {[
-                ["Suskunluğun Parçası","1998",tr("Şiir","Poetry"),""],
-                ["Figan Ay'ın 22'siydi",tr("Aralık 2016","December 2016"),tr("Şiir ve deneme","Poetry and essays"),"İkav Yayınları"],
-                ["Bir Şifacının Kalp İzi","2021",tr("Kişisel gelişim ve spiritüel denemeler","Personal development and spiritual essays"),"Kamer Yayınları"],
-                ["Bir Şifacının Parmak İzi","2022",tr("Kişisel gelişim ve ruhçuluk üzerine denemeler","Essays on personal development and spiritualism"),"Kamer Yayınları"]
-              ].map(([title,year,genre,publisher])=><article key={title} className={styles.aboutCopy} style={{padding:16,border:"1px solid rgba(128,128,128,.2)",borderRadius:12}}><span className={styles.bookEdition}>{year}</span><h4>{title}</h4><p>{genre}</p>{publisher&&<small>{publisher}</small>}</article>)}
-            </div>
-            <h3 style={{marginTop:24}}>{tr("Hazırlanmakta olan eserler","Works in progress")}</h3>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:12}}>
-              {["Arayışın Yolculuğu","Bir Şifacının Yolu","Bir Şifacının Işığı","Bir Şifacının Aşkı","Bir Şifacının Arayışı"].map(title=><article key={title} className={styles.aboutCopy} style={{padding:16,border:"1px solid rgba(128,128,128,.2)",borderRadius:12}}><span className={styles.bookEdition}>{tr("Hazırlık aşamasında","In preparation")}</span><h4>{title}</h4></article>)}
-            </div>
-          </div>
+          {author.books.some(b=>b.slug!==book?.slug&&!publishedBooks.some(p=>p.slug===b.slug)) && <div className={styles.otherBooks}><h3>{tr("Diğer eserler","Other books")}</h3><div className={styles.bookShelf}>{author.books.filter(b=>b.slug!==book?.slug&&!publishedBooks.some(p=>p.slug===b.slug)).map(b=><a key={b.slug} href={root+"/kitaplar/"+b.slug}><span className={styles.shelfCover}>{b.cover?<img src={b.cover} alt={b.title} loading="lazy"/>:<strong>{b.title}</strong>}</span><strong>{b.title}</strong><span>{tr("Eseri keşfet","Explore book")} <Icon name="arrow" size={15}/></span></a>)}</div></div>}
+          <BookCatalog books={author.books} english={en}/>
           <div className={moreStyles.homeMore}><a href={root+"/kitaplar"}>{tr("Tüm kitaplarım","All books")} <Icon name="arrow" size={17}/></a></div>
         </section>
         <section className={styles.aboutSection} id="hakkinda">
@@ -314,41 +302,16 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
           <div className={styles.aboutPhoto}><img src={profile} alt={tr("Figen Yavuz, suluboya profil portresi","Figen Yavuz, watercolor profile portrait")} loading="lazy" width={831} height={1248}/></div>
           <div className={styles.aboutCopy}><span className={styles.role}>{tr("YAZAR · ŞAİR · YAYINCI","AUTHOR · POET · PUBLISHER")}</span><h2>{author.name}</h2><p>{tr("Figen Yavuz; insanı, hayatı, vicdanı ve hakikati sorgulayan; felsefi düşünceyi, tasavvufi derinliği ve psikolojik gözlemi edebî bir anlatımla buluşturan bir yazar ve şairdir.","Figen Yavuz is an author and poet who explores humanity, life, conscience and truth, bringing philosophical thought, Sufi depth and psychological observation together in literary expression.")}</p><div className={styles.authorPaths}>
             <a href="#kitaplar"><Icon name="book"/><span><strong>{tr("Yazar ve şair","Author and poet")}</strong><small>{tr("Eserler ve seçkiler","Books and selected works")}</small></span><Icon name="chevron" size={16}/></a>
-            <a href="/"><Icon name="book"/><span><strong>22 Yayınevi</strong><small>{tr("Kurucu ortak · yayıncılık","Co-founder · publishing")}</small></span><Icon name="chevron" size={16}/></a>
+            <a href={publisherHref}><Icon name="book"/><span><strong>22 Yayınevi</strong><small>{tr("Kurucu ortak · yayıncılık","Co-founder · publishing")}</small></span><Icon name="chevron" size={16}/></a>
             <a href="#by-fi-collection"><Icon name="compass"/><span><strong>By Fi Collection</strong><small>{tr("Semboller ve sanat","Symbols and art")}</small></span><Icon name="chevron" size={16}/></a>
           </div><a href={contact} className={`${styles.signaturePill} ${styles.signatureGreen}`}><Icon name="mail"/>{tr("İletişime geçin","Get in touch")}</a></div>
           </div>
-          <div style={{maxWidth:1000,margin:"32px auto 0",padding:"clamp(20px,4vw,48px)",border:"1px solid #c9bea4",borderRadius:18,background:"linear-gradient(145deg,#faf7ef,#eee9dc)",color:"#244839"}}>
-            <div style={{textAlign:"center",marginBottom:24}}><small style={{letterSpacing:3,color:"#92754c"}}>1993 — 2022</small><h2 style={{margin:"10px 0"}}>{tr("Bir Yazarlık Yolculuğu","A literary journey")}</h2><p style={{maxWidth:650,margin:"auto",lineHeight:1.8}}>{tr("Yazın yolculuğum 1993 yılında, henüz on beş yaşındayken başladı. İlk olarak küçük denemeler kaleme aldım; zamanla şiire yöneldim.","My literary journey began in 1993, when I was fifteen. I began with short essays and gradually turned to poetry.")}</p></div>
-            <div style={{display:"grid",gap:0,maxWidth:640,margin:"24px auto"}}>
-              {[[ "1993",tr("Yazıyla ilk buluşma","First steps in writing")],["1998","Suskunluğun Parçası"],["2016","Figan Ay'ın 22'siydi"],["2021","Bir Şifacının Kalp İzi"],["2022","Bir Şifacının Parmak İzi"]].map(([year,title])=><div key={year} style={{display:"grid",gridTemplateColumns:"76px 1fr",alignItems:"center",minHeight:60}}><strong style={{fontFamily:"Georgia,serif",fontSize:25,color:"#92754c"}}>{year}</strong><div style={{borderInlineStart:"1px solid #b6a47e",padding:"16px 20px",fontWeight:500}}>{title}</div></div>)}
-            </div>
-            <blockquote style={{margin:"24px auto",padding:"24px",background:"#e7e2d3",borderRadius:12,textAlign:"center",fontFamily:"Georgia,serif",fontSize:"clamp(18px,2vw,24px)",lineHeight:1.6}}>{tr("Edebiyatımda kelimeler yalnızca anlatmak için değil; düşündürmek, hissettirmek ve insanın içinde iz bırakmak için vardır.","In my literature, words exist not merely to tell, but to provoke thought, evoke feeling and leave a mark within a person.")}<footer style={{fontSize:14,marginTop:12,color:"#92754c"}}>Figen Yavuz</footer></blockquote>
-            <h2 style={{textAlign:"center",margin:"30px 0 20px"}}>{tr("Eğitim ve Yetkinlikler","Education and skills")}</h2>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,240px),1fr))",gap:12}}>
-            {[
-              [tr("Akademik eğitim","Academic education"),tr("İşletme, Çevre Düzenleme ve Kontrol, devam eden Sosyoloji eğitimi.","Business administration, environmental planning and control, ongoing sociology studies.")],
-              [tr("Ruhsal araştırmalar","Spiritual studies"),tr("Ergün Arıkdal Ruhsal Araştırmalar ve dört yıllık ruhçuluk eğitimi.","Four years of spiritualist studies.")],
-              [tr("Mesleki eğitimler","Professional training"),tr("Üç yıldız dalıcılık, Pilates eğitmenliği ve görsel dizayn.","Three-star diving, Pilates instruction and visual design.")],
-              [tr("Spiritüel çalışmalar","Spiritual studies"),tr("Reiki, bioenerji, sembolizm ve metafizik üzerine kişisel araştırmalar.","Personal studies in Reiki, bioenergy, symbolism and metaphysics.")],
-              [tr("Sanatsal yetkinlikler","Artistic skills"),tr("Resim, mandala ve sembol sanatı.","Painting, mandala and symbol art.")]
-            ].map(([title,description])=><article key={title} style={{padding:20,border:"1px solid #c9bea4",borderRadius:12,background:"#faf7ef"}}><Icon name="compass" size={24}/><h3 style={{margin:"10px 0",fontSize:18}}>{title}</h3><p style={{lineHeight:1.6,margin:0}}>{description}</p></article>)}
-            </div>
-            <div style={{marginTop:24,padding:24,borderRadius:12,background:"#244839",color:"#f5efe1",textAlign:"center"}}><h3 style={{fontFamily:"Georgia,serif",fontSize:28,margin:0}}>22 Yayınevi</h3><p>{tr("Kurucu ortak · Yayıncı","Co-founder · Publisher")}</p><a href="/" style={{color:"#e7d5ae",display:"inline-flex",gap:8,alignItems:"center"}}>{tr("Yayınevini keşfedin","Explore the publisher")} <Icon name="arrow" size={17}/></a></div>
-          </div><div className={moreStyles.homeMore}><a href={root+"/hakkinda"}>{tr("Yazarı daha yakından tanıyın","About the author (Turkish)")} <Icon name="arrow" size={17}/></a></div>
+          <BiographyOverview english={en}/>
         </section>
         <section className={styles.gallerySection} id="galeri">
           <div className={styles.sectionHeading}><h2>{tr("Sanatsal Çalışmalarım","My artistic works")}</h2></div>
           <p>{tr("Benim için sanat, içsel yolculuğumun sessiz dili ve kelimelerin yetmediği yerde konuşan bir alandır.","For me, art is the silent language of my inner journey, speaking where words are insufficient.")}</p>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:12,marginBottom:24}}>
-            {[
-              [tr("Resimlerim","Paintings"),tr("Tuval çalışmaları ve farklı tekniklerle üretilen özgün resimler.","Original paintings on canvas and in other media.")],
-              [tr("Mandala Çalışmalarım","Mandala art"),tr("El çizimi mandalalar, geometrik desenler ve renkli tasarımlar.","Hand-drawn mandalas, geometric patterns and colourful designs.")],
-              [tr("Sembolik Çalışmalarım","Symbolic art"),tr("Özgün semboller ve semboller aracılığıyla anlam arayışı.","Original symbols and the search for meaning through symbolism.")],
-              [tr("Diğer Yaratıcı Projelerim","Other creative projects"),tr("Edebiyat ve görsel sanatla kesişen yaratıcı fikirler.","Creative ideas at the intersection of literature and visual art.")]
-            ].map(([title,description])=><article key={title} className={styles.aboutCopy} style={{padding:16,border:"1px solid rgba(128,128,128,.2)",borderRadius:12}}><h3>{title}</h3><p>{description}</p></article>)}
-          </div>
-          <div className={styles.aboutCopy} style={{marginBottom:24}}><h3>By Fi Collection</h3><p>{tr("Sembol sanatından doğan, kendi kimliğiyle sunulan özel koleksiyon.","A dedicated collection rooted in symbolic art, presented with its own identity.")}</p><a className={styles.detailTextLink} href="#by-fi-collection">{tr("Koleksiyonu keşfet","Explore the collection")} <Icon name="arrow" size={17}/></a></div>
+          <ArtLinks english={en}/>
           <div className={styles.sectionHeading}><h2>{tr("Çizimler ve Portreler","Artwork and portraits")}</h2></div>
           <div className={styles.galleryTabs} aria-label={tr("Galeri kategorileri","Gallery categories")}>
             {([{key:"all",label:tr("Tümü","All")},{key:"portraits",label:tr("Portreler","Portraits")},{key:"symbols",label:tr("Koleksiyon","Collection")},{key:"literature",label:tr("Kitaplar ve edebiyat","Books & literature")}] as const).map(filter=><button key={filter.key} type="button" aria-pressed={galleryFilter===filter.key} onClick={()=>setGalleryFilter(filter.key)}>{filter.label}</button>)}
@@ -358,13 +321,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
         </section>
         <section className={styles.signatureWriting} id="calismalar">
           <div className={styles.sectionHeading}><h2>{tr("Şiirlerim","My poetry")}</h2></div>
-          <article className={styles.aboutCopy} id="siirlerim" style={{padding:20,border:"1px solid rgba(128,128,128,.2)",borderRadius:12,marginBottom:24}}>
-            <p>{tr("İlk dönem şiirlerimde yalnızlık, özlem, sevda, aşk, insan ilişkileri ve hayata dair sorgulamalar ön plandaydı.","My early poems explored loneliness, longing, love, human relationships and questions about life.")}</p>
-            <h3>{tr("19 yaşımda kaleme aldığım bir şiirden","From a poem I wrote at nineteen")}</h3>
-            <blockquote lang="tr" style={{margin:"16px 0",paddingInlineStart:16,borderInlineStart:"2px solid currentColor",fontStyle:"italic"}}>Sevdam, sevdam öyle bir sevda oldu ki sana taştan bile çiçek olup açtı. Sabır taşım, omuzlarım çatır çatır kırıldı ama yılmadı. Düşüp yerlere yüzüme gözüme sürdüm çakılları yine de vazgeçmedim bırakmadım sevdanı.</blockquote>
-            <p><small>Figen Yavuz</small></p>
-            <a className={styles.detailTextLink} href="#kitaplar">{tr("Şiir kitaplarımı keşfedin","Explore my poetry books")} <Icon name="arrow" size={17}/></a>
-          </article>
+          <PoetryExcerpt compact english={en}/>
           <div className={styles.sectionHeading}><h2>{tr("Yazarın Defteri","The author’s journal")}</h2></div>
           <p>{tr("Edebî ve düşünsel yazılar, denemeler ve kitaplardan seçkiler. İnsan, hayat, vicdan ve hakikat üzerine bir düşünce alanı.","Literary reflections, essays and excerpts from books. A space for exploring humanity, life, conscience and truth.")}</p>
           <div className={styles.writingGrid}>
@@ -377,7 +334,7 @@ export default function FigenWorld({ author, initialEnglish = false }: { author:
           <section className={styles.writingNewsletter} id="bulten" aria-labelledby="fy-news-title"><div><Icon name="mail" size={25}/><h3 id="fy-news-title">{tr("Figen Yavuz’dan Mektuplar","Letters from Figen Yavuz")}</h3><p>{tr("Yeni yazılar, kitaplar ve sanata dair duyurular e-posta kutunuzda.","New writing, books and art announcements in your inbox.")}</p></div><NewsletterForm compact english={en}/></section>
         </section>
       </div>
-      <AuthorFooter home english={en} reader={book?.readerUrl} audio={book?.audioUrl}/>
+      <AuthorFooter home english={en} publisherHref={publisherHref} reader={book?.readerUrl} audio={book?.audioUrl}/>
       <dialog ref={productDialog} className={styles.pinhanProductDialog} aria-labelledby="pinhan-product-title" onCancel={e=>{e.preventDefault();setPieceKey(null)}} onClick={e=>{if(e.target===e.currentTarget)setPieceKey(null)}}>
         {selectedPiece && <div className={styles.pinhanProductCard}>
           <button type="button" autoFocus className={styles.pinhanProductClose} aria-label={tr("Kapat","Close")} onClick={()=>setPieceKey(null)}><Icon name="close" size={22}/></button>

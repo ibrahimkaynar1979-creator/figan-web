@@ -1,0 +1,33 @@
+import {authorIntro,authorQuote,biographyChapters,education,timeline,poemExcerpt,publisherIntro,publisherServices,forthcomingBooks,artCategories,publishedBooks} from "./authorContent";
+import type {Content} from "./worldData";
+import type {AuthorBook} from "../../_data/authors";
+import styles from "./authorEditorial.module.css";
+const root="/yazarlar/figen-yavuz";
+export function Timeline({english=false}:{english?:boolean}){
+ return <section className={styles.section} aria-label={english?"Literary journey":"Yazarlık yolculuğu"}><h2>{english?"A literary journey":"Bir Yazarlık Yolculuğu"}</h2><ol className={styles.timeline}>{timeline.map(item=><li key={item.year}><time>{item.year}</time><div><h3>{item.title==="Yazıyla ilk buluşma"&&english?item.en:item.title}</h3><p>{english?item.en:item.description}</p></div></li>)}</ol></section>;
+}
+export function Quote({english=false}:{english?:boolean}){return <figure className={styles.quote}><blockquote>{english?"In my literature, words exist not merely to tell, but to provoke thought, evoke feeling and leave a mark within a person.":authorQuote}</blockquote><figcaption>Figen Yavuz</figcaption></figure>}
+export function Education({compact=false,english=false}:{compact?:boolean;english?:boolean}){
+ return <section id="egitim" className={styles.section}><h2>{english?"Education and artistic practice":"Eğitim ve Yetkinlikler"}</h2><div className={styles.education}>{education.map((item,i)=><article key={item.title}><h3>{english?item.en:item.title}</h3>{compact?<p>{english?item.shortEn:item.short}</p>:<ul>{item.items.map(text=><li key={text}>{text}</li>)}</ul>}</article>)}</div>{!compact&&<p className={styles.note}>Spiritüel ve enerji çalışmaları, Figen Yavuz’un kişisel eğitimleri ve araştırma alanlarıdır; tıbbi bir tedavi iddiası taşımaz.</p>}</section>;
+}
+export function BiographyOverview({english=false}:{english?:boolean}){
+ return <div className={styles.overview}><Timeline english={english}/><Quote english={english}/><Education compact english={english}/><a className={styles.textButton} href={root+"/hakkinda"}>{english?"Read the complete biography (Turkish)":"Biyografinin tamamını okuyun"} <span aria-hidden="true">→</span></a></div>
+}
+export function BiographyBody({managed,publisherHref="/"}:{managed?:Content;publisherHref?:string}){
+ return <div className={styles.biography}>
+ <section className={styles.intro}><h2>Yazar ve şair kimliğim</h2>{authorIntro.slice(1).map(p=><p key={p}>{p}</p>)}</section>
+ <nav className={styles.chapterNav} aria-label="Biyografi içindekiler">{[...biographyChapters.map(c=>({id:c.id,title:c.title})),{id:"egitim",title:"Eğitim ve yetkinlikler"},{id:"yayincilik",title:"22 Yayınevi"}].map(c=><a key={c.id} href={"#"+c.id}>{c.title}</a>)}</nav>
+ <Timeline/>
+ {biographyChapters.map((chapter,i)=><section key={chapter.id} id={chapter.id} className={styles.chapter}><h2>{chapter.title}</h2>{chapter.paragraphs.map((p,j)=><p key={j}>{p}</p>)}{i===1&&<div className={styles.inlineLink}><a className={styles.textButton} href={root+"/siirler"}>İlk dönem şiirlerimden bir seçki <span aria-hidden="true">→</span></a></div>}</section>)}
+ <Quote/><Education/>
+ <section id="yayincilik" className={styles.publisher}><div><span>Kurucu ortak · Yayıncı</span><h2>22 Yayınevi</h2><p>{publisherIntro}</p><ul>{publisherServices.map(service=><li key={service}>{service}</li>)}</ul><p>Temel çalışma alanımız, yazarların eserlerini yayıma hazırlamak, farklı yayın formatlarında okuyucularla buluşturmak ve yazarlık yolculuklarını desteklemektir.</p><a href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div></section>
+ {managed?.body&&<section className={styles.chapter}><h2>{managed.title}</h2>{managed.body.split(/\n\s*\n/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}</section>}
+ <div className={styles.linkRow}><a className={styles.textButton} href={root+"/kitaplar"}>Kitaplarım →</a><a className={styles.textButton} href={root+"/galeri"}>Sanatsal çalışmalarım →</a><a className={styles.textButton} href={root+"/yazilar"}>Yazarın Defteri →</a></div>
+ </div>;
+}
+export function BookCatalog({books,english=false}:{books:AuthorBook[];english?:boolean}){
+ const historical=books.filter(b=>!b.featured&&publishedBooks.some(p=>p.slug===b.slug));
+ return <div className={styles.catalog}><section className={styles.section}><h2>{english?"Published books":"Yayımlanmış kitaplarım"}</h2><div className={styles.bookList}>{historical.map(b=><a href={root+"/kitaplar/"+b.slug} key={b.slug} className={styles.bookRow}><time>{b.year}</time><div><h3>{b.title}</h3><p>{[english?publishedBooks.find(p=>p.slug===b.slug)?.genreEn||b.genre:b.genre,b.publisher].filter(Boolean).join(" · ")}</p></div><span aria-hidden="true">→</span></a>)}</div></section><section className={styles.section}><h2>{english?"Works in progress":"Hazırlanmakta olan eserler"}</h2><div className={styles.upcoming}>{forthcomingBooks.map(title=><article key={title}><h3>{title}</h3><p>{title===forthcomingBooks[0]?(english?"Print edition in preparation":"Basılı yayın hazırlığında"):(english?"In preparation":"Hazırlık aşamasında")}</p></article>)}</div></section></div>
+}
+export function ArtLinks({english=false}:{english?:boolean}){return <div className={styles.artLinks}>{artCategories.map(c=><a key={c.slug} href={root+"/galeri/"+c.slug}><div><h3>{english?c.en:c.title}</h3><p>{english?c.summaryEn:c.summary}</p></div><span aria-hidden="true">→</span></a>)}</div>}
+export function PoetryExcerpt({compact=false,english=false}:{compact?:boolean;english?:boolean}){return <article className={styles.poetry}><h2>{english?"From a poem I wrote at nineteen":"19 yaşımda kaleme aldığım bir şiirden"}</h2>{!compact&&<p>Aşağıdaki şiir, 19 yaşında kaleme aldığım şiirlerden biridir. Bugünkü edebî bakışımla değerlendirdiğimde toyca bulduğum bu şiiri, yazarlık yolculuğumun o dönemini yansıtması açısından özellikle korumak istiyorum.</p>}<figure className={styles.quote} lang="tr"><blockquote>{poemExcerpt}</blockquote><figcaption>Figen Yavuz</figcaption></figure><div className={styles.linkRow}><a className={styles.textButton} href={root+(compact?"/siirler":"/kitaplar/suskunlugun-parcasi")}>{compact?(english?"Selected poetry":"Seçili şiirler"):"Suskunluğun Parçası"} →</a>{!compact&&<a className={styles.textButton} href={root+"/kitaplar/figan-ayin-22siydi"}>Figan Ay'ın 22'siydi →</a>}</div></article>}

@@ -3,7 +3,7 @@ import {useState,type FormEvent} from "react";
 import styles from "../editorial.module.css";
 export default function ContactForm({english,initialTopic,part}:{english:boolean;initialTopic:string;part:string}){
   const t=(tr:string,en:string)=>english?en:tr;
-  const topics=[["genel",t("Okur mesajı","Reader message")],["pinhan","By Fi Collection · PİNHAN"],["basili",t("Basılı kitap","Printed book")],["basin",t("Röportaj ve basın","Interview and press")],["etkinlik",t("Etkinlik ve imza günü","Events and signings")],["yayincilik",t("Yayıncılık","Publishing")],["abonelik",t("Bülten aboneliği","Newsletter subscription")]];
+  const topics=[["genel",t("Okur mesajı","Reader message")],["pinhan","By Fi Collection · PİNHAN"],["symbol","By Fi Collection · SYMBOL"],["basili",t("Basılı kitap","Printed book")],["basin",t("Röportaj ve basın","Interview and press")],["etkinlik",t("Etkinlik ve imza günü","Events and signings")],["yayincilik",t("Yayıncılık","Publishing")],["abonelik",t("Bülten aboneliği","Newsletter subscription")]];
   const [topic,setTopic]=useState(topics.some(i=>i[0]===initialTopic)?initialTopic:"genel");
   const [status,setStatus]=useState("");
   const [busy,setBusy]=useState(false);
@@ -22,7 +22,7 @@ export default function ContactForm({english,initialTopic,part}:{english:boolean
     {part&&<p className={styles.status}>{part}</p>}
     <label>{t("Adınız","Your name")}<input name="name" required maxLength={100} autoComplete="name"/></label>
     <label>{t("E-posta adresiniz","Email address")}<input name="email" type="email" required maxLength={254} autoComplete="email"/></label>
-    <label>{t("Mesajınız","Your message")}<textarea name="message" maxLength={1600} required defaultValue={topic==="pinhan"?(t("Merhaba, PİNHAN koleksiyonu hakkında bilgi almak istiyorum.","Hello, I would like information about PİNHAN.")+(part?" "+part:"")):""}/></label>
+    <label>{t("Mesajınız","Your message")}<textarea name="message" maxLength={1600} required defaultValue={topic==="pinhan"?(t("Merhaba, PİNHAN koleksiyonu hakkında bilgi almak istiyorum.","Hello, I would like information about PİNHAN.")+(part?" "+part:"")):topic==="symbol"?t("Merhaba, SYMBOL koleksiyonu hakkında bilgi almak istiyorum.","Hello, I would like information about SYMBOL."):""}/></label>
     <div hidden><label>Web sitesi<input name="website" tabIndex={-1}/></label></div><label><span><input type="checkbox" name="consent" required style={{width:18,minHeight:18,marginRight:8}}/>{t("Mesajıma yanıt verilmesi için bilgilerimin işlenmesini onaylıyorum.","I consent to the processing of my information to respond to my message.")}</span></label><small>{t("Mesajınız yönetim iletişim kutusuna kaydedilir.","Your message is saved to the contact inbox.")} <a href="/gizlilik">{t("Gizlilik","Privacy")}</a></small>
     <button className={styles.pill} type="submit" disabled={busy}>{busy?t("Kaydediliyor…","Saving…"):t("Mesajı gönder","Send message")} →</button>
     {status&&<p role="status" className={styles.status}>{status}</p>}

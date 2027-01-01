@@ -148,3 +148,10 @@
 .articleTools nav>a{display:flex;flex-direction:column;gap:5px;padding:13px;border:1px solid #c9b995;border-radius:12px;background:#fffaf0;color:#204633;text-decoration:none}
 .articleTools nav small{font-size:12px;color:#6c5b38}
 .articleTools nav strong{font:600 24px/1.2 var(--serif)}
+
+/* Shared author masthead, matching the homepage wordmark. */
+.shell .header .brand{flex:none;white-space:nowrap;font:600 clamp(23px,2.4vw,31px)/1 var(--serif);color:#244736!important;letter-spacing:-.035em}
+.shell .header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.3vw,18px)}
+.shell .header nav a{white-space:nowrap;display:flex;align-items:center;min-height:44px}
+@media(max-width:900px){.shell .header{height:auto;min-height:70px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px 16px}.shell .header .brand{grid-column:1;grid-row:1}.shell .langLinks{grid-column:2;grid-row:1}.shell .header nav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;justify-content:stretch;margin:0;width:100%;border-top:1px solid #c9b99555}.shell .header nav a{justify-content:center;white-space:normal;text-align:center;font-size:12px;min-height:42px}}
+@media(max-width:360px){.shell .header nav{grid-template-columns:repeat(3,minmax(0,1fr))}.shell .header .brand{font-size:23px}}

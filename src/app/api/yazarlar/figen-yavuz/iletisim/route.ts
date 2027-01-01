@@ -8,7 +8,7 @@ export async function POST(req:Request){
  let v:Record<string,unknown>;try{const raw=await req.text();if(raw.length>10000)return reply({ok:false},400);v=JSON.parse(raw);if(!v||typeof v!=="object")return reply({ok:false},400)}catch{return reply({ok:false},400)}
  const field=(k:string,n:number)=>typeof v[k]==="string"?(v[k] as string).trim().slice(0,n):"";
  const name=field("name",100),email=field("email",254).toLowerCase(),topic=field("topic",40),part=field("part",120),message=field("message",1600);
- if(v.website||v.consent!==true||!name||!message||!/^\S+@\S+\.\S+$/.test(email)||!["genel","pinhan","basili","basin","etkinlik","yayincilik","abonelik"].includes(topic))return reply({ok:false},400);
+ if(v.website||v.consent!==true||!name||!message||!/^\S+@\S+\.\S+$/.test(email)||!["genel","pinhan","symbol","basili","basin","etkinlik","yayincilik","abonelik"].includes(topic))return reply({ok:false},400);
  const url=process.env.DATABASE_URL;if(!url)return reply({ok:false},503);
  try{const sql=neon(url);await sql`CREATE TABLE IF NOT EXISTS figen_contact_v1 (id bigserial PRIMARY KEY, name text NOT NULL, email text NOT NULL, topic text NOT NULL, part text NOT NULL, message text NOT NULL, received_at timestamptz NOT NULL DEFAULT now())`;
  await sql`CREATE TABLE IF NOT EXISTS figen_contact_rate_v1 (bucket text PRIMARY KEY, requests integer NOT NULL, expires_at timestamptz NOT NULL)`;

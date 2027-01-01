@@ -98,3 +98,8 @@
 .pinhanTitle{font:500 clamp(58px,7vw,82px)/1.04 var(--serif);color:#193d2c;letter-spacing:.035em;margin:13px 0}
 .bookGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 @media(max-width:740px){.bookGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bookGrid .cardCopy{padding:12px}.bookGrid .cardCopy h2{font-size:23px}.bookGrid .cardCopy p{font-size:12px}.bookGrid .cover{aspect-ratio:4/5}}
+
+/* Uniform format band heights; reserve content room instead of clipping at narrow widths. */
+@media(max-width:899px){.feature .formats .format{box-sizing:border-box;min-height:66px;padding:8px 10px;gap:9px;border-radius:12px}.feature .formats .format strong{font:700 16px/1.26 var(--sans)}.feature .formats .format small{font:450 11px/1.35 var(--sans)}.feature .formats .format>span:last-child{width:33px;height:33px;flex:none;display:grid;place-items:center}.feature .formats{gap:9px}}
+.galleryDescription{font-size:13px;line-height:1.5;margin:8px 16px;color:#31503f;white-space:pre-line}
+.feature .cover .placeholder small{display:block;font:650 12px/1.4 var(--sans);color:#e9d5a6;letter-spacing:.04em}.feature .cover .placeholder p{color:#e9d5a6;font:600 43px/1 var(--serif)}
