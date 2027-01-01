@@ -150,3 +150,63 @@
  .premium .education article{padding:18px 15px}.premium .publisher{background-position:center,right center}.premium>.linkRow{padding:4px 0}
 }
 @media(max-width:370px){.premium .timeline li time{font-size:32px}.premium .timeline li h3{font-size:19px}.premium .timeline li{padding:11px 9px}.premium .biographyBooks .bookRow h3{font-size:20px}.premium .biographyBooks .bookRow time{font-size:23px}.premium .chapter{padding-inline:16px}}
+
+/* Art-book edition. Chapter backgrounds are independent, newly commissioned
+   decorative watercolor studies, not illustrations attributed to the author. */
+.premium{--water-foca:url("/figen-yavuz/editorial-foca.webp");--water-literature:url("/figen-yavuz/editorial-literature.webp");--water-symbols:url("/figen-yavuz/editorial-symbols.webp");--water-izmir:url("/figen-yavuz/editorial-izmir.webp");--fy-rule:#c6b48c;gap:clamp(28px,4.1vw,54px)}
+.premium .intro,.premium .chapter,.premium [id="zaman-cizelgesi"],.premium .biographyBooks,.premium [id="egitim"],.premium .quote{border:0;border-radius:7px 7px 24px 7px;box-shadow:none;background-color:#faf5e9b9;border-top:1px solid #c5b08682;border-bottom:1px solid #c5b08670}
+.premium .intro{background-image:linear-gradient(90deg,#fffaf02e 0%,#fffaf095 28%,#fffaf0eb 52%,#fffaf0f2 100%),var(--water-foca);background-size:100% 100%,min(800px,100%) auto;background-position:center,left 56%}
+.premium [id="zaman-cizelgesi"]{background-image:linear-gradient(115deg,#fff9ed9e,#fff9eddf 42%,#fff9edf0 100%),var(--water-literature);background-size:100% 100%,min(850px,100%) auto;background-position:center,left bottom;padding:clamp(26px,4.8vw,54px)}
+.premium .timeline{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 0;border:none;padding:5px 0 0}
+.premium .timeline li,.premium .timeline li:last-child{display:flex;position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:0;gap:7px;border:0;border-top:1px solid #b89b62;border-radius:0;box-shadow:none;padding:19px 18px 11px;background:none}
+.premium .timeline li::before{content:"";position:absolute;top:-5px;left:19px;height:9px;width:9px;border-radius:50%;background:#b3975e;border:2px solid #fdf5e0;box-shadow:0 0 0 1px #a98a4f}
+.premium .timeline li time{font-size:clamp(36px,4vw,48px);line-height:1.03;color:#98723d;letter-spacing:-.04em}
+.premium .timeline li h3{font-size:clamp(21px,2.5vw,28px);margin:0 0 6px}
+.premium .timeline li p{font-size:13.5px;line-height:1.6}
+.premium .chapter{--chapter-art:var(--water-literature);background-image:linear-gradient(90deg,#fff9ec38,#fff9ec79 25%,#fffaf0e5 42%,#fffaf0ef 88%,#fffaf0d9),var(--chapter-art);background-size:100% 100%,min(800px,100%) auto;background-position:center,left top;gap:clamp(24px,4.5vw,62px);padding:clamp(26px,4.5vw,54px)}
+.premium .chapter[data-chapter="yazarlik"]{--chapter-art:var(--water-foca)}
+.premium .chapter[data-chapter="ilk-kitap"]{--chapter-art:var(--water-literature);box-shadow:none}
+.premium .chapter[data-chapter="yolculuk"]{--chapter-art:var(--water-izmir)}
+.premium .chapter[data-chapter="sanat"]{--chapter-art:var(--water-symbols)}
+.premium .chapter[data-chapter],.premium .chapter[data-chapter="ilk-kitap"]{background-image:linear-gradient(90deg,#fff9ec34,#fff9ec70 24%,#fffaf0dc 40%,#fffaf0f0 92%,#fffaf0df),var(--chapter-art);background-size:100% 100%,min(810px,100%) auto;background-position:center,left top;border:0;border-top:1px solid #c5b08682;border-bottom:1px solid #c5b08670;border-radius:7px 7px 24px 7px;padding:clamp(26px,4.5vw,54px);background-color:#faf5e9b9;box-shadow:none}
+.premium .chapter[data-chapter="yolculuk"]{background-position:center,right top;background-image:linear-gradient(90deg,#fffaf0e5 0%,#fffaf0bb 25%,#fffaf0e9 42%,#fffaf0ef 78%,#fffaf0c9 100%),var(--chapter-art)}
+.premium .chapter h2,.premium .intro h2{font-size:clamp(35px,3.8vw,53px);line-height:1.05}
+.premium .chapterText{max-width:68ch}
+.premium .readingParagraph{margin:0 0 18px}
+.premium .readingParagraph h3{font:600 clamp(25px,2.25vw,32px)/1.18 var(--fy-serif);letter-spacing:-.02em;color:#224b36;margin:26px 0 10px}
+.premium .readingParagraph p{margin:0;line-height:1.82}
+.premium .chapter[data-chapter="sanat"] .chapterText p{font:450 16.5px/1.82 var(--fy-sans);color:#2c4232}
+.premium .chapter[data-chapter="sanat"] .chapterText>.readingParagraph:first-child p{font:italic 550 clamp(23px,2.6vw,32px)/1.46 var(--fy-serif);color:#224936}
+.readMore{border-top:1px solid #bca678;margin-top:24px}
+.readMore summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;color:#1d4b36;font:700 13px/1.45 var(--fy-sans);padding:12px 0}
+.readMore summary::-webkit-details-marker{display:none}.readMoreIcon{flex:0 0 28px;display:grid;place-items:center;border:1px solid #bda77b;border-radius:50%;height:28px;font-size:20px;font-weight:450;color:#8c6a35;background:#faf2df}.readMoreIcon::before{content:"+"}.readMore[open] .readMoreIcon::before{content:"−"}.readMoreBody{padding-top:5px}
+.galleryRoutes{display:grid;gap:0;padding-top:2px;max-width:290px}.galleryRoutes a{padding:10px 0;min-height:44px;border-bottom:1px solid #cab68d95;display:flex;align-items:center;justify-content:space-between;gap:12px;font:650 13px/1.4 var(--fy-sans);color:#214934;text-decoration:none}.galleryRoutes a span{color:#94703d}.galleryRoutes a:hover{text-decoration:underline}
+.premium .biographyBooks{background-image:linear-gradient(90deg,#fffaf0ae,#fffaf0eb 35%,#fffaf0ee 90%,#fffaf0c9),var(--water-literature);background-size:100% 100%,min(850px,100%) auto;background-position:center,left top;padding:clamp(24px,4.6vw,50px)}
+.premium .biographyBooks .bookList{border:0;border-block:1px solid #bda779;border-radius:0;background:transparent;padding:0 4px}
+.premium .biographyBooks .bookRow{min-height:88px;padding-inline:6px;border-color:#bcac8878}
+.premium .upcoming article{background:transparent;border:0;border-bottom:1px solid #c1ad86;border-radius:0;box-shadow:none;padding:18px 9px}
+.premium .quote{background-image:linear-gradient(90deg,#fff9eca8,#fffaf0df 25%,#fffaf0db 75%,#fff9ec88),var(--water-symbols);background-position:center,center;background-size:100% 100%,cover}
+.premium [id="egitim"]{background-image:linear-gradient(100deg,#fffaefa8,#fffaefec 37%,#fffaefe4 100%),var(--water-symbols);background-size:100% 100%,min(900px,100%) auto;background-position:center,left top}
+.premium .education{gap:0 24px;border-top:1px solid #c3ae83}
+.premium .education article{border:0;border-radius:0;border-bottom:1px solid #c3ae838f;box-shadow:none;background:none;padding:24px 8px;min-height:0}
+.premium .education article h3{font-size:clamp(24px,2.7vw,31px);margin-bottom:12px}
+.premium .publisher{background-image:linear-gradient(110deg,#143b2ef5 0%,#173d2eea 48%,#17392bd1 100%),var(--water-izmir);background-position:center,right 65%;border-radius:16px;box-shadow:0 3px 0 #b69c66,0 10px 20px #183c2416}
+@media(max-width:900px){
+ .premium{gap:23px}.premium .intro,.premium .chapter,.premium .chapter[data-chapter],.premium .chapter[data-chapter="ilk-kitap"],.premium .biographyBooks,.premium [id="egitim"],.premium [id="zaman-cizelgesi"],.premium .quote{border-radius:6px 6px 18px 6px;padding-inline:18px}
+ .premium .intro{padding:22px 19px;background-image:linear-gradient(180deg,#fff9ec67,#fffaf0c4 130px,#fffaf0ed 320px,#fffaf0f3),var(--water-foca);background-size:100% 100%,100% auto;background-position:center,center top}
+ .premium [id="zaman-cizelgesi"]{padding:24px 19px;background-size:100% 100%,auto 370px;background-position:center,left top}
+ .premium .timeline{grid-template-columns:1fr;gap:0;border-left:1px solid #b89b62;padding:0;margin:0 0 0 10px}
+ .premium .timeline li,.premium .timeline li:last-child{display:grid;grid-template-columns:65px minmax(0,1fr);gap:9px;padding:13px 0 13px 15px;border-top:0;border-bottom:1px solid #c1ac843b;align-items:start;min-height:0}
+ .premium .timeline li::before{top:22px;left:-5px}.premium .timeline li:last-child{border-bottom:0}.premium .timeline li time{font-size:32px}.premium .timeline li h3{font-size:22px;margin:0 0 4px}.premium .timeline li p{font-size:12px;line-height:1.5}
+ .premium .chapter[data-chapter],.premium .chapter[data-chapter="ilk-kitap"]{padding:24px 18px;gap:20px;background-image:linear-gradient(180deg,#fff9ec37,#fff9ec80 120px,#fffaf0e3 270px,#fffaf0f2 100%),var(--chapter-art);background-size:100% 100%,100% auto;background-position:center,center top}
+ .premium .chapterText{max-width:none}.premium .chapter h2,.premium .intro h2{font-size:34px}.premium .readingParagraph{margin-bottom:15px}.premium .readingParagraph p,.premium .chapter[data-chapter="sanat"] .chapterText p{font-size:15px;line-height:1.75}.premium .chapter[data-chapter="sanat"] .chapterText>.readingParagraph:first-child p{font-size:24px;line-height:1.44}.premium .readingParagraph h3{font-size:25px;margin-top:20px}.galleryRoutes{max-width:none;grid-template-columns:1fr;gap:0}.galleryRoutes a{min-height:39px;font-size:13px}.readMore summary{font-size:13px}
+ .premium .biographyBooks{padding:22px 15px;background-image:linear-gradient(180deg,#fffaf08c,#fffaf0e5 225px,#fffaf0f2),var(--water-literature);background-size:100% 100%,100% auto;background-position:center,left top}
+ .premium .biographyBooks .bookRow{padding-inline:1px;min-height:77px}.premium .upcoming article{padding:14px 6px}.premium [id="egitim"]{padding:23px 18px;background-image:linear-gradient(180deg,#fffaf07c,#fffaf0e5 210px,#fffaf0f2),var(--water-symbols);background-size:100% 100%,100% auto;background-position:center,center top}.premium .education{grid-template-columns:1fr}.premium .education article{padding:18px 4px}.premium .education article h3{font-size:26px}
+ .premium .quote{padding:28px 20px}.premium .publisher{border-radius:14px}
+}
+@media(max-width:370px){.premium .timeline li,.premium .timeline li:last-child{grid-template-columns:57px minmax(0,1fr);gap:7px;padding-left:13px}.premium .timeline li time{font-size:29px}.premium .timeline li h3{font-size:20px}.premium .chapter[data-chapter],.premium .chapter[data-chapter="ilk-kitap"]{padding-inline:15px}}
+
+/* Retain the lead pull-quote, not italicized prose in every paragraph. */
+.premium .chapter[data-chapter="sanat"] .chapterText .readingParagraph p{font:450 16.5px/1.82 var(--fy-sans);color:#2c4232}
+.premium .chapter[data-chapter="sanat"] .chapterText>.readingParagraph:first-child p{font:italic 550 clamp(23px,2.6vw,32px)/1.46 var(--fy-serif);color:#224936}
+@media(max-width:900px){.premium .chapter[data-chapter="sanat"] .chapterText .readingParagraph p{font:450 15px/1.75 var(--fy-sans)}.premium .chapter[data-chapter="sanat"] .chapterText>.readingParagraph:first-child p{font:italic 550 24px/1.44 var(--fy-serif)}}
