@@ -19,11 +19,11 @@ export default function BiographyStory({managed,books,publisherHref="/"}:{manage
  const historical=publishedBooks.map(item=>({...item,...books.find(b=>b.slug===item.slug)}));
  return <div className={styles.story}>
   <section id="biyografi" className={styles.opening}>
-   <div className={styles.openingTitle}><h2>Yazar ve<br/>şair kimliğim</h2><Art name="editorial-foca.webp" className={styles.foca}/></div>
+   <div className={styles.openingTitle}><h2>Yazar ve <br/>şair kimliğim</h2><Art name="editorial-foca.webp" className={styles.foca}/></div>
    <div className={styles.openingText}>{authorIntro.slice(1).map((p,i)=><p key={i}>{p}</p>)}</div>
   </section>
   <section id="zaman-cizelgesi" className={styles.chronicle} aria-label="Yazarlık yolculuğu">
-   <div className={styles.chronicleTitle}><h2>Bir Yazarlık<br/>Yolculuğu</h2><div className={styles.yearSpan}>1993 <span>—</span> 2027</div><Art name="editorial-literature.webp" className={styles.literature}/></div>
+   <div className={styles.chronicleTitle}><h2>Bir Yazarlık <br/>Yolculuğu</h2><div className={styles.yearSpan}>1993 <span>—</span> 2027</div><Art name="editorial-literature.webp" className={styles.literature}/></div>
    <ol className={styles.timeline}>{timeline.map(item=><li key={item.year}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.description}</p></div></li>)}</ol>
   </section>
   <div className={styles.spread}>
@@ -43,7 +43,7 @@ export default function BiographyStory({managed,books,publisherHref="/"}:{manage
   </section>
   <section id="kitap-gecmisi" className={styles.books} aria-label="Edebî eserlerim">
    <div className={styles.bookShelf}><h2>Yayımlanmış kitaplarım</h2><div className={styles.bookList}>{historical.map(b=><a key={b.slug} href={root+"/kitaplar/"+b.slug}><time>{b.year}</time><div><h3>{b.title}</h3><p>{[b.genre,b.publisher].filter(Boolean).join(" · ")}</p></div><span aria-hidden="true">→</span></a>)}</div></div>
-   <div className={styles.upcoming}><h2>Hazırlanmakta<br/>olan eserler</h2><ul>{forthcomingBooks.map((title,i)=><li key={title}><h3>{title}</h3><p>{i===0?"Basılı yayın hazırlığında":"Hazırlık aşamasında"}</p></li>)}</ul></div>
+   <div className={styles.upcoming}><h2>Hazırlanmakta <br/>olan eserler</h2><ul>{forthcomingBooks.map((title,i)=><li key={title}><h3>{title}</h3><p>{i===0?"Basılı yayın hazırlığında":"Hazırlık aşamasında"}</p></li>)}</ul></div>
    <a href={root+"/kitaplar"} className={styles.gold}>Tüm kitaplarım ve dijital yayınlarım <span aria-hidden="true">→</span></a>
   </section>
   <section className={styles.poem} aria-label="Şiirlerim"><h2>19 yaşımda kaleme aldığım bir şiirden</h2><figure><blockquote>{poemExcerpt}</blockquote><figcaption>Figen Yavuz</figcaption></figure><a href={root+"/siirler"} className={styles.textLink}>Seçili şiirler <span aria-hidden="true">→</span></a></section>
