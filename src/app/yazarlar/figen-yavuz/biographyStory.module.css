@@ -266,5 +266,6 @@
 }
 @media(max-width:380px){.openingTitle{grid-template-columns:minmax(0,1fr) 77px}.bioPortrait{width:77px}.timeline li a{grid-template-columns:49px minmax(0,1fr) 13px}.timeline li a time{font-size:27px}.timeline li h3{font-size:20px}.digitalCover{width:67px}}
 
-/* Global scroll padding is 98px desktop and 76px mobile; avoid double offset. */
+/* Global scroll padding already reserves the sticky navigation. */
 .story section[id]{scroll-margin-top:0!important}
+.bioPortrait{height:auto}
