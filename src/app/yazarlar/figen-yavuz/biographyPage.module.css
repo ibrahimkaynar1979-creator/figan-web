@@ -190,3 +190,17 @@
  .closingCopy{inset:auto;transform:none}
  .closing>img{aspect-ratio:1672/941;object-fit:contain;object-position:center;max-height:none;mask-image:linear-gradient(180deg,transparent 0%,#000 13%,#000 100%)}
 }
+
+
+/* Portrait layer: the subject has a real alpha channel, so the Foça panorama
+   remains visible around the hair, face and watercolor hem. Retain the size
+   of the approved hero rather than fitting the isolated figure into a box. */
+.portrait img{
+ mask-image:linear-gradient(180deg,#000 0%,#000 78%,#000c 90%,transparent 100%);
+ mask-composite:add;
+ transform:scale(1.075);transform-origin:50% 29%;
+}
+@media(max-width:900px){
+ .masthead::before{background-position:center,left 22% top}
+ .portrait img{transform:scale(1.075);transform-origin:50% 22%}
+}

@@ -9,7 +9,7 @@ const root="/yazarlar/figen-yavuz";
 const nav=[{href:root+"/hakkinda",label:"Hakkımda"},{href:root+"/kitaplar",label:"Kitaplarım"},{href:root+"/galeri",label:"Galeri"},{href:root+"/yazilar",label:"Çalışmalar"},{href:root+"/by-fi-collection/symbol",label:"By Fi Collection"}];
 const menu=[{href:root,label:"Ana Sayfa"},...nav,{href:root+"/siirler",label:"Şiirlerim"},{href:root+"/iletisim",label:"İletişim"}];
 export default function BiographyPage({author,managed,publisherHref}:{author:AuthorProfile;managed?:Content;publisherHref:string}){
- preload("/figen-yavuz/portrait-profile.webp",{as:"image",fetchPriority:"high"});
+ preload("/figen-yavuz/portrait-profile-cutout.webp",{as:"image",fetchPriority:"high"});
  const book=author.books.find(b=>b.featured)||author.books[0];
  return <main id="fy-editorial-top" lang="tr" className={styles.page}>
   <div className={styles.masthead}>
@@ -24,7 +24,7 @@ export default function BiographyPage({author,managed,publisherHref}:{author:Aut
     <div className={styles.heroWrap}>
       <nav className={styles.breadcrumb} aria-label="İçerik yolu"><a href={root}>Ana Sayfa</a><span aria-hidden="true">›</span><span aria-current="page">Hakkımda</span></nav>
       <section className={styles.hero} aria-label="Figen Yavuz hakkında">
-       <div className={styles.portrait}><img src="/figen-yavuz/portrait-profile.webp" alt="Figen Yavuz’un İzmir ve Foça esintili suluboya profil portresi" width={831} height={1248} fetchPriority="high" loading="eager" decoding="async"/></div>
+       <div className={styles.portrait}><img src="/figen-yavuz/portrait-profile-cutout.webp" alt="Figen Yavuz’un Foça suluboya silueti önündeki profil portresi" width={831} height={1247} fetchPriority="high" loading="eager" decoding="async"/></div>
        <div className={styles.heroCopy}>
         <span className={styles.role}>YAZAR · ŞAİR · YAYINCI</span>
         <h1>Figen Yavuz</h1>
