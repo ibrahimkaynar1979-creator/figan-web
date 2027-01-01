@@ -42,7 +42,7 @@ export default function BiographyPage({author,managed,publisherHref}:{author:Aut
     <BiographyStory managed={managed} books={author.books} publisherHref={publisherHref}/>
   </div></div>
   <section id="foca-izmir" className={styles.closing} aria-label="Foça ve İzmir">
-    <img src="/figen-yavuz/portrait-panorama-background.webp" alt="Foça sahilinin taş evleri, tekneleri ve İzmir Saat Kulesi’nin suluboya tasviri" width={1670} height={940} loading="lazy"/>
+    <img src="/figen-yavuz/aegean-blue-panorama.webp" alt="Foça sahilinin taş evleri, tekneleri ve İzmir Saat Kulesi’nin suluboya tasviri" width={1672} height={941} loading="lazy"/>
     <div className={styles.closingCopy}><p>Foça · İzmir</p><strong>Figen Yavuz</strong><a href={root}>Ana sayfaya dön <span aria-hidden="true">→</span></a></div>
   </section>
   <AuthorFooter publisherHref={publisherHref} reader={book?.readerUrl} audio={book?.audioUrl}/>
