@@ -3,12 +3,13 @@ import styles from "./page.module.css";
 import Icon from "./FigenIcon";
 import {formatDuration} from "./formatDuration";
 const root="/yazarlar/figen-yavuz";
-export default function FeaturedBookPanel({book:b,authorName="Figen Yavuz",en=false}:{book:AuthorBook;authorName?:string;en?:boolean}) {
+export default function FeaturedBookPanel({book:b,authorName="Figen Yavuz",en=false,detailPage=false}:{book:AuthorBook;authorName?:string;en?:boolean;detailPage?:boolean}) {
  const tr=(turkish:string,english:string)=>en?english:turkish;
+ const Title=detailPage?"h1":"h3";
  return <article className={styles.featureBook}>
             <div className={styles.bookShowcase}>
               <div className={styles.coverStage}>{b.cover&&<img src={b.cover} alt={b.title} loading="lazy"/>}</div>
-              <div className={styles.bookDetail}><span className={styles.bookEdition}>{[b.year,b.slug==="bir-sifacinin-kanadi"?tr("İÇSEL YOLCULUK","INNER JOURNEY"):b.genre].filter(Boolean).join(" · ")}</span><h3>{b.title}</h3><p className={styles.subtitle}>{b.slug==="bir-sifacinin-kanadi"?tr(b.subtitle,"The journey of returning to oneself"):b.subtitle}</p><p className={styles.bookByline}>{authorName}</p></div>
+              <div className={styles.bookDetail}><span className={styles.bookEdition}>{[b.year,b.slug==="bir-sifacinin-kanadi"?tr("İÇSEL YOLCULUK","INNER JOURNEY"):b.genre].filter(Boolean).join(" · ")}</span><Title>{b.title}</Title><p className={styles.subtitle}>{b.slug==="bir-sifacinin-kanadi"?tr(b.subtitle,"The journey of returning to oneself"):b.subtitle}</p><p className={styles.bookByline}>{authorName}</p></div>
             </div>
             <div className={styles.bookAccess}>
               <p>{en?b.descriptionEn||b.description:b.description}</p>
@@ -23,7 +24,7 @@ export default function FeaturedBookPanel({book:b,authorName="Figen Yavuz",en=fa
                 {b.readerUrl && <a className={`${styles.formatCard} ${styles.formatReader} ${styles.signatureGold}`} href={b.readerUrl}><span className={styles.formatIcon}><Icon name="reader" size={22}/></span><span><strong>{tr("Şimdi oku","Read now")}</strong><small>{b.reader ? `22 Reader · ${b.reader.chapterCount} ${tr("bölüm","chapters")} · ${b.reader.format}`:"22 Reader"}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>}
                 {b.printUrl && <a className={`${styles.formatCard} ${styles.printFormat}`} href={b.printUrl} target="_blank" rel="noreferrer"><span className={styles.formatIcon}><Icon name="book" size={23}/></span><span><strong>{tr("Basılı kitap hakkında bilgi","Printed book information")}</strong><small>{tr("WhatsApp ile iletişim","Contact via WhatsApp")}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>}
               </div>
-              <a className={styles.detailTextLink} href={root+"/kitaplar/"+b.slug}>{tr("Kitap detayını incele","Explore the book (Turkish)")} <Icon name="arrow" size={17}/></a>
+              {!detailPage&&<a className={styles.detailTextLink} href={root+"/kitaplar/"+b.slug}>{tr("Kitap detayını incele","Explore the book (Turkish)")} <Icon name="arrow" size={17}/></a>}
             </div>
           </article>;
 }

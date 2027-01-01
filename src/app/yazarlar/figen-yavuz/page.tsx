@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getFigenWorld } from "./worldData";
+import { getFigenWorld,contentRows } from "./worldData";
+import {artworkEntries,journalEntries} from "./editorialData";
 import FigenWorld from "./FigenWorld";
 import AuthorSchema from "./AuthorSchema";
 import {authorCanonical,publisherHome} from "./authorSeo";
@@ -22,8 +23,9 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 export default async function Page() {
-  const author = await getFigenWorld();
+  const [author,content] = await Promise.all([getFigenWorld(),contentRows()]);
   if (!author) return null;
-  return <><AuthorSchema author={author}/><FigenWorld publisherHref={publisherHome} author={author}/></>;
+  return <><AuthorSchema author={author}/><FigenWorld publisherHref={publisherHome} author={author} artworks={artworkEntries(content)} journalEntries={journalEntries(content)}/></>;
 }
+
 

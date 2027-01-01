@@ -11,7 +11,7 @@ export default function GalleryView({items}:{items:GalleryItem[]}){
  function open(i:number,event:React.MouseEvent<HTMLButtonElement>){opener.current=event.currentTarget;setIndex(i);setZoom(false);ref.current?.showModal()}
  function close(){ref.current?.close()}
  return <>
-  <div className={s.filter} aria-label="Galeri kategorileri">{categories.map(c=><button type="button" key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c}</button>)}</div>
+  {categories.length>2&&<div className={s.filter} aria-label="Galeri kategorileri">{categories.map(c=><button type="button" key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c}</button>)}</div>}
   <div className={s.galleryGrid}>{visible.map((i,n)=><button type="button" className={s.galleryButton+" "+s.card} data-cover={i.cover?"true":"false"} key={i.image+n} onClick={e=>open(n,e)} aria-label={"Görseli büyüt: "+i.title}><img src={i.image} alt={i.title} loading="lazy"/><span className={s.cardCopy}><strong>{i.title}</strong><small>{i.category}</small>{i.description&&<small>{i.description}</small>}</span></button>)}</div>
   <dialog ref={ref} className={s.lightbox} aria-label="Galeri görseli" onClose={()=>{setIndex(null);setZoom(false);opener.current?.focus()}} onClick={e=>{if(e.target===ref.current)close()}} onKeyDown={e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}}>
    <div className={s.galleryDialogHead}><strong>{chosen?.title}</strong><button type="button" onClick={close} aria-label="Kapat">×</button></div>
@@ -21,3 +21,4 @@ export default function GalleryView({items}:{items:GalleryItem[]}){
   </dialog>
  </>
 }
+

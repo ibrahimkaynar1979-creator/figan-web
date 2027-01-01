@@ -11,16 +11,17 @@ import NewsletterForm from "./NewsletterForm";
 import {formatDuration} from "./formatDuration";
 import Icon from "./FigenIcon";
 import FeaturedBookPanel from "./FeaturedBookPanel";
-import {ArtLinks, PoetryExcerpt} from "./AuthorEditorial";
+import {ArtLinks} from "./AuthorEditorial";
+import EditorialJournal from "./EditorialJournal";
+import type {Artwork,JournalEntry} from "./editorialData";
 import {publishedBooks} from "./authorContent";
 
 const heroPortrait = "/figen-yavuz/portrait-home-transparent.png";
-const front = "/figen-yavuz/portrait-front.webp";
-const profile = "/figen-yavuz/portrait-profile.webp";
+
+const profile = "/figen-yavuz/portrait-profile-full.webp";
 const bookWorld = "/figen-yavuz/book-world.webp";
-const pinhan = "/figen-yavuz/pinhan-collection.webp";
-const symbol = "/figen-yavuz/symbol-collection-2027.webp";
-export default function FigenWorld({ author, initialEnglish = false, publisherHref="/" }: { author: AuthorProfile; initialEnglish?: boolean;publisherHref?:string }) {
+const symbol = "/figen-yavuz/symbol-trio-transparent.png";
+export default function FigenWorld({ author, initialEnglish = false, publisherHref="/", artworks=[], journalEntries=[] }: { author: AuthorProfile; initialEnglish?: boolean;publisherHref?:string;artworks?:Artwork[];journalEntries?:JournalEntry[] }) {
   const en = initialEnglish;
   const [visibleSection, setVisibleSection] = useState("");
   const [navDocked,setNavDocked] = useState<{left:number;width:number}|null>(null);
@@ -51,7 +52,6 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     if (hero) observer.observe(hero);
     return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
-  const [galleryFilter, setGalleryFilter] = useState<"all" | "portraits" | "symbols" | "literature">("all");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const swipe = useRef<number | null>(null);
@@ -110,16 +110,8 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     {key:"book",name:tr("Anlam Kitapçığı","Meaning Booklet"),description:tr("PİNHAN'ın anlamını ve düşünsel dünyasını sözle buluşturan kitapçık.","A booklet bringing the meaning and contemplative world of PİNHAN into words."),photo:styles.pieceBook},
   ];
   const selectedPiece = pieces.find(piece => piece.key === pieceKey);
-  const gallery = [
-    {src:front,title:tr("Siyah-beyaz portre","Black-and-white portrait"),category:"portraits"},
-    {src:profile,title:tr("Suluboya profil","Watercolor profile"),category:"portraits"},
-    {src:symbol,title:"SYMBOL · By Fi Collection",category:"symbols"},
-    {src:heroPortrait,title:tr("Renkli sanatsal portre","Color artistic portrait"),category:"portraits"},
-    {src:bookWorld,title:tr("Edebiyatın atmosferi","Literary atmosphere"),category:"literature"},
-    ...author.books.filter(b=>b.cover).map(b=>({src:b.cover,title:b.title,category:"literature"})),
-  ];
-  const filteredGallery = gallery.filter(item => galleryFilter === "all" || item.category === galleryFilter);
-  const previewGallery = lightboxScope === "collection" ? [{src:symbol,title:"SYMBOL · By Fi Collection",category:"symbols"}] : filteredGallery;
+  const gallery = artworks.slice(0,6).map(item=>({src:item.image,title:item.title,category:item.category}));
+  const previewGallery = lightboxScope === "collection" ? [{src:symbol,title:"SYMBOL · By Fi Collection",category:"symbols"}] : gallery;
   function openImage(src: string, scope: "gallery" | "collection" = "gallery") {
     setLightboxScope(scope);
     setLightbox(src);
@@ -131,7 +123,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
   }
   const nav = [
     { id:"#kitaplar", label:tr("Kitaplarım","My books"), icon:"book" },
-    { id:"#galeri", label:tr("Çizimler","Gallery"), icon:"gallery" },
+    { id:"#galeri", label:tr("Sanat","Art"), icon:"gallery" },
     { id:book?.audioUrl || "/dinle", label:tr("Sesli kitap","Audiobooks"), icon:"headphones" },
     { id:book?.readerUrl || "/oku", label:tr("Dijital kitap","E-books"), icon:"reader" },
     { id:"#calismalar", label:tr("Çalışmalar","Writing"), icon:"pen" },
@@ -164,7 +156,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
   }
   const cards = [
     { href:publisherHref, icon:"book", title:"22 Yayınevi", subtitle:tr("Yayınevini keşfet","Explore the publisher") },
-    { href:"#galeri", icon:"pen", title:tr("Çizimler","Gallery"), subtitle:tr("Galeri ve görseller","Artwork and portraits") },
+    { href:"#galeri", icon:"pen", title:tr("Sanat","Art"), subtitle:tr("Özgün sanat çalışmaları","Original artworks") },
     { href:"#calismalar", icon:"compass", title:tr("Çalışmalar","Writing"), subtitle:tr("Yazılar ve seçkiler","Writing and excerpts") },
   ] as const;
   return (
@@ -221,7 +213,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
             </a>
           </div>
           <div className={styles.thumbRail} aria-label={tr("Görsel dünya","Visual world")}>
-            {[{src:book?.cover||bookWorld,href:"#kitaplar",label:tr("Eserler","Books")},{src:symbol,href:"#by-fi-collection",label:"SYMBOL"},{src:profile,href:aboutHref,label:tr("Yazarı tanı","About")},{src:front,href:"#galeri",label:tr("Galeri","Gallery")}].map(item=><a key={item.href} href={item.href} aria-label={item.label}><img src={item.src} alt="" loading="lazy"/><span>{item.label}</span></a>)}
+            {[{src:book?.cover||bookWorld,href:"#kitaplar",label:tr("Eserler","Books")},{src:symbol,href:"#by-fi-collection",label:"SYMBOL"},{src:profile,href:aboutHref,label:tr("Yazarı tanı","About")},{src:artworks[0]?.image,href:"#galeri",label:tr("Galeri","Gallery")}].map(item=><a key={item.href} href={item.href} aria-label={item.label}>{item.src?<img src={item.src} alt="" loading="lazy"/>:<span className={styles.thumbIcon}><Icon name="gallery" size={24}/></span>}<span>{item.label}</span></a>)}
           </div>
         </section>
       </div>
@@ -231,12 +223,12 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
           <div>{sectionNav.map(item=><a key={item.href} href={item.href} aria-label={item.label} aria-current={visibleSection===item.href ? "location" : undefined}><Icon name={item.icon} size={19}/><small>{item.label}</small></a>)}</div>
         </nav>
         </div>
-        <section className={styles.collectionSection} id="by-fi-collection" aria-labelledby="by-fi-title">
+        <section className={styles.collectionSection+" "+styles.transparentCollection} id="by-fi-collection" aria-labelledby="by-fi-title">
         <div className={styles.pinhanHero}>
           <div className={styles.pinhanVisual}>
             <SymbolCountdown en={en}/>
             <button type="button" className={styles.pinhanScene} onClick={()=>openImage(symbol,"collection")} aria-label={tr("SYMBOL koleksiyon görselini büyüt","Enlarge SYMBOL collection image")}>
-              <img src={symbol} width={1536} height={1024} alt={tr("SYMBOL By Fi Collection kitap serisi, zümrüt yeşili fonda üç kitap","Three SYMBOL By Fi Collection volumes on an emerald green background")} loading="lazy"/>
+              <img src={symbol} width={1536} height={1024} alt={tr("SYMBOL By Fi Collection kitap serisinin üç kitabı","Three SYMBOL By Fi Collection volumes")} loading="lazy"/>
               <span className={styles.pinhanSceneZoom}><Icon name="gallery" size={17}/>{tr("Görseli büyüt","View image")}</span>
             </button>
           </div>
@@ -262,7 +254,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
         <section className={styles.aboutSection} id="hakkinda-tanitim">
           <div className={styles.sectionHeading}><h2>{tr("Hakkında","About")}</h2></div>
           <div className={styles.about}>
-          <div className={styles.aboutPhoto}><img src={profile} alt={tr("Figen Yavuz, suluboya profil portresi","Figen Yavuz, watercolor profile portrait")} loading="lazy" width={831} height={1248}/></div>
+          <div className={styles.aboutPhoto}><img src={profile} alt={tr("Figen Yavuz, suluboya profil portresi","Figen Yavuz, watercolor profile portrait")} loading="lazy" width={1024} height={1536}/></div>
           <div className={styles.aboutCopy}><span className={styles.role}>{tr("YAZAR · ŞAİR · YAYINCI","AUTHOR · POET · PUBLISHER")}</span><h2>{author.name}</h2><p>{tr("Figen Yavuz; insanı, hayatı, vicdanı ve hakikati sorgulayan; felsefi düşünceyi, tasavvufi derinliği ve psikolojik gözlemi edebî bir anlatımla buluşturan bir yazar ve şairdir.","Figen Yavuz is an author and poet who explores humanity, life, conscience and truth, bringing philosophical thought, Sufi depth and psychological observation together in literary expression.")}</p><div className={styles.authorPaths}>
             <a href="#kitaplar"><Icon name="book"/><span><strong>{tr("Yazar ve şair","Author and poet")}</strong><small>{tr("Eserler ve seçkiler","Books and selected works")}</small></span><Icon name="chevron" size={16}/></a>
             <a href={publisherHref}><Icon name="book"/><span><strong>22 Yayınevi</strong><small>{tr("Kurucu ortak · yayıncılık","Co-founder · publishing")}</small></span><Icon name="chevron" size={16}/></a>
@@ -274,25 +266,15 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
           <div className={styles.sectionHeading}><h2>{tr("Sanatsal Çalışmalarım","My artistic works")}</h2></div>
           <p>{tr("Benim için sanat, içsel yolculuğumun sessiz dili ve kelimelerin yetmediği yerde konuşan bir alandır.","For me, art is the silent language of my inner journey, speaking where words are insufficient.")}</p>
           <ArtLinks english={en}/>
-          <div className={styles.sectionHeading}><h2>{tr("Çizimler ve Portreler","Artwork and portraits")}</h2></div>
-          <div className={styles.galleryTabs} aria-label={tr("Galeri kategorileri","Gallery categories")}>
-            {([{key:"all",label:tr("Tümü","All")},{key:"portraits",label:tr("Portreler","Portraits")},{key:"symbols",label:tr("Koleksiyon","Collection")},{key:"literature",label:tr("Kitaplar ve edebiyat","Books & literature")}] as const).map(filter=><button key={filter.key} type="button" aria-pressed={galleryFilter===filter.key} onClick={()=>setGalleryFilter(filter.key)}>{filter.label}</button>)}
-          </div>
-          <p className={styles.gallerySummary} aria-live="polite">{filteredGallery.length} {tr("görsel","images")}</p><div className={styles.signatureGallery} data-count={filteredGallery.length}>{filteredGallery.map(item=><button className={styles.galleryItem} data-wide={item.src===symbol ? "true" : "false"} data-portrait={item.category==="portraits" ? "true" : "false"} data-cover={author.books.some(b=>b.cover===item.src) ? "true" : "false"} key={item.src} type="button" onClick={()=>openImage(item.src)} aria-label={tr("Görseli büyüt: ","Enlarge image: ")+item.title}><span className={styles.galleryVisual}><img src={item.src} alt={item.title} loading="lazy"/><span className={styles.galleryExpand}><Icon name="gallery" size={18}/></span></span><span className={styles.galleryCaption}>{item.title}</span></button>)}</div>
+          {gallery.length>0&&<div className={styles.signatureGallery} data-count={gallery.length}>{gallery.map(item=><button className={styles.galleryItem} key={item.src+item.title} type="button" onClick={()=>openImage(item.src)} aria-label={tr("Görseli büyüt: ","Enlarge image: ")+item.title}><span className={styles.galleryVisual}><img src={item.src} alt={item.title} loading="lazy"/><span className={styles.galleryExpand}><Icon name="gallery" size={18}/></span></span><span className={styles.galleryCaption}>{item.title}</span></button>)}</div>}
+          <div className={styles.artRelated}><a href={root+"/kitaplar"}>{tr("Kitaplarım","My books")} <Icon name="arrow" size={18}/></a><a href={root+"/by-fi-collection/symbol"}>By Fi Collection · SYMBOL <Icon name="arrow" size={18}/></a></div>
           <div className={moreStyles.homeMore}><a href={root+"/galeri"}>{tr("Galeriye göz at","Explore the gallery")} <Icon name="arrow" size={17}/></a></div>
         </section>
         <section className={styles.signatureWriting} id="calismalar">
-          <div className={styles.sectionHeading}><h2>{tr("Şiirlerim","My poetry")}</h2></div>
-          <PoetryExcerpt compact english={en}/>
           <div className={styles.sectionHeading}><h2>{tr("Yazarın Defteri","The author’s journal")}</h2></div>
-          <p>{tr("Edebî ve düşünsel yazılar, denemeler ve kitaplardan seçkiler. İnsan, hayat, vicdan ve hakikat üzerine bir düşünce alanı.","Literary reflections, essays and excerpts from books. A space for exploring humanity, life, conscience and truth.")}</p>
-          <div className={styles.writingGrid}>
-            {book && <article className={styles.editorialCard}><img src={book.cover||bookWorld} alt="" loading="lazy"/><div><span className={styles.eyebrow}>{tr("KİTAPTAN SEÇKİ","FROM THE BOOK")}</span><h3>{tr("Arayışın Yolculuğu","The journey of seeking")}</h3><p>{book.title} · {tr("İlk bölüm","First chapter")}</p><a href="/yazarlar/figen-yavuz/yazilar/arayisin-yolculugu">{tr("Seçkiyi oku","Read the Turkish excerpt")} <Icon name="arrow" size={17}/></a></div></article>}
-            <article className={styles.editorialCard}><img src={pinhan} alt="" loading="lazy"/><div><span className={styles.eyebrow}>{tr("SEMBOLLER VE SANAT","SYMBOLS AND ART")}</span><h3>PİNHAN</h3><p>{tr("Sembolün anlamı ve koleksiyonun hikâyesi.","The meaning of the symbol and the collection’s story.")}</p><a href="/yazarlar/figen-yavuz/yazilar/pinhan">{tr("Hikâyeyi keşfet","Read the Turkish story")} <Icon name="arrow" size={17}/></a></div></article>
-            <article className={styles.editorialCard}><img src={front} alt="" loading="lazy"/><div><span className={styles.eyebrow}>{tr("YAZARIN DÜNYASI","THE AUTHOR’S WORLD")}</span><h3>{tr("Yazmak ve yayımlamak","Writing and publishing")}</h3><p>{tr("Figen Yavuz ve 22 Yayınevi.","Figen Yavuz and 22 Publishing.")}</p><a href="/yazarlar/figen-yavuz/yazilar/yazmak-ve-yayimlamak">{tr("Dosyayı oku","Read in Turkish")} <Icon name="arrow" size={17}/></a></div></article>
-          </div>
+          <p className={styles.journalTagline}>{tr("Hayata, insana ve hakikate dair…","On life, humanity and truth…")}</p>
+          <EditorialJournal entries={journalEntries} english={en}/>
           {author.articles.filter(a=>a.href!=="#").map(a=><p key={a.href}><a href={a.href}>{a.title} →</a></p>)}{author.events.map(e=><p key={e.title}>{e.title} · {e.date}</p>)}
-          <div className={moreStyles.homeMore}><a href={root+"/yazilar"}>{tr("Tüm yazılar","All writing (Turkish)")} <Icon name="arrow" size={17}/></a></div>
           <section className={styles.writingNewsletter} id="bulten" aria-labelledby="fy-news-title"><div><Icon name="mail" size={25}/><h3 id="fy-news-title">{tr("Figen Yavuz’dan Mektuplar","Letters from Figen Yavuz")}</h3><p>{tr("Yeni yazılar, kitaplar ve sanata dair duyurular e-posta kutunuzda.","New writing, books and art announcements in your inbox.")}</p></div><NewsletterForm compact english={en}/></section>
         </section>
       </div>

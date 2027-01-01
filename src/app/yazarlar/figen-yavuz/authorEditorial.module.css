@@ -175,3 +175,21 @@
  .premium>.linkRow{padding:28px var(--edge) 15px}
 }
 @media(max-width:370px){.premium{--edge:18px}.premium .timeline li,.premium .timeline li:last-child{grid-template-columns:56px minmax(0,1fr);gap:8px;padding-left:13px}.premium .timeline li time{font-size:29px}.premium .timeline li h3{font-size:20px}.premium .biographyBooks .bookRow time{font-size:23px}.premium .biographyBooks .bookRow h3{font-size:21px}}
+
+
+/* Open editorial lists matching the biography's bookshelf. */
+.catalog,.artLinks,.poetry{--fy-ink:#1c4145;--fy-muted:#42585b;--fy-gold:#947a4a;--fy-rule:#b9a77b}
+.catalog{max-width:none;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,6vw,80px);margin:clamp(34px,5vw,63px) auto}
+.catalog .section h2{text-align:left;font:600 clamp(30px,3.6vw,42px)/1.1 var(--fy-serif);margin:0 0 22px}
+.catalog .bookList{border-block:1px solid #b9a77b}
+.catalog .bookRow{grid-template-columns:65px minmax(0,1fr) 18px;padding:17px 0;gap:13px;border-bottom:1px solid #b9a77b6b}
+.catalog .bookRow h3,.catalog .upcoming h3{font:600 clamp(24px,2.6vw,30px)/1.15 var(--fy-serif);margin:0 0 5px}
+.catalog .bookRow time{font-size:27px}
+.catalog .bookRow:hover,.artLinks>a:hover{background:#e3ece875}
+.catalog .upcoming{display:block;border-top:1px solid #b9a77b}
+.catalog .upcoming article{padding:17px 0;background:transparent;border:0;border-bottom:1px solid #b9a77b6b;border-radius:0}
+.artLinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(22px,4vw,60px);margin:26px auto}
+.artLinks>a{padding:19px 0;border:0;border-top:1px solid #b9a77b90;border-radius:0;background:transparent;box-shadow:none}
+.artLinks h3{font:600 clamp(25px,3vw,35px)/1.15 var(--fy-serif)}
+.poetry .quote{border:0;background:transparent;box-shadow:none;border-block:1px solid #b9a77b90}
+@media(max-width:740px){.catalog,.artLinks{grid-template-columns:1fr}.catalog{gap:32px}.catalog .bookRow{grid-template-columns:52px minmax(0,1fr) 15px;gap:10px}.catalog .section h2{margin-bottom:16px;font-size:33px}}

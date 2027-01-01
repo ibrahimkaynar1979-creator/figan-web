@@ -1686,3 +1686,31 @@
 @media(min-width:900px){
  .world .topWrap::before{height:clamp(620px,56.28vw,1070px);bottom:auto;background-size:100% 100%,cover;background-position:center,center;mask-image:linear-gradient(180deg,#000 0%,#000 77%,transparent 100%)}
 }
+
+/* Revision: transparent original profile and real art, not repeated portraits. */
+.world .content .aboutSection .about{background:linear-gradient(120deg,#e8efec90,#f9f8f4 53%,#edf1ee);border-color:#b9bbaa}
+.world .content .aboutPhoto{display:grid;place-items:center;background:transparent;min-height:0;overflow:visible;height:auto;align-self:stretch}
+.world .content .aboutPhoto img{display:block;position:relative;inset:auto;width:100%;height:auto;max-height:none;aspect-ratio:2/3;object-fit:contain;object-position:center bottom;mix-blend-mode:normal;filter:none;transform:none}
+.world .content .aboutPhoto::after{display:none}
+.world .content .aboutCopy{align-self:center}
+.world .content .aboutCopy .role{color:#34575b}
+.world .hero .collectionBar .mediaCover{background:#f4efe3}
+.world .hero .collectionBar .mediaCover img{object-fit:contain;padding:2px}
+.world .hero .thumbRail a:has(img[src*="transparent"]) img,.world .hero .thumbRail a:has(img[src*="profile-full"]) img{object-fit:contain;background:#e8efec}
+.world .hero .thumbRail a .thumbIcon{position:absolute;inset:0;display:grid;place-items:center;transform:none;background:linear-gradient(125deg,#dfe9e7,#f0f1e8);color:#28575b;padding:0 0 14px}
+.world .content .gallerySection>p{max-width:760px;margin:12px auto 24px;text-align:center}
+.world .content .galleryVisual img{object-fit:contain;background:#f4f4ef}
+.world .content .artRelated{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:20px 0 0}
+.world .content .artRelated>a{display:flex;align-items:center;gap:15px;border-bottom:1px solid #b9a77d;padding:12px 0;color:#1c4145;font-weight:650}
+.world .content .journalTagline{text-align:center;font:italic 500 clamp(20px,3vw,30px)/1.25 var(--serif);color:#527075;margin:0 auto}
+.world .content .signatureWriting{padding-top:clamp(20px,4vw,42px)}
+.world .content .signatureWriting .writingNewsletter{margin-top:40px}
+@media(max-width:899px){
+ .world .content .aboutPhoto img{width:min(100%,390px);max-height:460px}
+ .world .content .aboutCopy{padding-top:3px}
+ .world .content .aboutCopy .role{margin-top:5px}
+}
+@media(min-width:900px){
+ .world .content .aboutPhoto img{min-height:540px;height:100%;max-height:760px}
+}
+.world .content .bookDetail h1{font:600 clamp(39px,5vw,62px)/1.02 var(--serif);color:#fffaf0;margin:8px 0;letter-spacing:-.035em}

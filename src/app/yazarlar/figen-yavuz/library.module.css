@@ -103,3 +103,38 @@
 @media(max-width:899px){.feature .formats .format{box-sizing:border-box;min-height:66px;padding:8px 10px;gap:9px;border-radius:12px}.feature .formats .format strong{font:700 16px/1.26 var(--sans)}.feature .formats .format small{font:450 11px/1.35 var(--sans)}.feature .formats .format>span:last-child{width:33px;height:33px;flex:none;display:grid;place-items:center}.feature .formats{gap:9px}}
 .galleryDescription{font-size:13px;line-height:1.5;margin:8px 16px;color:#31503f;white-space:pre-line}
 .feature .cover .placeholder small{display:block;font:650 12px/1.4 var(--sans);color:#e9d5a6;letter-spacing:.04em}.feature .cover .placeholder p{color:#e9d5a6;font:600 43px/1 var(--serif)}
+
+
+/* Interior pages use the same page rhythm and petrol/gold signature as the biography. */
+.catalog{gap:32px}
+.feature{border:0;border-bottom:1px solid #b8a77c99;border-radius:0;box-shadow:none;background:linear-gradient(120deg,#e4eeec70,transparent 65%);padding:clamp(16px,3vw,35px) 0 clamp(25px,4vw,54px);gap:clamp(22px,5vw,60px)}
+.feature .cover{background:transparent;border:0;border-radius:0}
+.feature .cover img{filter:drop-shadow(6px 10px 7px #283b3b30)}
+.cover .placeholder,.feature .cover .placeholder{color:#1c4145!important;background:transparent;border-block:1px solid #b8a77c;padding:20px 12px;font-size:clamp(26px,4vw,45px)}
+.feature .cover .placeholder p,.feature .cover .placeholder small{color:#947a4a}
+.detail h1,.detail h2,.sectionTitle{color:#1c4145}
+.detail p,.prose,.notice p,.cardCopy p,.galleryDescription{color:#42585a}
+.format{background:linear-gradient(125deg,#286068,#123b41);border-color:#b8a77c;box-shadow:0 2px 0 #b7a478,0 4px 10px #183e4320}
+.gold{background:linear-gradient(135deg,#f7e8bc,#d8bc7f)!important;color:#1c4145!important}
+.card{background:transparent;border:0;border-bottom:1px solid #b8a77c90;border-radius:0;box-shadow:none}
+.cardVisual{background:#e4eeec;border-radius:0}
+.cardCopy{padding:16px 0 20px}
+.cardCopy h2,.cardCopy h3{color:#1c4145}
+.cover{background:linear-gradient(135deg,#e7eeeb,#f9f8f4);border-radius:0}
+.kicker{color:#927341}
+.collectionHero{background:transparent;border:0;border-bottom:1px solid #b8a77c90;border-radius:0;box-shadow:none;color:#1c4145;gap:clamp(20px,4vw,54px)}
+.collectionHero>img{min-height:0;object-fit:contain}
+.collectionHero>div{padding:24px 0}
+.collectionHero blockquote{color:#1c4145}
+.pinhanTitle{color:#1c4145}
+.notice{background:transparent;border:0;border-block:1px solid #b8a77c70;border-radius:0}
+.filter button{background:#f9f8f4;border-color:#b8a77c;box-shadow:none;color:#1c4145}
+.filter button[aria-pressed=true]{background:linear-gradient(125deg,#286068,#123b41);color:#fffaf0}
+.galleryButton{background:transparent;border:0;border-bottom:1px solid #b8a77c90;border-radius:0;box-shadow:none}
+.galleryButton img{object-fit:contain;background:#eef1eb;aspect-ratio:4/3}
+.galleryButton .cardCopy{padding:10px 2px}
+.galleryButton .cardCopy strong{font:600 25px/1.15 var(--serif)}
+.galleryButton .cardCopy small{color:#42585a}
+.galleryDialogHead button,.galleryDialogNav button{background:#153f44}
+.homeMore a{background:linear-gradient(135deg,#f9f8f4,#e9e8da);color:#1c4145}
+@media(max-width:740px){.feature{grid-template-columns:1fr;gap:18px;padding:15px 0 24px}.feature .cover{aspect-ratio:1.5;max-height:340px}.feature .cover:has(.placeholder){aspect-ratio:auto;min-height:160px}.collectionHero{grid-template-columns:1fr}.collectionHero>div{text-align:left;padding:12px 0 25px}.bookGrid .cardCopy{padding:12px 0}}
