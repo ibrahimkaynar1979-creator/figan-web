@@ -26,6 +26,7 @@ export async function getFigenWorld(){
     // Retain the approved hero/title/cover while accepting editorial metadata.
     const overrides:Partial<AuthorBook>={};
     for(const key of ["description","descriptionEn","publisher","year","genre","isbn","pages"] as const)if(str(m[key]))overrides[key]=str(m[key]);
+    if(row.slug==="arayisin-yolculugu")overrides.year="2027";
     books[books.findIndex(b=>b.slug===row.slug)]={...existing,...overrides,printUrl:safeLink(m.printUrl)||existing.printUrl,...(!existing.featured?{cover:safeLink(row.coverUrl)||existing.cover}: {})};
     continue;
    }
@@ -62,3 +63,4 @@ export const pieces=[
  {slug:"sembol-kolye",title:"Sembol Kolye",summary:"Sembolün anlamını her an yanınızda taşıyabileceğiniz takı yorumu.",position:"52% 78%",category:"Takı koleksiyonu"},
  {slug:"anlam-kitapcigi",title:"Anlam Kitapçığı",summary:"PİNHAN'ın anlamını ve düşünsel dünyasını sözle buluşturan kitapçık.",position:"83% center",category:"Sembolün anlamı"}
 ];
+

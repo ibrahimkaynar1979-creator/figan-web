@@ -1615,3 +1615,70 @@
  .world .hero .mediaBars .heroFormat .formatArrow,.world .content .formatCard .formatArrow,.world .content .collectionSection .pinhanContactArrow{width:30px;height:30px;min-width:30px}
  .world .content .sectionNavSlot .sectionNav>div a small{font-size:9px}
 }
+
+
+/* January Aegean edition: shared home / biography feature language. */
+.world{
+ --paper:#f9f8f4;--ink:#1c4145;--forest:#143f43;--green:#286068;--gold:#ad9365;--line:#c8d2d1;
+ --fy-gold:linear-gradient(130deg,#f8ebca,#d6bc86);
+ --fy-green:linear-gradient(130deg,#286068,#123b41);
+ --fy-cream:linear-gradient(145deg,#fffefa,#eff3f1);
+ --signature-green:var(--fy-green);--signature-gold:var(--fy-gold);--signature-ivory:var(--fy-cream);
+ --fy-dark-lift:inset 0 1px 1px #fff4,0 2px 0 #15393e,0 7px 15px #213c4223;
+}
+.world .header .siteWordmark{color:#19454a!important}
+.world .header{border-bottom-color:#97b0b355}
+.world .heroCopy h1{color:#183f43}
+.world .heroCopy blockquote,.world .heroCopy .credentials{color:#2c555b}
+.world .heroCopy .role{background:#faf9f3d9;border-color:#aebfbc;color:#496468}
+.world .art{background:transparent;overflow:visible}
+.world .heroImage{mask-image:none!important;-webkit-mask-image:none!important;mix-blend-mode:normal;object-fit:contain;object-position:center bottom;transform:none!important;animation:none!important;inset:0 auto auto -11%;width:122%;height:100%;max-width:none;z-index:1}
+.world .artFade{display:none}
+.world .topWrap{position:relative;isolation:isolate}
+.world .topWrap::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;top:0;bottom:0;transform:translateX(-50%);pointer-events:none;background:linear-gradient(180deg,#f9f8f4d9 0%,#f9f8f440 18%,transparent 42%,#f9f8f4 100%),url("/figen-yavuz/aegean-blue-panorama.webp") center top/cover no-repeat;opacity:1;mix-blend-mode:normal;mask-image:linear-gradient(180deg,#000 0%,#000 75%,transparent 100%)}
+.world .hero .rail,.world .content .sectionNav{background:var(--fy-green);border-color:#b9a77d;box-shadow:0 2px 0 #143c42,0 6px 12px #203d4220,inset 0 1px 0 #fff3}
+.world .hero .rail a.railActive,.world .hero .rail a:hover,.world .content .sectionNav>div a[aria-current="location"]{background:var(--fy-gold);color:#143f43;border-color:#d8bd84}
+.world .hero .miniCard,.world .hero .newsBar,.world .content .authorPaths a{background:var(--fy-cream);border-color:#b8b9a6}
+.world .hero .audioBar:not(.collectionBar),.world .hero .mediaBars .heroFormat.signatureGreen,.world .content .formatCard.signatureGreen,.world .content .collectionSection .pinhanContact.signatureGreen{background:var(--fy-green)!important;color:#fffaf0!important;box-shadow:var(--fy-dark-lift)!important}
+.world .hero .collectionBar{background:var(--fy-gold)!important}
+.world .hero .collectionBar .audioCopy strong,.world .hero .collectionBar .audioCopy small,.world .hero .collectionBar .collectionBarMark{color:#173e43!important}
+.world .hero .collectionBar .playBtn,.world .hero .mediaBars .formatArrow,.world .content .formatCard.signatureGold .formatArrow,.world .content .pinhanContact.signatureGold .pinhanContactArrow{background:var(--fy-green);color:#fff6df}
+.world .hero .mediaBars .heroFormat.signatureGold,.world .content .formatCard.signatureGold,.world .content .collectionSection .pinhanContact.signatureGold{background:var(--fy-gold)!important;color:#173e43!important}
+.world .hero .mediaBars .heroFormat.signatureGold small,.world .content .pinhanContact.signatureGold small,.world .content .formatCard.signatureGold small{color:#35565b!important}
+.world .content{--body-copy:#354d50;--quiet-copy:#53686b;--creamCard:var(--fy-cream)}
+.world .content .featureBook,.world .content .about,.world .content .writingNewsletter,.world .content .editorialCard:not(:first-child),.world .content .galleryItem{background:var(--fy-cream);border-color:#b9bbaa}
+.world .content .bookShowcase{background:linear-gradient(90deg,#1d444ab8,#143b42ec 67%,#12353bf7),url("/figen-yavuz/book-world.webp") center/cover no-repeat}
+.world .content .bookAccess>p,.world .content .aboutCopy>p,.world .content .writingNewsletter p{color:#354d50}
+.world .content .bookAccess .detailTextLink{background:#f9f8f4;color:#143f43}
+.world .content .editorialCard:first-child{background:radial-gradient(ellipse at 0 10%,#386771,transparent 65%),var(--fy-green)}
+.world .content .galleryCaption{color:#1c4145}
+.world .content .galleryExpand,.world .content .pinhanSceneZoom{background:#153d43ed}
+.world .content .sectionNavSlot .sectionNav>div a[aria-current="location"]{border-color:#e9d5a5}
+.world .hero .bookArt{background-image:linear-gradient(0deg,#12343b 1%,#1b424bc9 26%,#42433220 67%),url("/bir_sifaci_png.png")}
+.world .hero .miniIcon{color:#1b484d;background:#e7eeee}
+.world .hero .cardCopy strong,.world .hero .newsBar strong{color:#173e43}
+.world .hero .newsIcon{color:#285e65;background:#dfeceb}
+.world .hero .subscribe{background:var(--fy-green);border-color:#b9a77d}
+.world .hero .thumbRail a span{background:linear-gradient(0deg,#12383ee8,transparent)}
+.world .hero .circle{background:var(--fy-green)}
+/* Reuse the exact home panels in the author's biography, without acquiring page-sized spacing. */
+.world.embeddedWorld{min-height:0!important;background:transparent!important;overflow:visible;isolation:auto;width:100%;margin:0;padding:0}
+.world .content.embeddedContent{width:100%;max-width:none;padding:0;margin:0;gap:0;display:block}
+.world .content .transparentCollection .pinhanVisual{background:transparent;border:0;box-shadow:none;overflow:visible}
+.world .content .transparentCollection .pinhanVisual>div:first-child{border-radius:11px 11px 5px 5px;background:var(--fy-green)}
+.world .content .transparentCollection .pinhanScene{background:transparent;border:0;box-shadow:none;border-radius:0;aspect-ratio:3/2}
+.world .content .transparentCollection .pinhanScene img{padding:0;object-fit:contain;filter:drop-shadow(0 6px 4px #34333128)}
+.world .content .transparentCollection .pinhanSceneZoom{bottom:4px}
+.world .content .transparentCollection .pinhanHero{background:linear-gradient(125deg,#f9f4ee,#f6efea 60%,#f3e8e0)}
+.world .content .transparentCollection .pinhanContact{min-height:66px}
+@media(min-width:900px){
+ .world .heroImage{left:-16%;width:132%;height:100%;object-position:center bottom}
+ .world .topWrap::before{background-position:center,center 48%;background-size:100% 100%,cover}
+}
+@media(max-width:899px){
+ .world .art{height:clamp(292px,80vw,430px);margin-bottom:-18px}
+ .world .heroImage{left:-8%;width:116%;height:100%}
+ .world .topWrap::before{height:clamp(390px,94vw,560px);bottom:auto;background-size:100% 100%,auto 100%;background-position:center,left 7% center;mask-image:linear-gradient(180deg,#000 0%,#000 65%,transparent 100%);opacity:.8}
+ .world .art::after{content:"";position:absolute;inset:0 0 0 45%;z-index:0;pointer-events:none;background:url("/figen-yavuz/aegean-blue-panorama.webp") right center/auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent,#000 72%);opacity:.65}
+}
+@media(max-width:375px){.world .art{height:284px}}

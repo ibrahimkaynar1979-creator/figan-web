@@ -9,31 +9,12 @@ import SymbolCountdown from "./SymbolCountdown";
 import SymbolCoverTitle from "./SymbolCoverTitle";
 import NewsletterForm from "./NewsletterForm";
 import {formatDuration} from "./formatDuration";
+import Icon from "./FigenIcon";
+import FeaturedBookPanel from "./FeaturedBookPanel";
 import {ArtLinks, PoetryExcerpt} from "./AuthorEditorial";
 import {publishedBooks} from "./authorContent";
 
-type IconName = "book" | "reader" | "pen" | "compass" | "mail" | "user" | "arrow" | "chevron" | "headphones" | "gallery" | "link" | "menu" | "close" | "play";
-function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  const paths: Record<IconName, React.ReactNode> = {
-    book: <><path d="M12 7c-2.7-2-6-2.6-9-1.5v14c3-1 6.3-.4 9 1.5 2.7-1.9 6-2.5 9-1.5v-14c-3-1.1-6.3-.5-9 1.5Z"/><path d="M12 7v14"/></>,
-    reader: <><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 7h8M8 10h8M8 13h6M8 17h3"/><path d="M5 18h14"/></>,
-    pen: <><path d="m15 5 4 4M4 20l5-1 12-12a2.8 2.8 0 0 0-4-4L5 15l-1 5Z"/></>,
-    compass: <><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></>,
-    mail: <><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></>,
-    user: <><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2.2a7.5 7.5 0 0 1 15 0V21"/></>,
-    arrow: <><path d="M4 12h15m-6-6 6 6-6 6"/></>,
-    chevron: <path d="m9 5 7 7-7 7"/>,
-    headphones: <><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/></>,
-    gallery: <><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 4 4 4-7 5 6"/></>,
-    link: <><path d="m10 14 4-4m-7 7-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 0 1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(2 0)"/></>,
-    menu: <><path d="M4 6h16M4 12h16M4 18h16"/></>,
-    close: <path d="m6 6 12 12M18 6 6 18"/>,
-    play: <path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/>,
-  };
-  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
-}
-
-const heroPortrait = "/figen-yavuz/portrait-izmir-foca-sketch.webp";
+const heroPortrait = "/figen-yavuz/portrait-home-transparent.png";
 const front = "/figen-yavuz/portrait-front.webp";
 const profile = "/figen-yavuz/portrait-profile.webp";
 const bookWorld = "/figen-yavuz/book-world.webp";
@@ -202,7 +183,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
         </header>
         <section className={styles.hero} aria-label={tr("Figen Yavuz","Figen Yavuz")}>
           <div className={styles.art}>
-            <img className={styles.heroImage} src={heroPortrait} alt={tr("Figen Yavuz, Foça ve İzmir çizimleriyle sanatsal portre","Figen Yavuz, artistic portrait with Foça and İzmir sketches")} width={1448} height={1086} fetchPriority="high"/>
+            <img className={styles.heroImage} src={heroPortrait} alt={tr("Figen Yavuz’un renkli portresi","Figen Yavuz, colour portrait")} width={1448} height={1086} fetchPriority="high"/>
             <div className={styles.artFade}/>
           </div>
           <nav className={styles.rail} aria-label={tr("Hızlı erişim","Quick links")}>
@@ -274,27 +255,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
         </section>
         <section className={styles.bookSection} id="kitaplar">
           <div className={styles.sectionHeading}><h2>{tr("Kitaplarım","My books")}</h2></div>
-          {author.books.filter(b=>b.slug===book?.slug).map(b=><article key={b.slug} className={styles.featureBook}>
-            <div className={styles.bookShowcase}>
-              <div className={styles.coverStage}><img src={b.cover} alt={b.title} loading="lazy"/></div>
-              <div className={styles.bookDetail}><span className={styles.bookEdition}>{[b.year,b.slug==="bir-sifacinin-kanadi"?tr("İÇSEL YOLCULUK","INNER JOURNEY"):b.genre].filter(Boolean).join(" · ")}</span><h3>{b.title}</h3><p className={styles.subtitle}>{b.slug==="bir-sifacinin-kanadi"?tr(b.subtitle,"The journey of returning to oneself"):b.subtitle}</p><p className={styles.bookByline}>{author.name}</p></div>
-            </div>
-            <div className={styles.bookAccess}>
-              <p>{en?b.descriptionEn||b.description:b.description}</p>
-              <dl className={styles.bookFacts}>
-                {b.publisher&&<div><dt>{tr("Yayınevi","Publisher")}</dt><dd>{b.publisher}</dd></div>}
-                {b.year && <div><dt>{tr("Yayın yılı","Year")}</dt><dd>{b.year}</dd></div>}
-                {b.reader && <div><dt>{tr("Okuma süresi","Reading time")}</dt><dd>{en && b.slug==="bir-sifacinin-kanadi" ? "~ 1 hr 16 min" : b.reader.estimatedReadTime}</dd></div>}
-                {b.audio && <div><dt>{tr("Sesli kitap süresi","Audio duration")}</dt><dd>{formatDuration(b.audio.duration,en)}</dd></div>}
-              </dl>
-              <div className={styles.bookFormats}>
-                {b.audioUrl && <a className={`${styles.formatCard} ${styles.signatureGreen}`} href={b.audioUrl}><span className={styles.formatIcon}><Icon name="headphones" size={22}/></span><span><strong>{tr("Şimdi dinle","Listen now")}</strong><small>{b.audio ? `22 Audio · ${formatDuration(b.audio.duration,en)}${b.audio.chapters ? " · "+b.audio.chapters+" "+tr("bölüm","chapters") : ""}`:"22 Audio"}</small></span><span className={styles.formatArrow}><Icon name="play" size={18}/></span></a>}
-                {b.readerUrl && <a className={`${styles.formatCard} ${styles.formatReader} ${styles.signatureGold}`} href={b.readerUrl}><span className={styles.formatIcon}><Icon name="reader" size={22}/></span><span><strong>{tr("Şimdi oku","Read now")}</strong><small>{b.reader ? `22 Reader · ${b.reader.chapterCount} ${tr("bölüm","chapters")} · ${b.reader.format}`:"22 Reader"}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>}
-                {b.printUrl && <a className={`${styles.formatCard} ${styles.printFormat}`} href={b.printUrl} target="_blank" rel="noreferrer"><span className={styles.formatIcon}><Icon name="book" size={23}/></span><span><strong>{tr("Basılı kitap hakkında bilgi","Printed book information")}</strong><small>{tr("WhatsApp ile iletişim","Contact via WhatsApp")}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>}
-              </div>
-              <a className={styles.detailTextLink} href={root+"/kitaplar/"+b.slug}>{tr("Kitap detayını incele","Explore the book (Turkish)")} <Icon name="arrow" size={17}/></a>
-            </div>
-          </article>)}
+          {book&&<FeaturedBookPanel book={book} authorName={author.name} en={en}/>}
           {author.books.some(b=>b.slug!==book?.slug&&!publishedBooks.some(p=>p.slug===b.slug)) && <div className={styles.otherBooks}><h3>{tr("Diğer eserler","Other books")}</h3><div className={styles.bookShelf}>{author.books.filter(b=>b.slug!==book?.slug&&!publishedBooks.some(p=>p.slug===b.slug)).map(b=><a key={b.slug} href={root+"/kitaplar/"+b.slug}><span className={styles.shelfCover}>{b.cover?<img src={b.cover} alt={b.title} loading="lazy"/>:<strong>{b.title}</strong>}</span><strong>{b.title}</strong><span>{tr("Eseri keşfet","Explore book")} <Icon name="arrow" size={15}/></span></a>)}</div></div>}
           <div className={moreStyles.homeMore}><a href={root+"/kitaplar"}>{tr("Tüm kitaplarım","All books")} <Icon name="arrow" size={17}/></a></div>
         </section>
@@ -355,5 +316,6 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     </main>
   );
 }
+
 
 

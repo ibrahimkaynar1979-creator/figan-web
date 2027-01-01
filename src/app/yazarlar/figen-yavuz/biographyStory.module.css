@@ -269,3 +269,27 @@
 /* Global scroll padding already reserves the sticky navigation. */
 .story section[id]{scroll-margin-top:0!important}
 .bioPortrait{height:auto}
+
+
+/* The approved home panels are reused here. No secondary biography portrait. */
+.story{--paper:#f9f8f4;--ink:#1c4145;--muted:#354d50}
+.openingTitle{display:block}
+.openingTitle h2{max-width:12ch}
+.story>.collectionFeature{display:block;background:transparent;border:0;padding-block:clamp(36px,4.4vw,64px)}
+.featuredBookEmbed{grid-column:1/-1;margin:10px 0 0;min-width:0}
+.credentials .groupTitle{font-size:clamp(30px,2.6vw,39px);margin-bottom:18px}
+.credentials h4{font:600 clamp(23px,2.05vw,28px)/1.16 var(--serif);letter-spacing:-.018em;margin:0 0 11px;color:var(--ink)}
+.credentials article{padding:16px 0 20px}
+.credentials ul{gap:8px}
+.credentials li{font:450 15px/1.65 var(--sans);padding:0}
+.credentials li::before{display:none}
+@media(min-width:1100px){
+ .timeline{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .timeline li h3{font-size:clamp(20px,1.55vw,24px)}
+}
+@media(max-width:900px){
+ .openingTitle h2{max-width:none}
+ .credentials .groupTitle{font-size:31px}
+ .credentials h4{font-size:24px}
+ .featuredBookEmbed{grid-column:auto}
+}

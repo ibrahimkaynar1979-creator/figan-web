@@ -2,6 +2,11 @@ import type {AuthorBook} from "../../_data/authors";
 import {safeLink,type Content} from "./worldData";
 import {authorIntro,biographyChapters,education,timeline,publisherIntro,publisherServices,forthcomingBooks,artCategories,publishedBooks,poemExcerpt} from "./authorContent";
 import styles from "./biographyStory.module.css";
+import home from "./page.module.css";
+import SymbolCountdown from "./SymbolCountdown";
+import SymbolCoverTitle from "./SymbolCoverTitle";
+import Icon from "./FigenIcon";
+import FeaturedBookPanel from "./FeaturedBookPanel";
 const root="/yazarlar/figen-yavuz";
 const art="/figen-yavuz/";
 const [early,first,writing,artistic]=biographyChapters;
@@ -18,12 +23,12 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
  const historical=publishedBooks.map(item=>({...item,...books.find(b=>b.slug===item.slug)}));
  return <div className={styles.story}>
   <section id="biyografi" className={styles.opening}>
-   <div className={styles.openingTitle}><h2>Yazar ve şair kimliği</h2><img className={styles.bioPortrait} src={art+"portrait-front.webp"} alt="Figen Yavuz portresi" width={864} height={1152} loading="lazy"/></div>
+   <div className={styles.openingTitle}><h2>Yazar ve şair kimliği</h2></div>
    <div className={styles.openingText}>{authorIntro.slice(1,3).map((p,i)=><p key={i}>{p}</p>)}</div>
   </section>
   <section id="zaman-cizelgesi" className={styles.chronicle} aria-label="Yazarlık yolculuğu">
    <div className={styles.chronicleTitle}><h2>Bir Yazarlık Yolculuğu</h2></div>
-   <ol className={styles.timeline}>{timeline.map(item=><li key={item.year} className={item.year==="2027"?styles.planned:undefined}><a href={milestones[item.year]}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.year==="2027"?"Planlanan lansman · 19 Şubat 2027":item.description}</p></div><span className={styles.timelineArrow} aria-hidden="true">→</span></a></li>)}</ol>
+   <ol className={styles.timeline}>{timeline.map(item=><li key={item.title} className={item.title==="By Fi Collection · SYMBOL"?styles.planned:undefined}><a href={item.title==="Arayışın Yolculuğu"?root+"/kitaplar/arayisin-yolculugu":milestones[item.year]}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.title==="By Fi Collection · SYMBOL"?"Planlanan lansman · 19 Şubat 2027":item.description}</p></div><span className={styles.timelineArrow} aria-hidden="true">→</span></a></li>)}</ol>
   </section>
   <div className={styles.spread}>
    <section id="yazarlik" className={styles.early}>
@@ -46,19 +51,27 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
     <div className={styles.artLinks}>{artCategories.map(c=>{const work=gallery.find(g=>g.kind==="gallery"&&g.published&&safeLink(g.image)&&[c.category,c.title,c.slug].some(v=>v.toLocaleLowerCase("tr")===(g.category||"").toLocaleLowerCase("tr")));return <a key={c.slug} href={root+"/galeri/"+c.slug}>{work&&<img src={safeLink(work.image)} alt={work.title} loading="lazy"/>}<div><h3>{c.title}</h3><p>{c.summary}</p></div><span aria-hidden="true">→</span></a>})}</div>
    </div>
   </section>
-  <section id="by-fi-collection" className={styles.collectionFeature} aria-label="By Fi Collection SYMBOL">
-   <a href={root+"/by-fi-collection/symbol"} className={styles.collectionVisual}><img src={art+"symbol-collection-2027.webp"} alt="By Fi Collection SYMBOL serisinin üç kitaplık koleksiyon görseli" width={1536} height={1024} loading="lazy"/></a>
-   <div className={styles.collectionCaption}>
-    <p className={styles.collectionBrand}>By Fi Collection</p><h2>SYMBOL</h2><p className={styles.collectionSubtitle}>Görünmeyenin Görsel Dili</p>
-    <p className={styles.launchDate}><time dateTime="2027-02-19">19 Şubat 2027</time> · Planlanan lansman</p>
-    <a href={root+"/by-fi-collection/symbol"} className={styles.primary}>Koleksiyonu keşfedin <span aria-hidden="true">→</span></a>
-    <a href={root+"/iletisim?konu=symbol"} className={styles.textLink}>Koleksiyon hakkında bilgi al <span aria-hidden="true">→</span></a>
-   </div>
+  <section id="by-fi-collection" className={styles.collectionFeature} aria-labelledby="biography-symbol-title">
+   <div className={`${home.world} ${home.embeddedWorld}`}><div className={`${home.content} ${home.embeddedContent}`}>
+    <div className={`${home.collectionSection} ${home.transparentCollection}`}>
+     <div className={home.pinhanHero}>
+      <div className={home.pinhanVisual}>
+       <SymbolCountdown/>
+       <a href={art+"symbol-trio-transparent.png"} target="_blank" rel="noreferrer" className={home.pinhanScene} aria-label="SYMBOL koleksiyon görselini büyüt"><img src={art+"symbol-trio-transparent.png"} width={1536} height={1024} alt="By Fi Collection SYMBOL serisinin üç kitabı" loading="lazy"/><span className={home.pinhanSceneZoom}><Icon name="gallery" size={17}/>Görseli büyüt</span></a>
+      </div>
+      <div className={home.pinhanIdentity}><SymbolCoverTitle id="biography-symbol-title"/></div>
+      <div className={home.pinhanActions}>
+       <a className={`${home.pinhanContact} ${home.signatureGold}`} href={root+"/by-fi-collection/symbol"}><span className={home.pinhanContactIcon}><Icon name="compass" size={22}/></span><span><strong>Koleksiyonu keşfet</strong><small>By Fi Collection · SYMBOL</small></span><span className={home.pinhanContactArrow}><Icon name="arrow" size={20}/></span></a>
+       <a className={`${home.pinhanContact} ${home.signatureGreen}`} href={root+"/iletisim?konu=symbol"}><span className={home.pinhanContactIcon}><Icon name="mail" size={22}/></span><span><strong>Koleksiyon hakkında bilgi al</strong><small>By Fi Collection · SYMBOL</small></span><span className={home.pinhanContactArrow}><Icon name="arrow" size={20}/></span></a>
+      </div>
+     </div>
+    </div>
+   </div></div>
   </section>
   <section id="kitap-gecmisi" className={styles.books} aria-label="Edebî eserlerim">
    <h2 className={styles.booksTitle}>Kitaplarım</h2><div className={styles.bookShelf}><h2>Yayımlanmış kitaplarım</h2><div className={styles.bookList}>{historical.map(b=><a key={b.slug} href={root+"/kitaplar/"+b.slug}>{b.cover?<img className={styles.bookThumb} src={b.cover} alt="" loading="lazy"/>:<time>{b.year}</time>}<div><h3>{b.title}</h3><p>{[b.cover&&b.year,b.genre,b.publisher].filter(Boolean).join(" · ")}</p></div><span aria-hidden="true">→</span></a>)}</div></div>
-   <div className={styles.upcoming}><h2>Hazırlanmakta olan eserler</h2><ul>{forthcomingBooks.map((title,i)=><li key={title}><h3>{title}</h3><p>{i===0?"Basılı yayın hazırlığında":"Hazırlık aşamasında"}</p></li>)}</ul></div>
-   {featured&&<article className={styles.digitalFeature}>{featured.cover&&<a className={styles.digitalCover} href={root+"/kitaplar/"+featured.slug}><img src={featured.cover} alt={featured.title} loading="lazy"/></a>}<div className={styles.digitalCopy}><p className={styles.digitalLabel}>Öne çıkan dijital yayın</p><h3>{featured.title}</h3>{featured.subtitle&&<p>{featured.subtitle}</p>}<div className={styles.digitalActions}>{featured.readerUrl&&<a className={styles.gold} href={featured.readerUrl}>Şimdi oku <span aria-hidden="true">→</span></a>}{featured.audioUrl&&<a className={styles.primary} href={featured.audioUrl}>Şimdi dinle <span aria-hidden="true">▶</span></a>}</div></div></article>}<a href={root+"/kitaplar"} className={styles.gold}>Tüm kitaplarım ve dijital yayınlarım <span aria-hidden="true">→</span></a>
+   <div className={styles.upcoming}><h2>Hazırlanmakta olan eserler</h2><ul>{forthcomingBooks.map(title=><li key={title}><h3>{title}</h3><p>Hazırlık aşamasında</p></li>)}</ul></div>
+   {featured&&<div className={styles.featuredBookEmbed}><div className={`${home.world} ${home.embeddedWorld}`}><div className={`${home.content} ${home.embeddedContent}`}><FeaturedBookPanel book={featured}/></div></div></div>}<a href={root+"/kitaplar"} className={styles.gold}>Tüm kitaplarım ve dijital yayınlarım <span aria-hidden="true">→</span></a>
   </section>
   <section id="egitim" className={styles.education}>
    <h2>Eğitim ve Yetkinlikler</h2>
@@ -76,3 +89,4 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
   <nav className={styles.endLinks} aria-label="Figen Yavuz eserleri"><a className={styles.textLink} href={root+"/kitaplar"}>Kitaplarım →</a><a className={styles.textLink} href={root+"/galeri"}>Sanatsal çalışmalarım →</a><a className={styles.textLink} href={root+"/yazilar"}>Yazarın Defteri →</a></nav>
  </div>
 }
+
