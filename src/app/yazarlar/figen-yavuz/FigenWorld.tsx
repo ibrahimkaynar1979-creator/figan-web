@@ -51,14 +51,14 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const sections = ["by-fi-collection", "kitaplar", "galeri", "calismalar"];
+        const sections = ["by-fi-collection", "kitaplar", "hakkinda-tanitim", "galeri", "calismalar"];
         const slot = navSlot.current?.getBoundingClientRect();
         const dock = slot && slot.top <= 8 ? {left:Math.round(slot.left*100)/100,width:Math.round(slot.width*100)/100} : null;
         setNavDocked(previous => previous?.left===dock?.left && previous?.width===dock?.width ? previous : dock);
         const navBottom = dock ? 64 : Math.max(0, Math.min(slot?.bottom ?? 64, 82));
         const threshold = navBottom + Math.min(180, window.innerHeight * .22);
         const active = sections.filter(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= threshold).pop();
-        setVisibleSection(active ? "#" + active : "");
+        setVisibleSection(active === "hakkinda-tanitim" ? "/yazarlar/figen-yavuz/hakkinda" : active ? "#" + active : "");
       });
     };
     update();
