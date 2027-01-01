@@ -18,7 +18,7 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
  const historical=publishedBooks.map(item=>({...item,...books.find(b=>b.slug===item.slug)}));
  return <div className={styles.story}>
   <section id="biyografi" className={styles.opening}>
-   <div className={styles.openingTitle}><h2>Yazar ve şair kimliği</h2><img className={styles.bioPortrait} src={art+"portrait-front.webp"} alt="Figen Yavuz portresi" loading="lazy"/></div>
+   <div className={styles.openingTitle}><h2>Yazar ve şair kimliği</h2><img className={styles.bioPortrait} src={art+"portrait-front.webp"} alt="Figen Yavuz portresi" width={864} height={1152} loading="lazy"/></div>
    <div className={styles.openingText}>{authorIntro.slice(1,3).map((p,i)=><p key={i}>{p}</p>)}</div>
   </section>
   <section id="zaman-cizelgesi" className={styles.chronicle} aria-label="Yazarlık yolculuğu">
@@ -47,7 +47,7 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
    </div>
   </section>
   <section id="by-fi-collection" className={styles.collectionFeature} aria-label="By Fi Collection SYMBOL">
-   <a href={root+"/by-fi-collection/symbol"} className={styles.collectionVisual}><img src={art+"symbol-collection-2027.webp"} alt="By Fi Collection SYMBOL serisinin üç kitaplık koleksiyon görseli" loading="lazy"/></a>
+   <a href={root+"/by-fi-collection/symbol"} className={styles.collectionVisual}><img src={art+"symbol-collection-2027.webp"} alt="By Fi Collection SYMBOL serisinin üç kitaplık koleksiyon görseli" width={1536} height={1024} loading="lazy"/></a>
    <div className={styles.collectionCaption}>
     <p className={styles.collectionBrand}>By Fi Collection</p><h2>SYMBOL</h2><p className={styles.collectionSubtitle}>Görünmeyenin Görsel Dili</p>
     <p className={styles.launchDate}><time dateTime="2027-02-19">19 Şubat 2027</time> · Planlanan lansman</p>

@@ -265,3 +265,6 @@
  .digitalFeature{grid-column:auto;padding:19px 12px;gap:15px;align-items:flex-start}.digitalCover{width:83px}.digitalCopy h3{font-size:28px}.digitalActions{gap:8px}.digitalActions a{width:100%;min-width:0;padding:10px;min-height:44px;font-size:12px}
 }
 @media(max-width:380px){.openingTitle{grid-template-columns:minmax(0,1fr) 77px}.bioPortrait{width:77px}.timeline li a{grid-template-columns:49px minmax(0,1fr) 13px}.timeline li a time{font-size:27px}.timeline li h3{font-size:20px}.digitalCover{width:67px}}
+
+/* Global scroll padding is 98px desktop and 76px mobile; avoid double offset. */
+.story section[id]{scroll-margin-top:0!important}
