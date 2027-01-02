@@ -1,3 +1,4 @@
+import prose from "./authorProse.module.css";
 import {preload} from "react-dom";
 import type {AuthorProfile} from "../../_data/authors";
 import type {Content} from "./worldData";
@@ -11,7 +12,7 @@ const menu=[{href:root,label:"Ana Sayfa"},...nav,{href:root+"/siirler",label:"Ş
 export default function BiographyPage({author,managed,gallery=[],publisherHref}:{author:AuthorProfile;managed?:Content;gallery?:Content[];publisherHref:string}){
  preload("/figen-yavuz/portrait-profile-transparent.png",{as:"image",fetchPriority:"high"});
  const book=author.books.find(b=>b.featured)||author.books[0];
- return <main id="fy-editorial-top" lang="tr" className={styles.page}>
+ return <main id="fy-editorial-top" lang="tr" className={styles.page+" "+prose.scope}>
   <div className={styles.masthead}>
     <header className={styles.header}>
       <a href={root} className={styles.brand} aria-label="Figen Yavuz ana sayfası">figenyavuz.com</a>
@@ -28,9 +29,9 @@ export default function BiographyPage({author,managed,gallery=[],publisherHref}:
        <div className={styles.heroCopy}>
         <span className={styles.role}>YAZAR · ŞAİR · YAYINCI</span>
         <h1>Figen Yavuz</h1>
-        <p className={styles.heroSubtitle}>Yazarlık ve sanat yolculuğum</p>
+        <p data-fy-align="display" className={styles.heroSubtitle}>Yazarlık ve sanat yolculuğum</p>
         <p className={styles.intro}>{author.bio}</p>
-        <p className={styles.roles}>22 Yayınevi’nin kurucu ortağı · Ressam · Mandala ve sembol sanatçısı</p>
+        <p data-fy-align="display" className={styles.roles}>22 Yayınevi’nin kurucu ortağı · Ressam · Mandala ve sembol sanatçısı</p>
         <div className={styles.heroActions}><a className={styles.primary} href="#zaman-cizelgesi"><span>Yazarlık yolculuğum</span><span aria-hidden="true">↓</span></a><a className={styles.gold} href="#kitap-gecmisi"><span>Kitaplarım</span><span aria-hidden="true">↓</span></a></div>
         <a className={styles.contact} href={root+"/iletisim"}>İletişime geçin <span aria-hidden="true">→</span></a>
        </div>

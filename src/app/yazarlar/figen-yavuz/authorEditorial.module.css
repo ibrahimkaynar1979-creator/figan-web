@@ -193,3 +193,19 @@
 .artLinks h3{font:600 clamp(25px,3vw,35px)/1.15 var(--fy-serif)}
 .poetry .quote{border:0;background:transparent;box-shadow:none;border-block:1px solid #b9a77b90}
 @media(max-width:740px){.catalog,.artLinks{grid-template-columns:1fr}.catalog{gap:32px}.catalog .bookRow{grid-template-columns:52px minmax(0,1fr) 15px;gap:10px}.catalog .section h2{margin-bottom:16px;font-size:33px}}
+
+
+/* One editorial art and book system, shared by the home and inner pages. */
+.artLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px auto 0}
+.artLinks>a{display:grid;grid-template-columns:58px minmax(0,1fr) 34px;align-items:center;gap:15px;min-height:124px;padding:19px 18px;background:linear-gradient(135deg,#faf8f0,#edf2ee);border:1px solid #bdaf8c;border-radius:15px;box-shadow:0 3px 0 #bbaf8d44;text-decoration:none;transition:background .2s,box-shadow .2s}
+.artLinks>a:hover{background:#f1e8d2;box-shadow:0 3px 0 #ab9465}
+.artLinks>a h3{font:600 clamp(25px,2.4vw,32px)/1.08 var(--fy-serif);margin:0 0 7px}
+.artLinks>a p{font-size:14px;line-height:1.5;margin:0;color:#41595a}
+.artLinks>a .artIcon{width:58px;height:58px;display:grid;place-items:center;border:1px solid #b7aa83;border-radius:13px;background:linear-gradient(130deg,#e8e6d4,#f7f3e7);color:#1e4a4e;overflow:hidden}
+.artLinks .artIcon img{width:100%;height:100%;object-fit:cover}
+.artLinks>a .artArrow{width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(135deg,#2d6269,#174148);border:1px solid #c1ae7e;border-radius:50%;color:#fff9eb}
+.catalog{gap:24px}
+.catalog>.section{min-width:0;background:linear-gradient(145deg,#faf9f4,#eef2ee);padding:clamp(17px,2.5vw,30px);border:1px solid #c6b997;border-radius:16px;box-shadow:0 3px 0 #baa98745}
+.catalog .bookRow,.catalog .upcoming article{padding:16px 5px}
+@media(max-width:780px){.artLinks,.catalog{grid-template-columns:1fr;gap:13px}.artLinks>a{grid-template-columns:48px minmax(0,1fr) 30px;min-height:98px;padding:14px 12px;gap:11px}.artLinks>a .artIcon{width:48px;height:48px}.artLinks>a .artArrow{width:30px;height:30px}.artLinks>a h3{font-size:25px}.catalog .section h2{font-size:31px}}
+

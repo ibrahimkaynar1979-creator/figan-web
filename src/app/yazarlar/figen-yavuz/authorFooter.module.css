@@ -17,3 +17,12 @@
 @media(min-width:850px){.footer .inner{grid-template-columns:.7fr 1.3fr;gap:28px 36px}.footer .identity{align-items:flex-start;text-align:left}.links{border-top:0;border-left:1px solid #e5ce9640;padding:0 0 0 36px}.bottom{grid-column:1/-1}}
 @media(max-width:540px){.links{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.links nav:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;border-top:1px solid #d9c28b32;padding-top:14px}.links nav:last-child h3{grid-column:1/-1}.footer{padding:33px 20px 22px}.identity strong{font-size:32px}.links a{min-height:40px!important}}
 
+
+
+.footer{padding:clamp(35px,5vw,64px) 20px 26px;border-top:1px solid #c4ad77}
+.footer .identity{gap:12px;justify-content:flex-start}
+.footer .identity strong{font-size:clamp(32px,3vw,43px);font-weight:600;color:#fff9ed}
+.footer .links h3{font-size:24px;font-weight:600}
+.footer .links a:hover{color:#eacb8e;text-decoration:none}
+.footer .bottom a{border-radius:12px;background:#efdcb0;color:#183f43;font-weight:650;box-shadow:0 2px 0 #a78c57}
+

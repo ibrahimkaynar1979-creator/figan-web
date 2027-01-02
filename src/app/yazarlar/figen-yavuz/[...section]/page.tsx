@@ -1,5 +1,6 @@
 import type {Metadata} from "next";
-import {notFound} from "next/navigation";
+import {notFound,redirect} from "next/navigation";
+import BookExperience from "../BookExperience";
 import EditorialFrame from "../EditorialFrame";
 import {assets,root,getFigenWorld,contentRows,journal,pieces,safeLink} from "../worldData";
 import type {AuthorBook} from "../../../_data/authors";
@@ -40,11 +41,12 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 }
 export default async function Page({params}:Props){
  const path=(await params).section;const [section,slug,pieceSlug]=path;const info=sections[section];if(!info)notFound();
+ if(section==="by-fi-collection"&&path.length===1)redirect(root+"/by-fi-collection/symbol");
  const author=await getFigenWorld();const content=await contentRows();
  const additional=content.filter(c=>c.kind==="collection"&&c.slug!=="pinhan");
  let body:React.ReactNode;
  if(section==="kitaplar"){
-  if(path.length===1){const featured=author.books.find(b=>b.featured)||author.books[0];const others=author.books.filter(b=>b.slug!==featured?.slug&&!publishedBooks.some(p=>p.slug===b.slug));body=<><Head title={info[0]} description={info[1]}/>{featured&&<FeaturedPanel book={featured}/>}<BookCatalog books={author.books}/>{others.length>0&&<div className={s.block}><h2 className={s.sectionTitle}>Diğer eserler</h2><div className={s.bookGrid}>{others.map(b=><BookCard key={b.slug} book={b}/>)}</div></div>}</>}
+  if(path.length===1){const featured=author.books.find(b=>b.featured)||author.books[0];const others=author.books.filter(b=>b.slug!==featured?.slug&&!publishedBooks.some(p=>p.slug===b.slug));body=<><Head title={info[0]} description={info[1]}/>{featured&&<BookExperience book={featured} authorName={author.name}/>}<BookCatalog books={author.books}/>{others.length>0&&<div className={s.block}><h2 className={s.sectionTitle}>Diğer eserler</h2><div className={s.bookGrid}>{others.map(b=><BookCard key={b.slug} book={b}/>)}</div></div>}</>}
   else if(path.length===2){const book=author.books.find(b=>b.slug===slug);if(!book)notFound();const facts=[["Yazar",author.name],["Yayınevi",book.publisher],["Yayın yılı",book.year],["Tür",book.genre],["Dil",book.language],["ISBN",book.isbn],["Sayfa sayısı",book.pages],["Okuma süresi",book.reader?.estimatedReadTime],["Sesli kitap",formatDuration(book.audio?.duration)]].filter(([,v])=>v);body=<>{book.featured?<FeaturedPanel book={book} detailPage/>:<div className={s.feature}>{book.cover?<Cover book={book}/>:<div className={s.cover}><div className={s.placeholder}><small>Yayımlanmış eser</small><p>{book.year}</p>{book.title}</div></div>}<div className={s.detail}><span className={s.kicker}>{book.genre||"Eser"}</span><h1>{book.title}</h1>{book.subtitle&&<p>{book.subtitle}</p>}<p>{author.name}</p><Formats book={book}/></div></div>}<div className={s.block}><h2 className={s.sectionTitle}>Eser hakkında</h2>{book.description&&<p className={s.prose}>{book.description}</p>}<dl className={s.facts}>{facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>{book.slug==="bir-sifacinin-kanadi"&&<a className={e.secondary} href={root+"/yazilar/arayisin-yolculugu"}>İlk bölümden seçkiyi oku →</a>}</div>{author.books.length>1&&<div className={s.block}><h2 className={s.sectionTitle}>Diğer eserler</h2><div className={s.bookGrid}>{author.books.filter(b=>b.slug!==slug).map(b=><BookCard key={b.slug} book={b}/>)}</div></div>}<div className={s.more}><a className={e.secondary} href={root+"/kitaplar"}>← Bütün kitaplar</a></div></>}
   else notFound();
  }else if(section==="by-fi-collection"){
@@ -57,7 +59,7 @@ export default async function Page({params}:Props){
  if(path.length>2||slug&&!category)notFound();
  const managed=artworkEntries(content);
  if(category){const items=managed.filter(c=>[category.category,category.title,category.slug].some(value=>value.toLocaleLowerCase("tr")===c.category.toLocaleLowerCase("tr")));body=<><Head title={category.title} description={category.summary}/>{items.length?<GalleryView items={items}/>:<div className={s.notice}><p>Bu kategorideki eserler yayıma hazırlandıkça burada yer alacaktır.</p></div>}<div className={s.more}><a className={e.secondary} href={root+"/galeri"}>← Tüm sanat çalışmaları</a></div></>;}
- else {body=<><Head title="Sanatsal Çalışmalarım" description="Resim, mandala, sembol ve diğer yaratıcı projeler."/><ArtLinks/>{managed.length>0?<div className={s.block}><GalleryView items={managed}/></div>:<div className={s.notice}><p>Yayımlanan özgün çalışmalar burada sergilenecek.</p></div>}<div className={e.relatedLinks}><a href={root+"/kitaplar"}>Kitaplarım →</a><a href={root+"/by-fi-collection/symbol"}>By Fi Collection · SYMBOL →</a></div></>;}
+ else {body=<><Head title="Sanatsal Çalışmalarım" description="Resim, mandala, sembol ve diğer yaratıcı projeler."/><ArtLinks artworks={managed}/>{managed.length>0?<div className={s.block}><GalleryView items={managed}/></div>:<div className={s.notice}><p>Yayımlanan özgün çalışmalar burada sergilenecek.</p></div>}<div className={e.relatedLinks}><a href={root+"/kitaplar"}>Kitaplarım →</a><a href={root+"/by-fi-collection/symbol"}>By Fi Collection · SYMBOL →</a></div></>;}
 
  }else if(section==="siirler"){
  if(path.length>2)notFound();

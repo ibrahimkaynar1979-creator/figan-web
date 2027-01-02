@@ -37,7 +37,7 @@ export default function BirSifacininKanadiReader() {
   const [theme, setTheme] = useState<Theme>("cream");
   const [fontSize, setFontSize] = useState(22);
   const [readerFont, setReaderFont] = useState<ReaderFont>("serif");
-  const [textAlign, setTextAlign] = useState<TextAlign>("left");
+  const [textAlign, setTextAlign] = useState<TextAlign>("justify");
   const [panel, setPanel] = useState<Panel>(null);
   const [bookmarks, setBookmarks] = useState<ReaderBookmark[]>([]);
   const [notes, setNotes] = useState<Record<string, string>>({});

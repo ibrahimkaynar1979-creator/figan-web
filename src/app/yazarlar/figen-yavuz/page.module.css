@@ -1725,3 +1725,7 @@
 .world .pinhanScene,.world .galleryItem{cursor:default!important}
 .world .pinhanScene:hover img,.world .galleryItem:hover img{transform:none!important}
 .world .aboutCopy p,.world .hero .intro,.world .featuredDescription,.world .writingNewsletter p,.world article p,.world .pinhanIdentity p{text-align:justify;hyphens:auto}
+
+/* Display typography should not acquire stretched inter-word spaces. */
+.world .bookDetail .subtitle,.world .bookDetail .bookByline{text-align:left!important;word-spacing:normal;text-align-last:left}
+

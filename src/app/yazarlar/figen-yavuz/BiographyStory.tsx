@@ -1,12 +1,13 @@
 import type {AuthorBook} from "../../_data/authors";
 import {safeLink,type Content} from "./worldData";
-import {authorIntro,biographyChapters,education,timeline,publisherIntro,publisherServices,forthcomingBooks,artCategories,publishedBooks,poemExcerpt} from "./authorContent";
+import {authorIntro,biographyChapters,education,timeline,publisherIntro,publisherServices,forthcomingBooks,publishedBooks,poemExcerpt} from "./authorContent";
 import styles from "./biographyStory.module.css";
 import home from "./page.module.css";
 import SymbolCountdown from "./SymbolCountdown";
 import SymbolCoverTitle from "./SymbolCoverTitle";
 import Icon from "./FigenIcon";
 import FeaturedBookPanel from "./FeaturedBookPanel";
+import {ArtLinks} from "./AuthorEditorial";
 const root="/yazarlar/figen-yavuz";
 const art="/figen-yavuz/";
 const serviceRoutes=[{href:"/basili-kitap-yayini",icon:"book"},{href:"/e-kitap-yayini",icon:"reader"},{href:"/sesli-kitap",icon:"headphones"},{href:"/#surec",icon:"pen"},{href:"/yazar-sitesi",icon:"user"}] as const;
@@ -49,7 +50,7 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
    <div className={styles.artHeader}><h2>Sanatsal ve düşünsel yaklaşımım</h2><div className={styles.artReading}><p className={styles.artLead}>{artistic.paragraphs[0]}</p><Paragraphs chapter={artistic} from={1} to={2}/><More chapter={artistic} from={2} label="Sanat ve düşünce yolculuğumun devamı"/></div></div>
    <div className={styles.artIndex}>
     <div className={styles.artIndexHeading}><h2>Sanatsal çalışmalarım</h2><a href={root+"/galeri"} className={styles.textLink}>Galeriyi keşfedin <span aria-hidden="true">→</span></a></div>
-    <div className={styles.artLinks}>{artCategories.map(c=>{const work=gallery.find(g=>g.kind==="gallery"&&g.published&&safeLink(g.image)&&[c.category,c.title,c.slug].some(v=>v.toLocaleLowerCase("tr")===(g.category||"").toLocaleLowerCase("tr")));return <a key={c.slug} href={root+"/galeri/"+c.slug}>{work&&<img src={safeLink(work.image)} alt={work.title} loading="lazy"/>}<div><h3>{c.title}</h3><p>{c.summary}</p></div><span aria-hidden="true">→</span></a>})}</div>
+    <ArtLinks artworks={gallery.filter(g=>g.kind==="gallery"&&g.published&&safeLink(g.image)).map(g=>({title:g.title,image:safeLink(g.image)!,category:g.category||""}))}/>
    </div>
   </section>
   <section id="by-fi-collection" className={styles.collectionFeature} aria-labelledby="biography-symbol-title">
@@ -83,7 +84,7 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
    <p className={styles.note}>Spiritüel ve enerji çalışmaları, Figen Yavuz’un kişisel eğitimleri ve araştırma alanlarıdır; tıbbi bir tedavi iddiası taşımaz.</p>
   </section>
   <section id="yayincilik" className={styles.publisher}>
-   <div className={styles.publisherHeading}><p>Kurucu ortak · Yayıncı</p><h2 className={styles.publisherLogo}><img src="/22_yayinevi_logo_1.png" alt="22 Yayınevi" width={420} height={140} loading="lazy"/></h2><a className={styles.primary} href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div>
+   <div className={styles.publisherHeading}><p data-fy-align="display">Kurucu ortak · Yayıncı</p><h2 className={styles.publisherLogo}><img src="/22_yayinevi_logo_1.png" alt="22 Yayınevi" width={420} height={140} loading="lazy"/></h2><a className={styles.primary} href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div>
    <div className={styles.publisherBody}><p>{publisherIntro}</p><ul>{publisherServices.map((service,i)=><li key={service}><a className={styles.publisherService} href={publisherHref.replace(/\/$/,"")+serviceRoutes[i].href}><Icon name={serviceRoutes[i].icon} size={20}/><span>{service}</span><Icon name="arrow" size={17}/></a></li>)}</ul><p>Temel çalışma alanımız, yazarların eserlerini yayıma hazırlamak, farklı yayın formatlarında okuyucularla buluşturmak ve yazarlık yolculuklarını desteklemektir.</p></div>
   </section>
   {managed?.body&&<section className={styles.managed}><h2>{managed.title}</h2>{managed.body.split(/\n\s*\n/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}</section>}

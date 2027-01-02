@@ -20,3 +20,10 @@
 .more{display:flex;justify-content:center;margin:28px 0 0}
 .more a{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:13px 20px;min-height:48px;border:1px solid #b8a77c;border-radius:11px;background:linear-gradient(125deg,#286068,#123b41);box-shadow:0 2px 0 #b8a77c;color:#fffaf0!important;font:700 14px "Manrope Variable",Arial,sans-serif;text-decoration:none}
 @media(max-width:740px){.spread{grid-template-columns:1fr;gap:28px}.featureCopy{padding:22px 18px}.featureCopy h2{font-size:clamp(35px,9vw,47px)}.index>h2{font-size:34px}.entry a{padding:15px 0}.featureCopy blockquote{font-size:26px}.more{margin-top:21px}}
+
+
+.featured{border:1px solid #b8a77c;border-radius:16px;overflow:hidden;box-shadow:0 3px 0 #b6a78255}
+.entry{border:1px solid #c2b693;border-radius:13px;background:linear-gradient(135deg,#fbf9f1,#eef2ee);margin-bottom:10px;box-shadow:0 2px 0 #b6a78235}
+.entry a{padding:17px 15px}
+.poetry{padding:12px 10px}
+

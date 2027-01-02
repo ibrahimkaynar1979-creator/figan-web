@@ -1,0 +1,11 @@
+/* Only prose is justified; the typographic hierarchy, verse and UI remain intact. */
+.scope p:not([data-fy-align="display"]):not(blockquote p){
+ text-align:justify!important;
+ text-align-last:left;
+ hyphens:auto;
+ -webkit-hyphens:auto;
+ overflow-wrap:break-word;
+ word-spacing:normal;
+}
+.scope article li:not(:has(a)):not(:has(button)),.scope section li:not(:has(a)):not(:has(button)){text-align:justify;hyphens:auto;overflow-wrap:break-word}
+.scope blockquote{letter-spacing:normal}

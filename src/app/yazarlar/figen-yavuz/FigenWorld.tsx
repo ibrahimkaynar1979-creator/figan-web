@@ -1,5 +1,6 @@
 "use client";
 
+import prose from "./authorProse.module.css";
 import { useEffect, useState, type MouseEvent } from "react";
 import type { AuthorProfile } from "../../_data/authors";
 import styles from "./page.module.css";
@@ -101,7 +102,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     { href:"#calismalar", icon:"compass", title:tr("Çalışmalar","Writing"), subtitle:tr("Yazılar ve seçkiler","Writing and excerpts") },
   ] as const;
   return (
-    <main className={styles.world} id="fy-top" lang={en ? "en" : "tr"} onClick={navigateSection}>
+    <main className={styles.world+" "+prose.scope} id="fy-top" lang={en ? "en" : "tr"} onClick={navigateSection}>
       <div className={styles.topWrap}>
         <header className={styles.header}>
           <a href="#fy-top" className={styles.siteWordmark} aria-label="Figen Yavuz ana sayfa">figenyavuz.com</a>
@@ -126,7 +127,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
             <span className={styles.role}>{tr("YAZAR · ŞAİR · YAYINCI","AUTHOR · POET · PUBLISHER")}</span>
             <h1>{author.name}</h1>
             <blockquote>“{tr(author.heroQuote,"Some journeys lead us back to ourselves.")}”</blockquote>
-            <p className={styles.credentials}>{tr("22 Yayınevi Kurucu Ortağı","Co-founder of 22 Publishing")} <span>|</span> {tr("Spiritüel Araştırmacı","Spiritual Researcher")}</p>
+            <p data-fy-align="display" className={styles.credentials}>{tr("22 Yayınevi Kurucu Ortağı","Co-founder of 22 Publishing")} <span>|</span> {tr("Spiritüel Araştırmacı","Spiritual Researcher")}</p>
             <a className={`${styles.audioBar} ${styles.collectionBar}`} href={root+"/by-fi-collection/symbol"} aria-label={tr("By Fi Collection – SYMBOL koleksiyonunu keşfet","By Fi Collection – Explore the SYMBOL collection")}>
               <span className={styles.mediaCover}><img src={symbol} alt="" width={56} height={56}/></span>
               <span className={styles.audioCopy}><small>{tr("Koleksiyonu Keşfet","Explore the collection")}</small><strong>By Fi Collection</strong></span>
@@ -200,14 +201,14 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
         <section className={styles.gallerySection} id="galeri">
           <div className={styles.sectionHeading}><h2>{tr("Sanatsal Çalışmalarım","My artistic works")}</h2></div>
           <p>{tr("Benim için sanat, içsel yolculuğumun sessiz dili ve kelimelerin yetmediği yerde konuşan bir alandır.","For me, art is the silent language of my inner journey, speaking where words are insufficient.")}</p>
-          <ArtLinks english={en}/>
+          <ArtLinks english={en} artworks={artworks}/>
           {gallery.length>0&&<div className={styles.signatureGallery} data-count={gallery.length}>{gallery.map(item=><article className={styles.galleryItem} key={item.src+item.title}><span className={styles.galleryVisual}><img src={item.src} alt={item.title} loading="lazy"/></span><span className={styles.galleryCaption}>{item.title}</span></article>)}</div>}
           <div className={styles.artRelated}><a href={root+"/kitaplar"}>{tr("Kitaplarım","My books")} <Icon name="arrow" size={18}/></a><a href={root+"/by-fi-collection/symbol"}>By Fi Collection · SYMBOL <Icon name="arrow" size={18}/></a></div>
           <div className={moreStyles.homeMore}><a href={root+"/galeri"}>{tr("Galeriye göz at","Explore the gallery")} <Icon name="arrow" size={17}/></a></div>
         </section>
         <section className={styles.signatureWriting} id="calismalar">
           <div className={styles.sectionHeading}><h2>{tr("Yazarın Defteri","The author’s journal")}</h2></div>
-          <p className={styles.journalTagline}>{tr("Hayata, insana ve hakikate dair…","On life, humanity and truth…")}</p>
+          <p data-fy-align="display" className={styles.journalTagline}>{tr("Hayata, insana ve hakikate dair…","On life, humanity and truth…")}</p>
           <EditorialJournal entries={journalEntries} english={en}/>
           {author.articles.filter(a=>a.href!=="#").map(a=><p key={a.href}><a href={a.href}>{a.title} →</a></p>)}{author.events.map(e=><p key={e.title}>{e.title} · {e.date}</p>)}
           <section className={styles.writingNewsletter} id="bulten" aria-labelledby="fy-news-title"><div><Icon name="mail" size={25}/><h3 id="fy-news-title">{tr("Figen Yavuz’dan Mektuplar","Letters from Figen Yavuz")}</h3><p>{tr("Yeni yazılar, kitaplar ve sanata dair duyurular e-posta kutunuzda.","New writing, books and art announcements in your inbox.")}</p></div><NewsletterForm compact english={en}/></section>

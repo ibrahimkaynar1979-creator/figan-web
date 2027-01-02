@@ -307,3 +307,18 @@
 .publisherService:hover{background:#f8e9c5}
 .publisherService:focus-visible{outline:2px solid #f5e7bc;outline-offset:3px}
 @media(max-width:900px){.publisherHeading .publisherLogo{max-width:480px;padding:19px 20px}.publisherBody ul{grid-template-columns:1fr}.publisherService{min-height:48px}}
+
+
+/* Match the home page palette rather than a full-bleed dark banner. */
+.story>.publisher{margin:clamp(25px,5vw,62px) var(--gutter,24px);padding:clamp(22px,3.5vw,45px);background:linear-gradient(135deg,#faf7ed,#edf2ee);border:1px solid #c4b692;border-radius:19px;box-shadow:0 3px 0 #b8a77c65;color:#1c4145;gap:clamp(26px,5vw,60px);grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.story>.publisher .publisherHeading p{color:#8b7042}
+.story>.publisher .publisherHeading .publisherLogo{background:transparent;border:0;box-shadow:none;margin:18px 0 24px;padding:8px 0}
+.story>.publisher .publisherLogo img{max-width:430px}
+.story>.publisher .publisherBody p{color:#28484b}
+.story>.publisher .publisherHeading .primary{background:linear-gradient(125deg,#2a6067,#133e44);color:#fff9e9!important;border:1px solid #bba476;box-shadow:0 3px 0 #baa77e}
+.story>.publisher .publisherService{border-radius:12px;background:linear-gradient(135deg,#f6ebce,#dcc28b);box-shadow:0 2px 0 #b29b6d}
+.story>.publisher .publisherService:hover{background:#f8e9c5}
+.story>.publisher .publisherService:focus-visible{outline-color:#25545a}
+.books .bookShelf,.books .upcoming{min-width:0;padding:clamp(18px,2.5vw,28px);border:1px solid #c7b998;border-radius:15px;background:linear-gradient(140deg,#faf9f3,#eef2ee);box-shadow:0 3px 0 #baa98745}
+@media(max-width:900px){.story>.publisher{grid-template-columns:1fr;margin:26px 18px;padding:21px 17px;gap:22px}.story>.publisher .publisherLogo img{max-width:320px}.story>.publisher .publisherHeading .primary{max-width:100%}.story>.publisher .publisherService{min-height:52px}.books .bookShelf,.books .upcoming{padding:18px 14px}}
+

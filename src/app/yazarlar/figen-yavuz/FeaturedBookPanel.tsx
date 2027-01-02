@@ -9,7 +9,7 @@ export default function FeaturedBookPanel({book:b,authorName="Figen Yavuz",en=fa
  return <article className={styles.featureBook}>
             <div className={styles.bookShowcase}>
               <div className={styles.coverStage}>{b.cover&&<img src={b.cover} alt={b.title} loading="lazy"/>}</div>
-              <div className={styles.bookDetail}><span className={styles.bookEdition}>{[b.year,b.slug==="bir-sifacinin-kanadi"?tr("İÇSEL YOLCULUK","INNER JOURNEY"):b.genre].filter(Boolean).join(" · ")}</span><Title>{b.title}</Title><p className={styles.subtitle}>{b.slug==="bir-sifacinin-kanadi"?tr(b.subtitle,"The journey of returning to oneself"):b.subtitle}</p><p className={styles.bookByline}>{authorName}</p></div>
+              <div className={styles.bookDetail}><span className={styles.bookEdition}>{[b.year,b.slug==="bir-sifacinin-kanadi"?tr("İÇSEL YOLCULUK","INNER JOURNEY"):b.genre].filter(Boolean).join(" · ")}</span><Title>{b.title}</Title><p data-fy-align="display" className={styles.subtitle}>{b.slug==="bir-sifacinin-kanadi"?tr(b.subtitle,"The journey of returning to oneself"):b.subtitle}</p><p data-fy-align="display" className={styles.bookByline}>{authorName}</p></div>
             </div>
             <div className={styles.bookAccess}>
               <p>{en?b.descriptionEn||b.description:b.description}</p>

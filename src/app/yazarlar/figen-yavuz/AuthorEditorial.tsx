@@ -2,6 +2,7 @@ import {authorIntro,authorQuote,biographyChapters,education,timeline,poemExcerpt
 import type {Content} from "./worldData";
 import type {AuthorBook} from "../../_data/authors";
 import styles from "./authorEditorial.module.css";
+import Icon from "./FigenIcon";
 const root="/yazarlar/figen-yavuz";
 const chapterReading:Record<string,{lead:number;headings:Record<number,string>;more:string}>={
  yazarlik:{lead:3,headings:{1:"Göç ve yeniden başlamak",3:"İlk şiirlerim",5:"Bugünden geçmişe"},more:"Yazarlık hikâyemin devamı"},
@@ -42,6 +43,9 @@ export function BookCatalog({books,english=false}:{books:AuthorBook[];english?:b
  const historical=books.filter(b=>!b.featured&&publishedBooks.some(p=>p.slug===b.slug));
  return <div className={styles.catalog}><section className={styles.section}><h2>{english?"Published books":"Yayımlanmış kitaplarım"}</h2><div className={styles.bookList}>{historical.map(b=><a href={root+"/kitaplar/"+b.slug} key={b.slug} className={styles.bookRow}><time>{b.year}</time><div><h3>{b.title}</h3><p>{[english?publishedBooks.find(p=>p.slug===b.slug)?.genreEn||b.genre:b.genre,b.publisher].filter(Boolean).join(" · ")}</p></div><span aria-hidden="true">→</span></a>)}</div></section><section className={styles.section}><h2>{english?"Works in progress":"Hazırlanmakta olan eserler"}</h2><div className={styles.upcoming}>{forthcomingBooks.map(title=><article key={title}><h3>{title}</h3><p>{english?"In preparation":"Hazırlık aşamasında"}</p></article>)}</div></section></div>
 }
-export function ArtLinks({english=false}:{english?:boolean}){return <div className={styles.artLinks}>{artCategories.map(c=><a key={c.slug} href={root+"/galeri/"+c.slug}><div><h3>{english?c.en:c.title}</h3><p>{english?c.summaryEn:c.summary}</p></div><span aria-hidden="true">→</span></a>)}</div>}
+export function ArtLinks({english=false,artworks=[]}:{english?:boolean;artworks?:{title:string;image:string;category:string}[]}){
+ const icons=["gallery","mandala","diamond","pen"] as const;
+ return <div className={styles.artLinks}>{artCategories.map((c,i)=>{const work=artworks.find(g=>[c.category,c.title,c.slug].some(v=>v.toLocaleLowerCase("tr")===g.category.toLocaleLowerCase("tr")));return <a key={c.slug} href={root+"/galeri/"+c.slug}><span className={styles.artIcon}>{work?<img src={work.image} alt={work.title} loading="lazy"/>:<Icon name={icons[i]} size={29}/>}</span><div><h3>{english?c.en:c.title}</h3><p>{english?c.summaryEn:c.summary}</p></div><span className={styles.artArrow}><Icon name="arrow" size={18}/></span></a>})}</div>
+}
 export function PoetryExcerpt({compact=false,english=false}:{compact?:boolean;english?:boolean}){return <article className={styles.poetry}><h2>{english?"From a poem I wrote at nineteen":"19 yaşımda kaleme aldığım bir şiirden"}</h2>{!compact&&<p>Aşağıdaki şiir, 19 yaşında kaleme aldığım şiirlerden biridir. Bugünkü edebî bakışımla değerlendirdiğimde toyca bulduğum bu şiiri, yazarlık yolculuğumun o dönemini yansıtması açısından özellikle korumak istiyorum.</p>}<figure className={styles.quote} lang="tr"><blockquote>{poemExcerpt}</blockquote><figcaption>Figen Yavuz</figcaption></figure><div className={styles.linkRow}><a className={styles.textButton} href={root+(compact?"/siirler":"/kitaplar/suskunlugun-parcasi")}>{compact?(english?"Selected poetry":"Seçili şiirler"):"Suskunluğun Parçası"} →</a>{!compact&&<a className={styles.textButton} href={root+"/kitaplar/figan-ayin-22siydi"}>Figan Ay'ın 22'siydi →</a>}</div></article>}
 
