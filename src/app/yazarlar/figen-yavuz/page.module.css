@@ -1921,3 +1921,13 @@
 .world .hero .bookLeadShortcuts .bookArt{background-position:center 28%}
 @media(min-width:900px){.world .hero{grid-template-rows:auto auto minmax(0,1fr)}.world .hero .bookLeadShortcuts{grid-row:2}.world .hero .mediaBars{grid-row:3}}
 @media(max-width:899px){.world .hero .bookLeadShortcuts{order:2}.world .hero .mediaBars{order:3}}
+
+/* Keep the approved book-first arrangement clear of the mobile navigation dock. */
+@media(max-width:600px){
+ .world:not(.embeddedWorld) .topWrap{min-height:calc(100svh - 70px - env(safe-area-inset-bottom))}
+ .world .hero{gap:7px;padding-bottom:20px}
+ .world .hero .art{height:clamp(200px,calc(100svh - 575px),266px)}
+ .world .hero .mediaBars .heroFormat{min-height:60px}
+ .world .hero .bookLeadShortcuts .bookArt{background-position:center 13%}
+ .world .hero .bookLeadShortcuts .bookCardText h2{line-height:1.04}
+}

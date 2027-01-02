@@ -36,8 +36,8 @@ export default function BiographyNav({mode="biography",section="",english=false}
   return()=>{cancelAnimationFrame(frame);window.removeEventListener("scroll",update);window.removeEventListener("resize",update);window.removeEventListener("hashchange",update)};
  },[mode,initial]);
  if(!mounted)return null;
- return createPortal(<nav className={styles.fixedNav} lang={english?"en":"tr"} aria-label={english?"Section navigation":"Bölüm gezintisi"}>{entries.map((item,i)=>{
+ return createPortal(<div className={styles.dock}><nav className={styles.fixedNav} lang={english?"en":"tr"} aria-label={english?"Section navigation":"Bölüm gezintisi"}>{entries.map((item,i)=>{
   const href=mode==="biography"?"#"+item.id:mode==="home"&&homeAnchors[item.id]?"#"+homeAnchors[item.id]:routes[item.id]||root+"/hakkinda#"+item.id;
   return <a href={href} key={item.id} aria-current={active===item.id?"location":undefined}><Icon name={item.icon}/><span>{english?englishLabels[i]:item.label}</span></a>
- })}</nav>,document.body);
+ })}</nav></div>,document.body);
 }

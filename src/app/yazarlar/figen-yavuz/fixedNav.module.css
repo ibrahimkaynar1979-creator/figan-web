@@ -7,3 +7,11 @@
 .fixedNav{bottom:max(8px,env(safe-area-inset-bottom));background:linear-gradient(125deg,#28616b,#173f43);box-shadow:0 2px 0 #12383e,0 3px 12px #173f431a}
 .fixedNav a[aria-current="location"]{background:linear-gradient(135deg,#f3e5c3,#d9bd82);color:#173f43}
 @media(max-width:600px){.fixedNav{height:56px;width:calc(100% - 16px);font-size:9px;gap:1px}.fixedNav a{letter-spacing:-.015em}}
+
+/* A solid paper dock keeps scrolling content from bleeding around the fixed bar. */
+.dock{display:contents}
+@media(max-width:600px){
+ .dock{display:flex;justify-content:center;position:fixed;z-index:1000;inset:auto 0 0;padding:6px 8px max(8px,env(safe-area-inset-bottom));background:#f7f5ef;box-sizing:border-box}
+ .dock .fixedNav{position:static!important;transform:none;left:auto;bottom:auto;width:100%;max-width:760px;flex:none}
+ :global(html):has(.dock){scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+}
