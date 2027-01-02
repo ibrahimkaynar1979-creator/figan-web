@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import styles from "./editorial.module.css";
+import BiographyNav from "./BiographyNav";
 import AuthorFooter from "./AuthorFooter";
 import Icon from "./FigenIcon";
 import {publisherHome} from "./authorSeo";
@@ -27,5 +28,6 @@ export default function EditorialFrame({children,section,english=false}:{childre
     <div className={styles.closingCopy}><p>Foça · İzmir</p><strong>Figen Yavuz</strong><a href={home}>{t("Ana sayfaya dön","Return home")} <Icon name="arrow" size={17}/></a></div>
   </section>
   <AuthorFooter english={english} publisherHref={publisherHome}/>
+  <BiographyNav mode="interior" section={section} english={english}/>
  </main>
 }

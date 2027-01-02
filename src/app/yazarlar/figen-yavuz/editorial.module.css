@@ -226,3 +226,7 @@
  .shell .header .headerMenu nav a{min-height:44px;text-align:left;justify-content:space-between;white-space:normal;font-size:14px}
  .shell .header .headerMenu nav a svg{display:block;flex:none}
 }
+
+.shell{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.shell .copy p,.shell .editorialBody p,.shell .articleHeadline>p,.shell article p,.shell .detail p{text-align:justify;hyphens:auto}
+.shell .articleImage img[src*="portrait-profile-transparent"]{max-height:580px;width:auto;max-width:100%;object-fit:contain;margin-inline:auto}

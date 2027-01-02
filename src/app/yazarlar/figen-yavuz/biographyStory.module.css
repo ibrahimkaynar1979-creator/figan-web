@@ -293,3 +293,17 @@
  .credentials h4{font-size:24px}
  .featuredBookEmbed{grid-column:auto}
 }
+
+/* The official publisher brand and direct publishing service actions. */
+.story p:not(.note){text-align:justify;hyphens:auto}
+.story blockquote p,.story .publisherHeading p{text-align:inherit}
+.publisherHeading .publisherLogo{margin:14px 0 21px;background:#f9f6e9;border:1px solid #c5ae77;border-radius:15px;box-shadow:0 3px 0 #b39d6a;padding:22px 15px;display:flex;align-items:center;justify-content:center;max-width:100%}
+.publisherLogo img{width:100%;height:auto;max-width:360px;object-fit:contain;display:block}
+.publisherBody ul{gap:10px 12px;margin:18px 0 22px}
+.publisherBody li{padding:0;border:0;min-width:0}
+.publisherService{min-height:54px;display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #bca77b;border-radius:999px;background:linear-gradient(125deg,#f9f2dd,#dfc68d);color:#183f43!important;text-decoration:none;box-shadow:0 2px 0 #9b8455;font:650 13px/1.24 var(--sans)}
+.publisherService svg{flex:none}
+.publisherService span{flex:1}
+.publisherService:hover{background:#f8e9c5}
+.publisherService:focus-visible{outline:2px solid #f5e7bc;outline-offset:3px}
+@media(max-width:900px){.publisherHeading .publisherLogo{max-width:480px;padding:19px 20px}.publisherBody ul{grid-template-columns:1fr}.publisherService{min-height:48px}}

@@ -138,3 +138,7 @@
 .galleryDialogHead button,.galleryDialogNav button{background:#153f44}
 .homeMore a{background:linear-gradient(135deg,#f9f8f4,#e9e8da);color:#1c4145}
 @media(max-width:740px){.feature{grid-template-columns:1fr;gap:18px;padding:15px 0 24px}.feature .cover{aspect-ratio:1.5;max-height:340px}.feature .cover:has(.placeholder){aspect-ratio:auto;min-height:160px}.collectionHero{grid-template-columns:1fr}.collectionHero>div{text-align:left;padding:12px 0 25px}.bookGrid .cardCopy{padding:12px 0}}
+
+.galleryButton{cursor:default!important}
+.galleryButton img,.galleryButton:hover img{transform:none!important}
+.detail p,.cardCopy p,.notice p{text-align:justify;hyphens:auto}

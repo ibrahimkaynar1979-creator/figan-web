@@ -9,7 +9,7 @@ const root="/yazarlar/figen-yavuz";
 const nav=[{href:root+"/hakkinda",label:"Hakkımda"},{href:root+"/kitaplar",label:"Kitaplarım"},{href:root+"/galeri",label:"Galeri"},{href:root+"/yazilar",label:"Çalışmalar"},{href:root+"/by-fi-collection/symbol",label:"By Fi Collection"}];
 const menu=[{href:root,label:"Ana Sayfa"},...nav,{href:root+"/siirler",label:"Şiirlerim"},{href:root+"/iletisim",label:"İletişim"}];
 export default function BiographyPage({author,managed,gallery=[],publisherHref}:{author:AuthorProfile;managed?:Content;gallery?:Content[];publisherHref:string}){
- preload("/figen-yavuz/portrait-profile-full.webp",{as:"image",fetchPriority:"high"});
+ preload("/figen-yavuz/portrait-profile-transparent.png",{as:"image",fetchPriority:"high"});
  const book=author.books.find(b=>b.featured)||author.books[0];
  return <main id="fy-editorial-top" lang="tr" className={styles.page}>
   <div className={styles.masthead}>
@@ -24,7 +24,7 @@ export default function BiographyPage({author,managed,gallery=[],publisherHref}:
     <div className={styles.heroWrap}>
       <nav className={styles.breadcrumb} aria-label="İçerik yolu"><a href={root}>Ana Sayfa</a><span aria-hidden="true">›</span><span aria-current="page">Hakkımda</span></nav>
       <section className={styles.hero} aria-label="Figen Yavuz hakkında">
-       <div className={styles.portrait}><img src="/figen-yavuz/portrait-profile-full.webp" alt="Figen Yavuz’un Foça suluboya silueti önündeki profil portresi" width={1024} height={1536} fetchPriority="high" loading="eager" decoding="async"/></div>
+       <div className={styles.portrait}><img src="/figen-yavuz/portrait-profile-transparent.png" alt="Figen Yavuz’un Foça suluboya silueti önündeki profil portresi" width={1024} height={1536} fetchPriority="high" loading="eager" decoding="async"/></div>
        <div className={styles.heroCopy}>
         <span className={styles.role}>YAZAR · ŞAİR · YAYINCI</span>
         <h1>Figen Yavuz</h1>
@@ -38,7 +38,7 @@ export default function BiographyPage({author,managed,gallery=[],publisherHref}:
     </div>
   </div>
   <div className={styles.watercolorStory}><div className={styles.story}>
-    <BiographyNav/>
+    
     <BiographyStory managed={managed} gallery={gallery} books={author.books} publisherHref={publisherHref}/>
   </div></div>
   <section id="foca-izmir" className={styles.closing} aria-label="Foça ve İzmir">
@@ -46,5 +46,7 @@ export default function BiographyPage({author,managed,gallery=[],publisherHref}:
     <div className={styles.closingCopy}><p>Foça · İzmir</p><strong>Figen Yavuz</strong><a href={root}>Ana sayfaya dön <span aria-hidden="true">→</span></a></div>
   </section>
   <AuthorFooter publisherHref={publisherHref} reader={book?.readerUrl} audio={book?.audioUrl}/>
+  <BiographyNav/>
  </main>;
 }
+

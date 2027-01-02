@@ -23,7 +23,7 @@ export default function SymbolPage() {
       <div className={home.collectionSection+" "+home.transparentCollection}>
        <div className={home.pinhanHero}>
         <div className={home.pinhanVisual}><SymbolCountdown/>
-         <a className={home.pinhanScene} href={cover} target="_blank" rel="noreferrer" aria-label="SYMBOL koleksiyon görselini büyüt"><img src={cover} alt="SYMBOL serisinin üç kitabı" width={1536} height={1024} fetchPriority="high"/><span className={home.pinhanSceneZoom}><Icon name="gallery" size={17}/> Görseli büyüt</span></a>
+         <div className={home.pinhanScene}><img src={cover} alt="SYMBOL serisinin üç kitabı" width={1536} height={1024} fetchPriority="high"/></div>
         </div>
         <div className={home.pinhanIdentity}><SymbolCoverTitle id="symbol-title" primary/></div>
         <div className={home.pinhanActions}>

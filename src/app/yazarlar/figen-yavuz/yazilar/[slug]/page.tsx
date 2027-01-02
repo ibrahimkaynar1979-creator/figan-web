@@ -13,8 +13,8 @@ const root="/yazarlar/figen-yavuz";
 const items={
  "arayisin-yolculugu":{title:"Bir Şifacının Kanadı’ndan seçki",label:"Kitaptan seçki",description:"Arayışın Yolculuğu · Kitabın ilk bölümünden bir seçki.",image:"/figen-yavuz/book-world.webp",alt:"Açık kitap ve edebiyat dünyası"},
  "pinhan":{title:"PİNHAN",label:"Koleksiyon dosyası",description:"Gizli, saklı, örtülü… Sembolün sanata, takıya ve söze uzanan yorumu.",image:"/figen-yavuz/pinhan-collection.webp",alt:"PİNHAN koleksiyonu, çerçeveli sembol, kolye ve kitapçık"},
- "sanat-ve-icsel-yolculuk":{title:"Sanat ve içsel yolculuk",label:"Sanatsal ve düşünsel yaklaşım",description:"Figen Yavuz’un kendi anlatımından sanata ve yaratım sürecine dair bir seçki.",image:"/figen-yavuz/portrait-profile.webp",alt:"Figen Yavuz’un sanatsal profil portresi"},
- "yazmak-ve-yayimlamak":{title:"Yazmak ve yayımlamak",label:"Yazarın dünyası",description:"Figen Yavuz, 22 Yayınevi ve bir eserin okura ulaşmasının farklı yolları.",image:"/figen-yavuz/portrait-profile.webp",alt:"Figen Yavuz’un sanatsal profil portresi"}
+ "sanat-ve-icsel-yolculuk":{title:"Sanat ve içsel yolculuk",label:"Sanatsal ve düşünsel yaklaşım",description:"Figen Yavuz’un kendi anlatımından sanata ve yaratım sürecine dair bir seçki.",image:"/figen-yavuz/portrait-profile-transparent.png",alt:"Figen Yavuz’un sanatsal profil portresi"},
+ "yazmak-ve-yayimlamak":{title:"Yazmak ve yayımlamak",label:"Yazarın dünyası",description:"Figen Yavuz, 22 Yayınevi ve bir eserin okura ulaşmasının farklı yolları.",image:"/figen-yavuz/portrait-profile-transparent.png",alt:"Figen Yavuz’un sanatsal profil portresi"}
 };
 type Slug=keyof typeof items;
 export function generateStaticParams(){return Object.keys(items).map(slug=>({slug}))}

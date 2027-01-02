@@ -9,6 +9,7 @@ import Icon from "./FigenIcon";
 import FeaturedBookPanel from "./FeaturedBookPanel";
 const root="/yazarlar/figen-yavuz";
 const art="/figen-yavuz/";
+const serviceRoutes=[{href:"/basili-kitap-yayini",icon:"book"},{href:"/e-kitap-yayini",icon:"reader"},{href:"/sesli-kitap",icon:"headphones"},{href:"/#surec",icon:"pen"},{href:"/yazar-sitesi",icon:"user"}] as const;
 const [early,first,writing,artistic]=biographyChapters;
 const milestones:Record<string,string>={"1993":"#yazarlik","1998":"#ilk-kitap","2016":root+"/kitaplar/figan-ayin-22siydi","2021":root+"/kitaplar/bir-sifacinin-kalp-izi","2022":root+"/kitaplar/bir-sifacinin-parmak-izi","2027":"#by-fi-collection"};
 const subheads:Record<string,Record<number,string>>={yazarlik:{1:"Göç ve yeniden başlamak",3:"İlk şiirlerim",5:"Bugünden geçmişe"},"ilk-kitap":{2:"1998 · İlk kitabım"},yolculuk:{1:"Şiirden denemeye"},sanat:{1:"Kendini bulmak",3:"Yaratım ve varoluş",5:"Sanatın doğduğu yer",6:"Karşılıklı keşif",8:"İmgeler ve yaratım"}};
@@ -57,7 +58,7 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
      <div className={home.pinhanHero}>
       <div className={home.pinhanVisual}>
        <SymbolCountdown/>
-       <a href={art+"symbol-trio-transparent.png"} target="_blank" rel="noreferrer" className={home.pinhanScene} aria-label="SYMBOL koleksiyon görselini büyüt"><img src={art+"symbol-trio-transparent.png"} width={1536} height={1024} alt="By Fi Collection SYMBOL serisinin üç kitabı" loading="lazy"/><span className={home.pinhanSceneZoom}><Icon name="gallery" size={17}/>Görseli büyüt</span></a>
+       <div className={home.pinhanScene}><img src={art+"symbol-trio-transparent.png"} width={1536} height={1024} alt="By Fi Collection SYMBOL serisinin üç kitabı" loading="lazy"/></div>
       </div>
       <div className={home.pinhanIdentity}><SymbolCoverTitle id="biography-symbol-title"/></div>
       <div className={home.pinhanActions}>
@@ -82,8 +83,8 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
    <p className={styles.note}>Spiritüel ve enerji çalışmaları, Figen Yavuz’un kişisel eğitimleri ve araştırma alanlarıdır; tıbbi bir tedavi iddiası taşımaz.</p>
   </section>
   <section id="yayincilik" className={styles.publisher}>
-   <div className={styles.publisherHeading}><p>Kurucu ortak · Yayıncı</p><h2>22 Yayınevi</h2><a className={styles.primary} href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div>
-   <div className={styles.publisherBody}><p>{publisherIntro}</p><ul>{publisherServices.map(service=><li key={service}>{service}</li>)}</ul><p>Temel çalışma alanımız, yazarların eserlerini yayıma hazırlamak, farklı yayın formatlarında okuyucularla buluşturmak ve yazarlık yolculuklarını desteklemektir.</p></div>
+   <div className={styles.publisherHeading}><p>Kurucu ortak · Yayıncı</p><h2 className={styles.publisherLogo}><img src="/22_yayinevi_logo_1.png" alt="22 Yayınevi" width={420} height={140} loading="lazy"/></h2><a className={styles.primary} href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div>
+   <div className={styles.publisherBody}><p>{publisherIntro}</p><ul>{publisherServices.map((service,i)=><li key={service}><a className={styles.publisherService} href={publisherHref.replace(/\/$/,"")+serviceRoutes[i].href}><Icon name={serviceRoutes[i].icon} size={20}/><span>{service}</span><Icon name="arrow" size={17}/></a></li>)}</ul><p>Temel çalışma alanımız, yazarların eserlerini yayıma hazırlamak, farklı yayın formatlarında okuyucularla buluşturmak ve yazarlık yolculuklarını desteklemektir.</p></div>
   </section>
   {managed?.body&&<section className={styles.managed}><h2>{managed.title}</h2>{managed.body.split(/\n\s*\n/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}</section>}
   <nav className={styles.endLinks} aria-label="Figen Yavuz eserleri"><a className={styles.textLink} href={root+"/kitaplar"}>Kitaplarım →</a><a className={styles.textLink} href={root+"/galeri"}>Sanatsal çalışmalarım →</a><a className={styles.textLink} href={root+"/yazilar"}>Yazarın Defteri →</a></nav>

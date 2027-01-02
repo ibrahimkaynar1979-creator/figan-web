@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import type { AuthorProfile } from "../../_data/authors";
 import styles from "./page.module.css";
 import moreStyles from "./library.module.css";
+import BiographyNav from "./BiographyNav";
 import AuthorFooter from "./AuthorFooter";
 import SymbolCountdown from "./SymbolCountdown";
 import SymbolCoverTitle from "./SymbolCoverTitle";
@@ -18,14 +19,12 @@ import {publishedBooks} from "./authorContent";
 
 const heroPortrait = "/figen-yavuz/portrait-home-transparent.png";
 
-const profile = "/figen-yavuz/portrait-profile-full.webp";
+const profile = "/figen-yavuz/portrait-profile-transparent.png";
 const bookWorld = "/figen-yavuz/book-world.webp";
 const symbol = "/figen-yavuz/symbol-trio-transparent.png";
 export default function FigenWorld({ author, initialEnglish = false, publisherHref="/", artworks=[], journalEntries=[] }: { author: AuthorProfile; initialEnglish?: boolean;publisherHref?:string;artworks?:Artwork[];journalEntries?:JournalEntry[] }) {
   const en = initialEnglish;
   const [visibleSection, setVisibleSection] = useState("");
-  const [navDocked,setNavDocked] = useState<{left:number;width:number}|null>(null);
-  const navSlot = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // Keep existing bookmarks to the former in-page biography usable.
     if (window.location.hash === "#hakkinda") { window.location.replace("/yazarlar/figen-yavuz/hakkinda"); return; }
@@ -34,11 +33,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const sections = ["by-fi-collection", "kitaplar", "hakkinda-tanitim", "galeri", "calismalar"];
-        const slot = navSlot.current?.getBoundingClientRect();
-        const dock = slot && slot.top <= 8 ? {left:Math.round(slot.left*100)/100,width:Math.round(slot.width*100)/100} : null;
-        setNavDocked(previous => previous?.left===dock?.left && previous?.width===dock?.width ? previous : dock);
-        const navBottom = dock ? 64 : Math.max(0, Math.min(slot?.bottom ?? 64, 82));
-        const threshold = navBottom + Math.min(180, window.innerHeight * .22);
+        const threshold = Math.min(240, window.innerHeight * .26);
         const active = sections.filter(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= threshold).pop();
         setVisibleSection(active === "hakkinda-tanitim" ? "/yazarlar/figen-yavuz/hakkinda" : active ? "#" + active : "");
       });
@@ -46,15 +41,8 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    const observer = new ResizeObserver(update);
-    if (navSlot.current) observer.observe(navSlot.current);
-    const hero = document.querySelector<HTMLElement>("#fy-top > div:first-child");
-    if (hero) observer.observe(hero);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const previousFocus = useRef<HTMLElement | null>(null);
-  const swipe = useRef<number | null>(null);
   function setLanguage(next: boolean) {
     if (next !== en) window.location.assign("/yazarlar/figen-yavuz" + (next ? "/en" : "") + window.location.hash);
   }
@@ -70,57 +58,11 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
-  const [lightbox, setLightbox] = useState<string | null>(null);
-  const [lightboxScope, setLightboxScope] = useState<"gallery" | "collection">("gallery");
-  const [pieceKey, setPieceKey] = useState<string | null>(null);
-  const productDialog = useRef<HTMLDialogElement>(null);
-  const productTrigger = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    const dialog = productDialog.current;
-    if (pieceKey && dialog && !dialog.open) {
-      productTrigger.current = document.activeElement as HTMLElement | null;
-      dialog.showModal();
-    } else if (!pieceKey && dialog?.open) {
-      dialog.close();
-      productTrigger.current?.focus();
-    }
-  }, [pieceKey]);
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (lightbox && dialog && !dialog.open) {
-      previousFocus.current = document.activeElement as HTMLElement | null;
-      dialog.showModal();
-    }
-    if (!lightbox && dialog?.open) {
-      dialog.close();
-      previousFocus.current?.focus();
-    }
-  }, [lightbox]);
   const tr = (turkish: string, english: string) => en ? english : turkish;
   const book = author.books.find(b => b.featured) ?? author.books[0];
   const root="/yazarlar/figen-yavuz";
   const contact = "/yazarlar/figen-yavuz/iletisim" + (en ? "?lang=en" : "");
-  const collectionContact = contact + (en ? "&" : "?") + "konu=pinhan";
-  function pieceInquiry(name: string) {
-    return collectionContact + "&parca=" + encodeURIComponent(name);
-  }
-  const pieces = [
-    {key:"art",name:tr("Çerçeveli Sembol","Framed Symbol"),description:tr("PİNHAN sembolünün duvarda veya yaşam alanında sergilenen sanatsal yorumu.","An artistic interpretation of the PİNHAN symbol, displayed in a living space."),photo:styles.pieceArt},
-    {key:"jewelry",name:tr("Sembol Kolye","Symbol Pendant"),description:tr("Sembolün anlamını her an yanınızda taşıyabileceğiniz takı yorumu.","A wearable interpretation of the symbol to keep close to you."),photo:styles.pieceJewelry},
-    {key:"book",name:tr("Anlam Kitapçığı","Meaning Booklet"),description:tr("PİNHAN'ın anlamını ve düşünsel dünyasını sözle buluşturan kitapçık.","A booklet bringing the meaning and contemplative world of PİNHAN into words."),photo:styles.pieceBook},
-  ];
-  const selectedPiece = pieces.find(piece => piece.key === pieceKey);
   const gallery = artworks.slice(0,6).map(item=>({src:item.image,title:item.title,category:item.category}));
-  const previewGallery = lightboxScope === "collection" ? [{src:symbol,title:"SYMBOL · By Fi Collection",category:"symbols"}] : gallery;
-  function openImage(src: string, scope: "gallery" | "collection" = "gallery") {
-    setLightboxScope(scope);
-    setLightbox(src);
-  }
-  function changeImage(direction: number) {
-    if (previewGallery.length < 2) return;
-    const current = previewGallery.findIndex(item=>item.src===lightbox);
-    setLightbox(previewGallery[(current+direction+previewGallery.length)%previewGallery.length].src);
-  }
   const nav = [
     { id:"#kitaplar", label:tr("Kitaplarım","My books"), icon:"book" },
     { id:"#galeri", label:tr("Sanat","Art"), icon:"gallery" },
@@ -148,8 +90,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     if (!target) return;
     e.preventDefault();
     if (window.location.hash !== hash) window.history.pushState(null, "", hash);
-    const navHeight = document.querySelector<HTMLElement>('[data-section-nav]')?.offsetHeight ?? 64;
-    const offset = hash === "#fy-top" ? 0 : navHeight + 24;
+    const offset = hash === "#fy-top" ? 0 : 16;
     if (hash !== "#bulten") setVisibleSection(hash === "#fy-top" ? "" : hash);
     const top = hash === "#fy-top" ? 0 : Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset);
     window.scrollTo({top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
@@ -218,19 +159,13 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
         </section>
       </div>
       <div className={styles.content}>
-        <div ref={navSlot} className={styles.sectionNavSlot}>
-        <nav className={styles.sectionNav} data-section-nav data-docked={navDocked ? "true" : "false"} style={navDocked ? {left:navDocked.left,width:navDocked.width} : undefined} aria-label={tr("Bölüm gezintisi","Section navigation")}>
-          <div>{sectionNav.map(item=><a key={item.href} href={item.href} aria-label={item.label} aria-current={visibleSection===item.href ? "location" : undefined}><Icon name={item.icon} size={19}/><small>{item.label}</small></a>)}</div>
-        </nav>
-        </div>
         <section className={styles.collectionSection+" "+styles.transparentCollection} id="by-fi-collection" aria-labelledby="by-fi-title">
         <div className={styles.pinhanHero}>
           <div className={styles.pinhanVisual}>
             <SymbolCountdown en={en}/>
-            <button type="button" className={styles.pinhanScene} onClick={()=>openImage(symbol,"collection")} aria-label={tr("SYMBOL koleksiyon görselini büyüt","Enlarge SYMBOL collection image")}>
+            <div className={styles.pinhanScene}>
               <img src={symbol} width={1536} height={1024} alt={tr("SYMBOL By Fi Collection kitap serisinin üç kitabı","Three SYMBOL By Fi Collection volumes")} loading="lazy"/>
-              <span className={styles.pinhanSceneZoom}><Icon name="gallery" size={17}/>{tr("Görseli büyüt","View image")}</span>
-            </button>
+            </div>
           </div>
           <div className={styles.pinhanIdentity}>
             <SymbolCoverTitle id="by-fi-title" en={en}/>
@@ -266,7 +201,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
           <div className={styles.sectionHeading}><h2>{tr("Sanatsal Çalışmalarım","My artistic works")}</h2></div>
           <p>{tr("Benim için sanat, içsel yolculuğumun sessiz dili ve kelimelerin yetmediği yerde konuşan bir alandır.","For me, art is the silent language of my inner journey, speaking where words are insufficient.")}</p>
           <ArtLinks english={en}/>
-          {gallery.length>0&&<div className={styles.signatureGallery} data-count={gallery.length}>{gallery.map(item=><button className={styles.galleryItem} key={item.src+item.title} type="button" onClick={()=>openImage(item.src)} aria-label={tr("Görseli büyüt: ","Enlarge image: ")+item.title}><span className={styles.galleryVisual}><img src={item.src} alt={item.title} loading="lazy"/><span className={styles.galleryExpand}><Icon name="gallery" size={18}/></span></span><span className={styles.galleryCaption}>{item.title}</span></button>)}</div>}
+          {gallery.length>0&&<div className={styles.signatureGallery} data-count={gallery.length}>{gallery.map(item=><article className={styles.galleryItem} key={item.src+item.title}><span className={styles.galleryVisual}><img src={item.src} alt={item.title} loading="lazy"/></span><span className={styles.galleryCaption}>{item.title}</span></article>)}</div>}
           <div className={styles.artRelated}><a href={root+"/kitaplar"}>{tr("Kitaplarım","My books")} <Icon name="arrow" size={18}/></a><a href={root+"/by-fi-collection/symbol"}>By Fi Collection · SYMBOL <Icon name="arrow" size={18}/></a></div>
           <div className={moreStyles.homeMore}><a href={root+"/galeri"}>{tr("Galeriye göz at","Explore the gallery")} <Icon name="arrow" size={17}/></a></div>
         </section>
@@ -279,22 +214,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
         </section>
       </div>
       <AuthorFooter home english={en} publisherHref={publisherHref} reader={book?.readerUrl} audio={book?.audioUrl}/>
-      <dialog ref={productDialog} className={styles.pinhanProductDialog} aria-labelledby="pinhan-product-title" onCancel={e=>{e.preventDefault();setPieceKey(null)}} onClick={e=>{if(e.target===e.currentTarget)setPieceKey(null)}}>
-        {selectedPiece && <div className={styles.pinhanProductCard}>
-          <button type="button" autoFocus className={styles.pinhanProductClose} aria-label={tr("Kapat","Close")} onClick={()=>setPieceKey(null)}><Icon name="close" size={22}/></button>
-          <div className={`${styles.pinhanProductPhoto} ${selectedPiece.photo}`} role="img" aria-label={selectedPiece.name}/>
-          <div className={styles.pinhanProductCopy}>
-            <div className={styles.pinhanBrand}><span/><div>by fi<small>COLLECTION</small></div><span/></div>
-            <h2 id="pinhan-product-title">{selectedPiece.name}</h2>
-            <p>{selectedPiece.description}</p>
-            <div className={styles.pieceInfo}><strong>{tr("Ürün hakkında bilgi","Product enquiries")}</strong><p>{selectedPiece.key==="art" ? tr("Ölçü, çerçeve ve sunum seçenekleri hakkında bilgi alabilirsiniz.","Ask about dimensions, framing and display options.") : selectedPiece.key==="jewelry" ? tr("Malzeme, ölçü, zincir ve sunum seçenekleri hakkında bilgi alabilirsiniz.","Ask about material, sizing, chain and packaging options.") : tr("Kitapçığın içeriği ve koleksiyonla birlikte sunumu hakkında bilgi alabilirsiniz.","Ask about the booklet's content and presentation with the collection.")}</p></div>
-            <a className={`${styles.signaturePill} ${styles.signatureGreen}`} href={pieceInquiry(selectedPiece.name)}><Icon name="mail" size={20}/>{tr("Bilgi al","Enquire")}<Icon name="arrow" size={19}/></a>
-          </div>
-        </div>}
-      </dialog>
-      <dialog ref={dialogRef} className={styles.lightbox} aria-label={tr("Görsel önizleme","Image preview")} onCancel={e=>{e.preventDefault();setLightbox(null)}} onClick={e=>{if(e.target===e.currentTarget)setLightbox(null)}} onKeyDown={e=>{if(e.key==="ArrowRight")changeImage(1);if(e.key==="ArrowLeft")changeImage(-1)}}>
-        {lightbox && <><button className={styles.lightboxClose} autoFocus aria-label={tr("Kapat","Close")} onClick={()=>setLightbox(null)}><Icon name="close" size={28}/></button><figure onTouchStart={e=>{swipe.current=e.touches[0].clientX}} onTouchEnd={e=>{const start=swipe.current;swipe.current=null;if(start!==null&&Math.abs(e.changedTouches[0].clientX-start)>55)changeImage(e.changedTouches[0].clientX<start?1:-1)}}><img src={lightbox} alt={previewGallery.find(item=>item.src===lightbox)?.title || tr("Seçili görsel","Selected image")}/><figcaption>{previewGallery.find(item=>item.src===lightbox)?.title}</figcaption></figure>{previewGallery.length > 1 && <div className={styles.lightboxControls}><button type="button" aria-label={tr("Önceki görsel","Previous image")} onClick={()=>changeImage(-1)}>‹</button><span className={styles.imageCount}>{previewGallery.findIndex(item=>item.src===lightbox)+1} / {previewGallery.length}</span><button type="button" aria-label={tr("Sonraki görsel","Next image")} onClick={()=>changeImage(1)}>›</button></div>}</>}
-      </dialog>
+      <BiographyNav mode="home" english={en}/>
     </main>
   );
 }

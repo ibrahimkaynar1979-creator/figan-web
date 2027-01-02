@@ -1714,3 +1714,14 @@
  .world .content .aboutPhoto img{min-height:540px;height:100%;max-height:760px}
 }
 .world .content .bookDetail h1{font:600 clamp(39px,5vw,62px)/1.02 var(--serif);color:#fffaf0;margin:8px 0;letter-spacing:-.035em}
+
+/* Shared bottom navigation reserve and consistent author palette. */
+.world:not(.embeddedWorld){padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.world:not(.embeddedWorld) section[id]{scroll-margin-top:16px}
+.world .hero .collectionBar{background:linear-gradient(135deg,#285b62,#12383e 65%,#235058)!important;border-color:#bba473!important}
+.world .hero .collectionBar .audioCopy strong,.world .hero .collectionBar .audioCopy small{color:#fff8e8!important}
+.world .hero .collectionBar .collectionBarMark{color:#e4ca92!important}
+.world .hero .collectionBar .playBtn{background:linear-gradient(130deg,#f7e8bc,#d8bc7f)!important;color:#193f43!important}
+.world .pinhanScene,.world .galleryItem{cursor:default!important}
+.world .pinhanScene:hover img,.world .galleryItem:hover img{transform:none!important}
+.world .aboutCopy p,.world .hero .intro,.world .featuredDescription,.world .writingNewsletter p,.world article p,.world .pinhanIdentity p{text-align:justify;hyphens:auto}

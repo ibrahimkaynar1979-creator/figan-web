@@ -4,7 +4,7 @@ import {getAudiobookCatalog} from "@/lib/audiobookCurrent";
 import {authorIntro,publishedBooks} from "./authorContent";
 import {neon} from "@neondatabase/serverless";
 export const root="/yazarlar/figen-yavuz";
-export const assets={portrait:"/figen-yavuz/portrait-izmir-foca-sketch.webp",profile:"/figen-yavuz/portrait-profile.webp",mono:"/figen-yavuz/portrait-front.webp",books:"/figen-yavuz/book-world.webp",pinhan:"/figen-yavuz/pinhan-collection.webp"};
+export const assets={portrait:"/figen-yavuz/portrait-izmir-foca-sketch.webp",profile:"/figen-yavuz/portrait-profile-transparent.png",mono:"/figen-yavuz/portrait-front.webp",books:"/figen-yavuz/book-world.webp",pinhan:"/figen-yavuz/pinhan-collection.webp"};
 export function safeLink(value:unknown): string|undefined {
  if(typeof value!=="string")return undefined;
  const v=value.trim();
