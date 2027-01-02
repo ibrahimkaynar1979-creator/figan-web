@@ -195,7 +195,7 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
             <a href="#kitaplar"><Icon name="book"/><span><strong>{tr("Yazar ve şair","Author and poet")}</strong><small>{tr("Eserler ve seçkiler","Books and selected works")}</small></span><Icon name="chevron" size={16}/></a>
             <a href={publisherHref}><Icon name="book"/><span><strong>22 Yayınevi</strong><small>{tr("Kurucu ortak · yayıncılık","Co-founder · publishing")}</small></span><Icon name="chevron" size={16}/></a>
             <a href="#by-fi-collection"><Icon name="compass"/><span><strong>By Fi Collection</strong><small>{tr("Semboller ve sanat","Symbols and art")}</small></span><Icon name="chevron" size={16}/></a>
-          </div><a href={contact} className={`${styles.signaturePill} ${styles.signatureGreen}`}><Icon name="mail"/>{tr("İletişime geçin","Get in touch")}</a><div><a className={styles.detailTextLink} href={aboutHref}>{tr("Biyografimi Keşfet","Explore my biography (TR)")} <Icon name="arrow" size={17}/></a></div></div>
+          </div><div><a className={styles.detailTextLink} href={aboutHref}>{tr("Biyografimi Keşfet","Explore my biography (TR)")} <Icon name="arrow" size={17}/></a></div></div>
           </div>
         </section>
         <section className={styles.gallerySection} id="galeri">

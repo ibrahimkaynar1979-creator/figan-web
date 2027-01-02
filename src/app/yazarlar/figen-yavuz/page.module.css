@@ -1729,3 +1729,7 @@
 /* Display typography should not acquire stretched inter-word spaces. */
 .world .bookDetail .subtitle,.world .bookDetail .bookByline{text-align:left!important;word-spacing:normal;text-align-last:left}
 
+
+/* Bring the original, transparent portrait closer without replacing the art. */
+@media(min-width:900px){.world .heroImage{transform:scale(1.035)!important;transform-origin:50% 100%}}
+@media(max-width:899px){.world .heroImage{transform:scale(1.045)!important;transform-origin:50% 100%}}

@@ -33,6 +33,10 @@ const READER_FONTS: Record<ReaderFont, string> = {
 };
 
 export default function BirSifacininKanadiReader() {
+  const [showcase,setShowcase] = useState(false);
+  useEffect(() => {
+    setShowcase(window.self !== window.top && new URLSearchParams(window.location.search).get("vitrin") === "1");
+  }, []);
   const [index, setIndex] = useState(-1);
   const [theme, setTheme] = useState<Theme>("cream");
   const [fontSize, setFontSize] = useState(22);
@@ -871,6 +875,7 @@ export default function BirSifacininKanadiReader() {
   return (
     <main
       className={styles.reader}
+      data-showcase={showcase ? "true" : undefined}
       data-premium-media="true"
       data-theme={theme}
       data-font={readerFont}

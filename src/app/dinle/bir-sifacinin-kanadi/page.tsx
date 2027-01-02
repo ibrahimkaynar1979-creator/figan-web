@@ -118,6 +118,11 @@ const formatTime = (seconds: number) => {
 
 export default function BirSifacininKanadiPlayer() {
   const pathname=usePathname();
+  const [showcase,setShowcase] = useState(false);
+  useEffect(() => {
+    setShowcase(window.self !== window.top && new URLSearchParams(window.location.search).get("vitrin") === "1");
+  }, []);
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const pendingResumeRef = useRef(0);
   const lastSavedSecondRef = useRef(-1);
@@ -465,7 +470,7 @@ export default function BirSifacininKanadiPlayer() {
 
   if(pathname!=="/dinle/bir-sifacinin-kanadi"&&pathname!=="/dinle"&&(resolvedPath!==pathname||unavailable))return <main style={{minHeight:"100vh",background:"#f5f2e6",color:"#193e2f",display:"grid",placeItems:"center",padding:24}}><div><h1>{resolvedPath!==pathname?"Sesli kitap hazırlanıyor…":"Sesli kitap bulunamadı"}</h1><p>{resolvedPath===pathname?"Bu eser için yayınlanmış bir ses kaydı bulunmuyor.":""}</p><a href="/dinle">Sesli kitaplara dön →</a></div></main>;
   return (
-    <main className={styles.page} data-premium-media="true" data-signature={pathname === "/dinle/bir-sifacinin-kanadi" ? "true" : undefined}>
+    <main className={styles.page} data-showcase={showcase ? "true" : undefined} data-premium-media="true" data-signature={pathname === "/dinle/bir-sifacinin-kanadi" ? "true" : undefined}>
       <audio
         ref={audioRef}
         src={audioSrc}

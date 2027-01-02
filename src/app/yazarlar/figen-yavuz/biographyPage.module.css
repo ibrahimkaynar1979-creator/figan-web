@@ -272,3 +272,20 @@
  .contact{min-height:30px;font-size:13px;margin:5px 0 0;padding:2px 4px}
 }
 @media(max-width:360px){.heroCopy .intro{font-size:13px}.hero h1{font-size:38px}.heroSubtitle{font-size:21px}.portrait{height:clamp(140px,calc(100svh - 470px),290px)}}
+
+/* A closer portrait, retaining the complete watercolor silhouette and both landmarks. */
+@media(min-width:901px){
+ .portrait img{transform:scale(1.045);transform-origin:50% 100%}
+}
+@media(max-width:900px){
+ .heroWrap{padding-bottom:8px}
+ .portrait{height:clamp(178px,calc(100svh - 440px),390px)}
+ .portrait img{transform:scale(1.09);transform-origin:50% 100%}
+ .heroCopy{padding-top:2px}
+ .heroCopy .intro{margin-bottom:6px}
+ .heroActions{margin-bottom:0}
+}
+@media(max-width:375px){
+ .portrait{height:clamp(155px,calc(100svh - 447px),350px)}
+ .portrait img{transform:scale(1.07)}
+}

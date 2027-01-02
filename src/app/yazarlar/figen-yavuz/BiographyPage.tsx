@@ -33,7 +33,6 @@ export default function BiographyPage({author,managed,gallery=[],publisherHref}:
         <p className={styles.intro}>{author.bio}</p>
         <p data-fy-align="display" className={styles.roles}>22 Yayınevi’nin kurucu ortağı · Ressam · Mandala ve sembol sanatçısı</p>
         <div className={styles.heroActions}><a className={styles.primary} href="#zaman-cizelgesi"><span>Yazarlık yolculuğum</span><span aria-hidden="true">↓</span></a><a className={styles.gold} href="#kitap-gecmisi"><span>Kitaplarım</span><span aria-hidden="true">↓</span></a></div>
-        <a className={styles.contact} href={root+"/iletisim"}>İletişime geçin <span aria-hidden="true">→</span></a>
        </div>
       </section>
     </div>
