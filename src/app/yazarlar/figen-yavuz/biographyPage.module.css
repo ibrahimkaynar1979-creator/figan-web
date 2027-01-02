@@ -247,7 +247,7 @@
 
 /* Fixed shared navigation and first-view portrait on phones. */
 .page{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-.page .intro{text-align:justify;hyphens:auto}
+.page .intro{text-align:left;hyphens:auto}
 .page section[id]{scroll-margin-top:16px}
 @media(max-width:900px){
  .header{min-height:58px}

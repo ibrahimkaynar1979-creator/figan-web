@@ -1,15 +1,6 @@
-/* Only prose is justified; the typographic hierarchy, verse and UI remain intact. */
-.scope p:not([data-fy-align="display"]):not(blockquote p){
- text-align:justify!important;
- text-align-last:left;
- hyphens:auto;
- -webkit-hyphens:auto;
- overflow-wrap:break-word;
- word-spacing:normal;
-}
-.scope article li:not(:has(a)):not(:has(button)),.scope section li:not(:has(a)):not(:has(button)){text-align:justify;hyphens:auto;overflow-wrap:break-word}
-.scope blockquote{letter-spacing:normal}
-/* Preserve justified Turkish paragraphs; constrain reading lines, not letter spacing. */
-.scope p:not([data-fy-align="display"]):not(blockquote p){text-wrap:pretty;hyphenate-limit-chars:7 3 3;word-break:normal}
+/* Justify only intentionally marked long reading paragraphs. Do not stretch UI labels or quotes. */
+.scope p:not([data-fy-align="display"]):not([data-fy-align="prose"]):not(blockquote p){text-align:left!important;text-align-last:auto;hyphens:none;word-spacing:normal;overflow-wrap:break-word}
+.scope p[data-fy-align="prose"]{text-align:justify!important;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;word-spacing:normal;word-break:normal;overflow-wrap:break-word;text-wrap:pretty}
+.scope article li:not(:has(a)):not(:has(button)),.scope section li:not(:has(a)):not(:has(button)){text-align:left;hyphens:none;overflow-wrap:break-word;word-spacing:normal}
+.scope blockquote{letter-spacing:normal;word-spacing:normal}
 .scope [data-fy-align="display"]{hyphens:none;word-spacing:normal;overflow-wrap:normal}
-.scope article li:not(:has(a)):not(:has(button)),.scope section li:not(:has(a)):not(:has(button)){text-wrap:pretty;hyphenate-limit-chars:7 3 3}

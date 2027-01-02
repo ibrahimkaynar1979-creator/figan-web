@@ -1,3 +1,4 @@
+import {proseAlignment} from "./proseAlignment";
 import type {AuthorBook} from "../../_data/authors";
 import {safeLink,type Content} from "./worldData";
 import {authorIntro,biographyChapters,education,timeline,publisherIntro,publisherServices,forthcomingBooks,publishedBooks,poemExcerpt} from "./authorContent";
@@ -15,7 +16,7 @@ const [early,first,writing,artistic]=biographyChapters;
 const milestones:Record<string,string>={"1993":"#yazarlik","1998":"#ilk-kitap","2016":root+"/kitaplar/figan-ayin-22siydi","2021":root+"/kitaplar/bir-sifacinin-kalp-izi","2022":root+"/kitaplar/bir-sifacinin-parmak-izi","2026":root+"/kitaplar/bir-sifacinin-kanadi","2027":"#by-fi-collection"};
 const subheads:Record<string,Record<number,string>>={yazarlik:{1:"Göç ve yeniden başlamak",3:"İlk şiirlerim",5:"Bugünden geçmişe"},"ilk-kitap":{2:"1998 · İlk kitabım"},yolculuk:{1:"Şiirden denemeye"},sanat:{1:"Kendini bulmak",3:"Yaratım ve varoluş",5:"Sanatın doğduğu yer",6:"Karşılıklı keşif",8:"İmgeler ve yaratım"}};
 function Paragraphs({chapter,from=0,to}:{chapter:typeof early;from?:number;to?:number}){
- return <>{chapter.paragraphs.slice(from,to).map((p,i)=><div key={i+from} className={styles.paragraph}>{subheads[chapter.id]?.[i+from]&&<h3>{subheads[chapter.id][i+from]}</h3>}<p>{p}</p></div>)}</>;
+ return <>{chapter.paragraphs.slice(from,to).map((p,i)=><div key={i+from} className={styles.paragraph}>{subheads[chapter.id]?.[i+from]&&<h3>{subheads[chapter.id][i+from]}</h3>}<p data-fy-align={proseAlignment(p)}>{p}</p></div>)}</>;
 }
 function More({chapter,from,label}:{chapter:typeof early;from:number;label:string}){
  return <details className={styles.more}><summary>{label}<span aria-hidden="true"/></summary><div className={styles.moreBody}><Paragraphs chapter={chapter} from={from}/></div></details>;
@@ -26,7 +27,7 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
  return <div className={styles.story}>
   <section id="biyografi" className={styles.opening}>
    <div className={styles.openingTitle}><h2>Yazar ve şair kimliği</h2></div>
-   <div className={styles.openingText}>{authorIntro.slice(1,3).map((p,i)=><p key={i}>{p}</p>)}</div>
+   <div className={styles.openingText}>{authorIntro.slice(1,3).map((p,i)=><p data-fy-align={proseAlignment(p)} key={i}>{p}</p>)}</div>
   </section>
   <section id="zaman-cizelgesi" className={styles.chronicle} aria-label="Yazarlık yolculuğu">
    <div className={styles.chronicleTitle}><h2>Bir Yazarlık Yolculuğu</h2></div>
@@ -47,7 +48,7 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
    <div className={styles.reflectText}><h2>{writing.title}</h2><Paragraphs chapter={writing} to={2}/></div>
   </section>
   <section id="sanat" className={styles.artSection}>
-   <div className={styles.artHeader}><h2>Sanatsal ve düşünsel yaklaşımım</h2><div className={styles.artReading}><p className={styles.artLead}>{artistic.paragraphs[0]}</p><Paragraphs chapter={artistic} from={1} to={2}/><More chapter={artistic} from={2} label="Sanat ve düşünce yolculuğumun devamı"/></div></div>
+   <div className={styles.artHeader}><h2>Sanatsal ve düşünsel yaklaşımım</h2><div className={styles.artReading}><p className={styles.artLead} data-fy-align={proseAlignment(artistic.paragraphs[0])}>{artistic.paragraphs[0]}</p><Paragraphs chapter={artistic} from={1} to={2}/><More chapter={artistic} from={2} label="Sanat ve düşünce yolculuğumun devamı"/></div></div>
    <div className={styles.artIndex}>
     <div className={styles.artIndexHeading}><h2>Sanatsal çalışmalarım</h2><a href={root+"/galeri"} className={styles.textLink}>Galeriyi keşfedin <span aria-hidden="true">→</span></a></div>
     <ArtLinks artworks={gallery.filter(g=>g.kind==="gallery"&&g.published&&safeLink(g.image)).map(g=>({title:g.title,image:safeLink(g.image)!,category:g.category||""}))}/>
@@ -85,9 +86,9 @@ export default function BiographyStory({managed,books,gallery=[],publisherHref="
   </section>
   <section id="yayincilik" className={styles.publisher}>
    <div className={styles.publisherHeading}><p data-fy-align="display">Kurucu ortak · Yayıncı</p><h2 className={styles.publisherLogo}><img src="/22_yayinevi_logo_1.png" alt="22 Yayınevi" width={420} height={140} loading="lazy"/></h2><a className={styles.primary} href={publisherHref}>22 Yayınevi’ni keşfedin <span aria-hidden="true">→</span></a></div>
-   <div className={styles.publisherBody}><p>{publisherIntro}</p><ul>{publisherServices.map((service,i)=><li key={service}><a className={styles.publisherService} href={publisherHref.replace(/\/$/,"")+serviceRoutes[i].href}><Icon name={serviceRoutes[i].icon} size={20}/><span>{service}</span><Icon name="arrow" size={17}/></a></li>)}</ul><p>Temel çalışma alanımız, yazarların eserlerini yayıma hazırlamak, farklı yayın formatlarında okuyucularla buluşturmak ve yazarlık yolculuklarını desteklemektir.</p></div>
+   <div className={styles.publisherBody}><p data-fy-align={proseAlignment(publisherIntro)}>{publisherIntro}</p><ul>{publisherServices.map((service,i)=><li key={service}><a className={styles.publisherService} href={publisherHref.replace(/\/$/,"")+serviceRoutes[i].href}><Icon name={serviceRoutes[i].icon} size={20}/><span>{service}</span><Icon name="arrow" size={17}/></a></li>)}</ul><p>Temel çalışma alanımız, yazarların eserlerini yayıma hazırlamak, farklı yayın formatlarında okuyucularla buluşturmak ve yazarlık yolculuklarını desteklemektir.</p></div>
   </section>
-  {managed?.body&&<section className={styles.managed}><h2>{managed.title}</h2>{managed.body.split(/\n\s*\n/).filter(Boolean).map((p,i)=><p key={i}>{p}</p>)}</section>}
+  {managed?.body&&<section className={styles.managed}><h2>{managed.title}</h2>{managed.body.split(/\n\s*\n/).filter(Boolean).map((p,i)=><p data-fy-align={proseAlignment(p)} key={i}>{p}</p>)}</section>}
   <nav className={styles.endLinks} aria-label="Figen Yavuz eserleri"><a className={styles.textLink} href={root+"/kitaplar"}>Kitaplarım →</a><a className={styles.textLink} href={root+"/galeri"}>Sanatsal çalışmalarım →</a><a className={styles.textLink} href={root+"/yazilar"}>Yazarın Defteri →</a></nav>
  </div>
 }

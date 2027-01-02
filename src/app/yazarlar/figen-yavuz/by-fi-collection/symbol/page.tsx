@@ -5,6 +5,7 @@ import SymbolCountdown from "../../SymbolCountdown";
 import SymbolCoverTitle from "../../SymbolCoverTitle";
 import EditorialFrame from "../../EditorialFrame";
 import Icon from "../../FigenIcon";
+import SymbolBookMockup from "../../SymbolBookMockup";
 import {authorCanonical} from "../../authorSeo";
 
 const root = "/yazarlar/figen-yavuz";
@@ -36,9 +37,9 @@ export default function SymbolPage() {
     </section>
     <section className={styles.symbols} id="ciltler" aria-labelledby="volumes-title">
       <h2 id="volumes-title">Üç cilt, bir sembol dünyası</h2>
-      <p className={styles.intro}>Görünmeyenin Görsel Dili, 250 sembolü üç ciltlik bir koleksiyonda bir araya getiriyor.</p>
+      <p className={styles.intro}>Görünmeyenin Görsel Dili, üç ciltlik bir sembol koleksiyonu.</p>
       <div className={styles.volumes}>{[1,2,3].map(n=><article key={n} className={styles.volume}>
-        <div className={styles.coverStage}><img src={"/figen-yavuz/symbol-volume-"+n+".png"} alt={"SYMBOL "+n+" · özgün kitap kapağı"} width={480} height={733} loading="lazy"/></div>
+        <div className={styles.coverStage}><SymbolBookMockup volume={n}/></div>
         <div className={styles.volumeCopy}><h3>SYMBOL {n}</h3><p>Görünmeyenin Görsel Dili · Cilt {n}</p><a className={styles.volumeAction} href={root+"/iletisim?konu=symbol&parca="+encodeURIComponent("SYMBOL "+n)}>Cilt hakkında bilgi al <Icon name="arrow" size={18}/></a></div>
       </article>)}</div>
     </section>

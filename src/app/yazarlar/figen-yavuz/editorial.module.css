@@ -228,7 +228,7 @@
 }
 
 .shell{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-.shell .copy p,.shell .editorialBody p,.shell .articleHeadline>p,.shell article p,.shell .detail p{text-align:justify;hyphens:auto}
+.shell .copy p,.shell .editorialBody p,.shell .articleHeadline>p,.shell article p,.shell .detail p{text-align:left;hyphens:auto}
 .shell .articleImage img[src*="portrait-profile-transparent"]{max-height:580px;width:auto;max-width:100%;object-fit:contain;margin-inline:auto}
 /* A compact visual signature, not another full-size hero. */
 .shell .closing{min-height:0;height:clamp(180px,20vw,280px);margin-top:16px}
@@ -237,5 +237,5 @@
 .shell .closingCopy p{font-size:11px;text-align:center!important}
 .shell .closingCopy strong{font-size:clamp(30px,4vw,52px)}
 .shell .closingCopy a{min-height:42px;font-size:13px;padding:8px 15px}
-.shell .headline>p{text-align:center!important;text-align-last:center;max-width:65ch;margin-inline:auto}
+.shell .headline>p{text-align:center!important;text-align-last:auto;max-width:65ch;margin-inline:auto}
 @media(max-width:740px){.shell .closing{height:190px;display:block}.shell .closing>img{object-position:50% 56%}.shell .closingCopy strong{font-size:35px}}

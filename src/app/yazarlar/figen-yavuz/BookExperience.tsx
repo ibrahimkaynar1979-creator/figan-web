@@ -37,12 +37,10 @@ export default function BookExperience({book,authorName}:{book:AuthorBook;author
   {audio&&<article className={s.media}>
    <header className={s.mediaHead}><span className={s.icon}><Icon name="headphones" size={22}/></span><div><h2>22 Audio</h2><small>{book.audio?.chapters?book.audio.chapters+" bölüm · ":""}{formatDuration(book.audio?.duration)}</small></div></header>
    <iframe className={s.embed} src={original?framed(audio):audio} title={book.title+" — 22 Audio sesli kitap oynatıcısı"} loading="lazy" allow="fullscreen"/>
-   <footer className={s.actionRow}><a className={s.action+" "+s.green} href={audio}><Icon name="headphones"/><span>Tam ekranda dinle</span><Icon name="arrow"/></a></footer>
   </article>}
   {reader&&<article className={s.media}>
    <header className={s.mediaHead+" "+s.readerHead}><span className={s.icon}><Icon name="reader" size={22}/></span><div><h2>22 Reader</h2><small>{book.reader?.chapterCount?book.reader.chapterCount+" bölüm · ":""}{book.reader?.format||"Dijital kitap"}</small></div></header>
    <iframe className={s.embed} src={original?framed(reader):reader} title={book.title+" — 22 Reader dijital kitap okuyucusu"} loading="lazy" allow="fullscreen"/>
-   <footer className={s.actionRow}><a className={s.action+" "+s.gold} href={reader}><Icon name="reader"/><span>Tam ekranda oku</span><Icon name="arrow"/></a></footer>
   </article>}
  </section>
 }

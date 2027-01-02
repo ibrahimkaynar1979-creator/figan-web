@@ -141,11 +141,13 @@
 
 .galleryButton{cursor:default!important}
 .galleryButton img,.galleryButton:hover img{transform:none!important}
-.detail p,.cardCopy p,.notice p{text-align:justify;hyphens:auto}
+.detail p,.cardCopy p,.notice p{text-align:left;hyphens:auto}
 
 .symbolGallery{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:28px;margin:32px 0;padding:25px 0;border-block:1px solid #b8a77c80}
-.symbolGallery p{color:#42585a;line-height:1.6;text-align:justify;margin:8px 0 18px}.symbolGallery .sectionTitle{margin:0}
+.symbolGallery p{color:#42585a;line-height:1.6;text-align:left;margin:8px 0 18px}.symbolGallery .sectionTitle{margin:0}
 .symbolGalleryCovers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px;background:linear-gradient(130deg,#e5eeeb,#f2eee4);border-radius:13px}
-.symbolGalleryCovers img{width:100%;height:auto;aspect-ratio:480/733;object-fit:contain;filter:drop-shadow(2px 4px 4px #29444835)}
+
 .galleryButton .cardCopy p{font-size:14px;line-height:1.6;margin:5px 0}
 @media(max-width:620px){.symbolGallery{grid-template-columns:1fr;gap:18px}.symbolGalleryCovers{padding:12px;gap:8px}.galleryGrid{grid-template-columns:1fr}}
+
+.symbolGalleryCovers{align-items:center;padding:6px;gap:4px}

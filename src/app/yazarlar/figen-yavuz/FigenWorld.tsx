@@ -1,5 +1,6 @@
 "use client";
 
+
 import prose from "./authorProse.module.css";
 import { useEffect, useState, type MouseEvent } from "react";
 import type { AuthorProfile } from "../../_data/authors";
@@ -78,7 +79,6 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
     window.scrollTo({top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   }
   const cards = [
-    { href:root+"/kitaplar", icon:"book", title:tr("Kitaplarım","My books"), subtitle:tr("Eserler ve yayınlar","Books and publications"), cover:book?.cover },
     { href:publisherHref, icon:"book", title:"22 Yayınevi", subtitle:tr("Yayınevini keşfet","Explore the publisher"), cover:"/22_yayinevi_logo_1.png" },
     { href:root+"/galeri", icon:"gallery", title:tr("Sanat","Art"), subtitle:tr("Özgün çalışmalar","Original artworks"), cover:undefined },
     { href:root+"/yazilar", icon:"pen", title:tr("Yazarın Defteri","Author’s journal"), subtitle:tr("Yazılar ve seçkiler","Writing and excerpts"), cover:undefined },
@@ -118,11 +118,18 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
             <a className={`${styles.formatCard} ${styles.signatureGreen} ${styles.heroFormat}`} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}><span className={styles.formatIcon}><Icon name="headphones" size={22}/></span><span><strong>{tr("Şimdi dinle","Listen now")}</strong><small>{book.audio ? `22 Audio · ${formatDuration(book.audio.duration,en)} · ${book.audio.chapters} ${tr("bölüm","chapters")}`:"22 Audio"}</small></span><span className={styles.formatArrow}><Icon name="play" size={18}/></span></a>
             <a className={`${styles.formatCard} ${styles.formatReader} ${styles.signatureGold} ${styles.heroFormat}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}><span className={styles.formatIcon}><Icon name="reader" size={22}/></span><span><strong>{tr("Şimdi oku","Read now")}</strong><small>{book.reader ? `22 Reader · ${book.reader.chapterCount} ${tr("bölüm","chapters")} · ${book.reader.format}`:"22 Reader"}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>
           </div>}
-          <div className={styles.shortcuts} aria-label={tr("Figen Yavuz’un dünyası","Explore Figen Yavuz’s world")}>
-            {cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}>
-              <span className={`${styles.miniIcon} ${c.href===publisherHref?styles.publisherIcon:""}`}>{c.cover?<img src={c.cover} alt="" loading="eager"/>:<Icon name={c.icon} size={23}/>}</span>
-              <span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={16}/>
-            </a>)}
+          <div className={styles.shortcuts+" "+styles.bookLeadShortcuts} aria-label={tr("Figen Yavuz’un dünyası","Explore Figen Yavuz’s world")}>
+            <a className={styles.bookCard} href={root+"/kitaplar"}>
+              <div className={styles.bookArt} aria-hidden="true"/>
+              <span className={styles.featureTag}>{tr("Öne Çıkan","Featured")}</span>
+              <div className={styles.bookCardText}><h2>{tr("Kitaplarım","My books")}</h2><p data-fy-align="display">{tr("Eserler ve edebiyat","Books and literature")}</p><span className={styles.circle}><Icon name="arrow" size={17}/></span></div>
+            </a>
+            <div className={styles.miniCards}>
+              {cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}>
+                <span className={`${styles.miniIcon} ${c.href===publisherHref?styles.publisherIcon:""}`}>{c.cover?<img src={c.cover} alt="" loading="eager"/>:<Icon name={c.icon} size={22}/>}</span>
+                <span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={15}/>
+              </a>)}
+            </div>
           </div>
         </section>
       </div>

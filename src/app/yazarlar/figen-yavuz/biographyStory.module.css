@@ -295,7 +295,7 @@
 }
 
 /* The official publisher brand and direct publishing service actions. */
-.story p:not(.note){text-align:justify;hyphens:auto}
+.story p:not(.note){text-align:left;hyphens:auto}
 .story blockquote p,.story .publisherHeading p{text-align:inherit}
 .publisherHeading .publisherLogo{margin:14px 0 21px;background:#f9f6e9;border:1px solid #c5ae77;border-radius:15px;box-shadow:0 3px 0 #b39d6a;padding:22px 15px;display:flex;align-items:center;justify-content:center;max-width:100%}
 .publisherLogo img{width:100%;height:auto;max-width:360px;object-fit:contain;display:block}

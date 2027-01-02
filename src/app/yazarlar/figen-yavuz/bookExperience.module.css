@@ -40,3 +40,7 @@
 .action{border-radius:10px;min-height:49px}
 @media(max-width:1020px){.experience{max-width:min(100%,540px)}.coverStage{height:218px}.experience .embed{width:100%;min-width:0}}
 @media(max-width:420px){.experience{gap:16px}.action{min-height:48px;font-size:12px}}
+
+.experience .bookBody{min-height:calc(var(--bodyHeight) - 76px)}
+.experience .embed{min-height:var(--bodyHeight);height:var(--bodyHeight)}
+@media(max-width:1020px){.experience .bookBody{min-height:0}.experience .embed{min-height:var(--bodyHeight);height:var(--bodyHeight)}}
