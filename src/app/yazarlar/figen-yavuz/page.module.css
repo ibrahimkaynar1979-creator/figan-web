@@ -1919,5 +1919,5 @@
 .world .hero .bookLeadShortcuts .featureTag{gap:4px}
 .world .hero .bookLeadShortcuts .featureTag span{color:#ad9365}
 .world .hero .bookLeadShortcuts .bookArt{background-position:center 28%}
-@media(min-width:900px){.world .hero .bookLeadShortcuts{grid-row:2}.world .hero .mediaBars{grid-row:3}}
+@media(min-width:900px){.world .hero{grid-template-rows:auto auto minmax(0,1fr)}.world .hero .bookLeadShortcuts{grid-row:2}.world .hero .mediaBars{grid-row:3}}
 @media(max-width:899px){.world .hero .bookLeadShortcuts{order:2}.world .hero .mediaBars{order:3}}
