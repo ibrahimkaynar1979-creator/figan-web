@@ -1,29 +1,31 @@
-.journal{--j-ink:#1c4145;--j-muted:#42585c;--j-rule:#b8a77c;--j-serif:"Cormorant Garamond Variable",Georgia,serif;color:var(--j-ink);margin:clamp(22px,4vw,40px) auto 0;width:100%;max-width:1226px;text-align:left}
-.spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,70px);align-items:start}
-.featured{background:linear-gradient(145deg,#eaf1ef80,#f9f8f4 74%);border-top:2px solid #ab9565;border-bottom:1px solid #b8a77c90;min-width:0}
+.journal{--j-ink:#1c4145;--j-muted:#42585c;--j-rule:#b8a77c;--j-serif:"Cormorant Garamond Variable",Georgia,serif;--j-sans:"Manrope Variable",Arial,sans-serif;color:var(--j-ink);margin:clamp(22px,4vw,40px) auto 0;width:100%;max-width:1226px;text-align:left}
+.spread{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:stretch}
+.featured{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:linear-gradient(145deg,#eef3ef,#faf8f1 74%);border:1px solid #b8a77c;border-radius:16px;box-shadow:0 3px 0 #b6a78255}
 .featureImage{display:block;overflow:hidden}
-.featureImage img{display:block;width:100%;max-height:330px;object-fit:contain;background:#e9efec}
-.featureCopy{padding:clamp(24px,4vw,46px)}
-.eyebrow{display:block;font:650 11px/1.5 "Manrope Variable",Arial,sans-serif;letter-spacing:.055em;color:#826a3d;text-transform:uppercase;margin-bottom:10px}
-.featureCopy h2{font:600 clamp(35px,5vw,60px)/1.04 var(--j-serif);letter-spacing:-.032em;margin:0 0 13px;color:var(--j-ink);text-wrap:balance}
-.featureCopy .summary,.index .entry p{font:400 15px/1.62 "Manrope Variable",Arial,sans-serif;color:var(--j-muted);margin:0}
-.featureCopy blockquote{font:italic 500 clamp(24px,2.7vw,34px)/1.36 var(--j-serif);color:var(--j-ink);margin:24px 0 10px;padding:18px 0 0;border-top:1px solid #b8a77c80;text-align:left}
-.read,.poetry{display:inline-flex;align-items:center;gap:12px;min-height:48px;color:var(--j-ink)!important;text-decoration:none;border-bottom:1px solid var(--j-rule);font:700 14px/1.2 "Manrope Variable",Arial,sans-serif}
-.read{margin-top:19px}.read svg,.poetry svg,.entry svg{color:#987b49;flex:none}
-.index>h2{font:600 clamp(30px,4vw,43px)/1.1 var(--j-serif);color:var(--j-ink);margin:0 0 18px;letter-spacing:-.03em}
-.entry{border-top:1px solid #b8a77c78}
-.entry a{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;text-decoration:none;color:var(--j-ink)!important}
-.entry h3{font:600 clamp(24px,2.75vw,31px)/1.12 var(--j-serif);margin:0 0 5px;letter-spacing:-.02em}
+.featureImage img{display:block;width:100%;max-height:280px;object-fit:contain;background:#e9efec}
+.featureCopy{display:flex;flex:1;flex-direction:column;padding:clamp(24px,3vw,38px)}
+.eyebrow{display:block;font:650 11px/1.4 var(--j-sans);letter-spacing:.045em;color:#826a3d;text-transform:uppercase;margin-bottom:8px}
+.featureCopy h2{font:600 clamp(34px,3.55vw,49px)/1.04 var(--j-serif);letter-spacing:-.032em;margin:0 0 10px;color:var(--j-ink);text-wrap:balance}
+.featureCopy .summary,.index .entry p{font:400 14px/1.6 var(--j-sans);color:var(--j-muted);margin:0}
+.featureCopy blockquote{font:italic 500 clamp(24px,2.15vw,29px)/1.35 var(--j-serif);color:var(--j-ink);margin:16px 0 23px;padding:16px 0 0;border-top:1px solid #b8a77c80;text-align:justify;text-align-last:left;hyphens:auto}
+.read{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:46px;align-self:flex-start;margin-top:auto;padding:10px 15px;border:1px solid var(--j-rule);border-radius:10px;background:linear-gradient(130deg,#286068,#123b41);box-shadow:0 2px 0 #aa976e;color:#fffaf0!important;text-decoration:none;font:700 13px/1.2 var(--j-sans)}
+.index{display:flex;flex-direction:column;min-width:0;gap:13px}
+.index>h2{font:600 clamp(30px,3vw,39px)/1.1 var(--j-serif);color:var(--j-ink);margin:0;letter-spacing:-.025em}
+.entries{display:flex;flex:1;flex-direction:column;gap:10px}
+.entry{display:flex;flex:1;min-width:0;overflow:hidden;border:1px solid #c2b693;border-radius:13px;background:linear-gradient(135deg,#fbf9f1,#eef2ee);box-shadow:0 2px 0 #b6a78235}
+.entry a{display:grid;width:100%;grid-template-columns:clamp(75px,8vw,108px) minmax(0,1fr) 18px;align-items:center;gap:13px;padding:12px 13px;text-decoration:none;color:var(--j-ink)!important}
+.thumb{display:grid;place-items:center;align-self:stretch;min-height:88px;border-radius:9px;background:linear-gradient(145deg,#f5e7c4,#e3d5b3);color:var(--j-ink);overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;max-height:113px;object-fit:contain;padding:7px}
+.thumb[data-kind="book"]{background:radial-gradient(ellipse at 25% 0,#3b6a70,#153b42);border:1px solid #bfa576}
+.thumb[data-kind="book"] img{filter:drop-shadow(2px 3px 3px #0f2f3555)}
+.thumb[data-kind="publisher"] img{padding:4px}
+.thumb[data-kind="poetry"]{background:linear-gradient(135deg,#32626a,#183e44);color:#eedbb0;border:1px solid #bfa576}
+.entryCopy{min-width:0}
+.entry h3{font:600 clamp(23px,2.2vw,30px)/1.09 var(--j-serif);margin:0 0 5px;letter-spacing:-.018em;text-wrap:balance}
 .entry .eyebrow{margin-bottom:5px}
-.entry a:hover,.poetry:hover,.read:hover{color:#977b49!important}
-.poetry{display:flex;justify-content:space-between;border-top:1px solid #b8a77c78;border-bottom:0;padding:12px 0}
-.more{display:flex;justify-content:center;margin:28px 0 0}
-.more a{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:13px 20px;min-height:48px;border:1px solid #b8a77c;border-radius:11px;background:linear-gradient(125deg,#286068,#123b41);box-shadow:0 2px 0 #b8a77c;color:#fffaf0!important;font:700 14px "Manrope Variable",Arial,sans-serif;text-decoration:none}
-@media(max-width:740px){.spread{grid-template-columns:1fr;gap:28px}.featureCopy{padding:22px 18px}.featureCopy h2{font-size:clamp(35px,9vw,47px)}.index>h2{font-size:34px}.entry a{padding:15px 0}.featureCopy blockquote{font-size:26px}.more{margin-top:21px}}
-
-
-.featured{border:1px solid #b8a77c;border-radius:16px;overflow:hidden;box-shadow:0 3px 0 #b6a78255}
-.entry{border:1px solid #c2b693;border-radius:13px;background:linear-gradient(135deg,#fbf9f1,#eef2ee);margin-bottom:10px;box-shadow:0 2px 0 #b6a78235}
-.entry a{padding:17px 15px}
-.poetry{padding:12px 10px}
-
+.entry a>svg{color:#987b49;flex:none}
+.entry a:hover,.read:hover{filter:brightness(1.06)}
+.poetryEntry h3{margin:0}
+.more{display:flex;justify-content:center;margin:25px 0 0}
+.more a{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:13px 20px;min-height:48px;border:1px solid #b8a77c;border-radius:11px;background:linear-gradient(130deg,#f8ebca,#d6bc86);box-shadow:0 2px 0 #b8a77c;color:var(--j-ink)!important;font:700 14px var(--j-sans);text-decoration:none}
+@media(max-width:740px){.spread{grid-template-columns:1fr;gap:25px}.featureCopy{padding:23px 18px}.featureCopy h2{font-size:clamp(35px,9vw,45px)}.index>h2{font-size:34px}.entry a{grid-template-columns:72px minmax(0,1fr) 16px;padding:10px;gap:10px}.entry h3{font-size:25px}.thumb{min-height:81px}.featureCopy blockquote{font-size:25px}.more{margin-top:22px}}

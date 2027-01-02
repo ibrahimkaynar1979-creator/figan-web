@@ -135,20 +135,20 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
               <span className={styles.playBtn}><Icon name="arrow" size={19}/></span>
             </a>
           </div>
+          {book && <div className={styles.mediaBars} aria-label={tr("Dijital kitap erişimi","Digital book access")}>
+            <a className={`${styles.formatCard} ${styles.signatureGreen} ${styles.heroFormat}`} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}><span className={styles.formatIcon}><Icon name="headphones" size={22}/></span><span><strong>{tr("Şimdi dinle","Listen now")}</strong><small>{book.audio ? `22 Audio · ${formatDuration(book.audio.duration,en)} · ${book.audio.chapters} ${tr("bölüm","chapters")}`:"22 Audio"}</small></span><span className={styles.formatArrow}><Icon name="play" size={18}/></span></a>
+            <a className={`${styles.formatCard} ${styles.formatReader} ${styles.signatureGold} ${styles.heroFormat}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}><span className={styles.formatIcon}><Icon name="reader" size={22}/></span><span><strong>{tr("Şimdi oku","Read now")}</strong><small>{book.reader ? `22 Reader · ${book.reader.chapterCount} ${tr("bölüm","chapters")} · ${book.reader.format}`:"22 Reader"}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>
+          </div>}
           <div className={styles.shortcuts}>
             <a className={styles.bookCard} href="#kitaplar">
-              <div className={styles.bookArt}/>
+              <div className={styles.bookArt}/>{book?.cover&&<img className={styles.mobileBookCover} src={book.cover} alt="" width={56} height={80}/>}
               <span className={styles.featureTag}><span>✦</span> {tr("Öne Çıkan","Featured")}</span>
-              <div className={styles.bookCardText}><h2>{tr("Kitaplarım","My books")}</h2><p>{tr("Eserler ve edebiyat yolculuğu.","Books and literary journey.")}</p><span className={styles.circle}><Icon name="arrow"/></span></div>
+              <div className={styles.bookCardText}><h2>{tr("Kitaplarım","My books")}</h2><p data-fy-align="display">{tr("Eserler ve edebiyat yolculuğu.","Books and literary journey.")}</p><span className={styles.circle}><Icon name="arrow"/></span></div>
             </a>
             <div className={styles.miniCards}>
               {cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}><span className={`${styles.miniIcon} ${c.href === publisherHref ? styles.publisherIcon : ""}`}>{c.href === publisherHref ? <img src="/22_yayinevi_logo_1.png" alt="" loading="lazy"/> : <Icon name={c.icon} size={21}/>}</span><span className={styles.cardCopy}><strong>{c.title}</strong><small>{c.subtitle}</small></span><Icon name="chevron" size={15}/></a>)}
             </div>
           </div>
-          {book && <div className={styles.mediaBars} aria-label={tr("Dijital kitap erişimi","Digital book access")}>
-            <a className={`${styles.formatCard} ${styles.signatureGreen} ${styles.heroFormat}`} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}><span className={styles.formatIcon}><Icon name="headphones" size={22}/></span><span><strong>{tr("Şimdi dinle","Listen now")}</strong><small>{book.audio ? `22 Audio · ${formatDuration(book.audio.duration,en)} · ${book.audio.chapters} ${tr("bölüm","chapters")}`:"22 Audio"}</small></span><span className={styles.formatArrow}><Icon name="play" size={18}/></span></a>
-            <a className={`${styles.formatCard} ${styles.formatReader} ${styles.signatureGold} ${styles.heroFormat}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}><span className={styles.formatIcon}><Icon name="reader" size={22}/></span><span><strong>{tr("Şimdi oku","Read now")}</strong><small>{book.reader ? `22 Reader · ${book.reader.chapterCount} ${tr("bölüm","chapters")} · ${book.reader.format}`:"22 Reader"}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>
-          </div>}
           <div className={styles.newsletter}>
             <a className={styles.newsBar} href="#bulten">
               <span className={styles.newsIcon}><Icon name="mail" size={23}/></span><span><strong>{tr("Bültene Katıl","Join the newsletter")}</strong><small>{tr("Yeni yazılar ve duyurular.","New writing and announcements.")}</small></span><span className={styles.subscribe}>{tr("Abone Ol","Subscribe")} <Icon name="arrow" size={15}/></span>

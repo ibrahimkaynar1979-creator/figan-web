@@ -22,13 +22,18 @@ export default function EditorialJournal({entries,english=false,full=false}:{ent
    </article>
    <div className={styles.index}>
     <h2>{t("Defterden Sayfalar","Pages from the journal")}</h2>
+    <div className={styles.entries}>
     {(full?rest:rest.slice(0,4)).map(item=><article key={item.slug} className={styles.entry}>
      <a href={root+"/yazilar/"+item.slug}>
-      <div><span className={styles.eyebrow}>{meta(item)}</span><h3>{item.title}</h3>{item.summary&&<p>{item.summary}</p>}</div>
+      <span className={styles.thumb} data-kind={item.slug==="arayisin-yolculugu"?"book":item.slug==="yazmak-ve-yayimlamak"?"publisher":"writing"}>
+       {item.image?<img src={item.image} alt="" loading="lazy"/>:<Icon name="pen" size={27}/>}
+      </span>
+      <div className={styles.entryCopy}><span className={styles.eyebrow}>{meta(item)}</span><h3>{item.title}</h3>{item.summary&&<p>{item.summary}</p>}</div>
       <Icon name="arrow" size={19}/>
      </a>
     </article>)}
-    <a className={styles.poetry} href={root+"/siirler"}>{t("Şiirler ve şiirsel metinler","Poetry and lyrical writing")} <Icon name="arrow" size={18}/></a>
+    <article className={styles.entry+" "+styles.poetryEntry}><a href={root+"/siirler"}><span className={styles.thumb} data-kind="poetry"><Icon name="pen" size={29}/></span><div className={styles.entryCopy}><span className={styles.eyebrow}>{t("Şiir","Poetry")}</span><h3>{t("Şiirler ve şiirsel metinler","Poetry and lyrical writing")}</h3></div><Icon name="arrow" size={19}/></a></article>
+    </div>
    </div>
   </div>
   {!full&&<div className={styles.more}><a href={root+"/yazilar"}>{t("Tüm yazıları keşfet","Explore all writing (TR)")} <Icon name="arrow" size={18}/></a></div>}

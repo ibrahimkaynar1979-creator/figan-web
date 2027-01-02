@@ -1474,19 +1474,26 @@
   .reader[data-premium-media="true"][data-reading="false"] .coverQuickNav button{height:42px}
 }
 
-/* Author-book showcase uses the actual 22 Reader, with the shared book jacket above. */
+/* Independent embedded Reader card: keep the logo, cover and all original reader controls. */
 .reader[data-premium-media="true"][data-showcase="true"][data-reading="false"]{background:#f8f5eb}
-.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .stage{width:100%;max-width:none;height:100%;min-height:0;grid-template-rows:minmax(0,1fr);border:0;border-radius:0;box-shadow:none;background:#f8f5eb}
-.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .sidebar,
-.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .topbar,
-.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverHero,
-.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverIdentity{display:none!important}
-.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .readingArea{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;padding:15px 15px 12px!important;box-sizing:border-box;background:linear-gradient(145deg,#faf8ef,#f1eee3);justify-content:flex-start}
-.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverScreen{width:100%;height:auto;min-height:0;max-width:none;display:flex;flex-direction:column;gap:13px;margin:0 auto;justify-content:flex-start}
-.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverStats{padding:8px 0!important;border-top:0}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .stage{width:100%;max-width:none;height:100%;min-height:0;grid-template-rows:54px minmax(0,1fr);border:0;border-radius:0;box-shadow:none;background:#f8f5eb}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .sidebar{display:none!important}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .topbar{height:54px;padding-inline:10px!important;gap:5px}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverTopLogo{width:122px;flex:0 1 122px;min-width:90px}
+.reader[data-premium-media="true"][data-showcase="true"] .readerLinks{gap:5px}
+.reader[data-premium-media="true"][data-showcase="true"] .readerLinks a{min-height:34px;padding:6px 8px;font-size:11px}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .readingArea{height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 12px 14px!important;box-sizing:border-box;background:radial-gradient(ellipse at 35% 0,#fffaf0,#f5efe2 65%,#efe8d8);justify-content:flex-start;overscroll-behavior:auto}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverScreen{width:100%;height:auto;min-height:100%;max-width:none;display:flex;flex-direction:column;gap:10px;margin:0 auto;justify-content:flex-start}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverHero{height:218px;min-height:218px;flex:none;border:1px solid #bda775;border-radius:14px;box-sizing:border-box;background:radial-gradient(ellipse at 34% 15%,#407278,#235058 45%,#123a42 100%);box-shadow:0 3px 8px #203d4222}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverIdentity h1{font:650 clamp(27px,7.1vw,36px)/1.05 var(--media-serif);color:#1c4145;letter-spacing:-.025em;text-wrap:balance}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverAuthor{font-size:13px!important;color:#4a6364!important;margin:5px 0 0}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverSubtitle{font-size:18px;line-height:1.2;color:#536861;margin:4px 0 0}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverStats{padding:8px 0!important}
 .reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverStats span{font-size:11px!important}
 .reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverScreen .startButton{min-height:49px!important;font-size:14px!important}
-.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverQuickNav button{height:46px}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverQuickNav{margin-top:2px}
+.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverQuickNav button{height:54px}
 .reader[data-premium-media="true"][data-showcase="true"][data-reading="true"] .tools{gap:1px}
 .reader[data-premium-media="true"][data-showcase="true"][data-reading="true"] .tools button{width:30px;min-width:0}
 .reader[data-premium-media="true"][data-showcase="true"][data-reading="true"] .chapterMini{max-width:43%}
+@media(max-width:350px){.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .topbar{padding-inline:6px!important}.reader[data-premium-media="true"][data-showcase="true"] .readerLinks a{padding-inline:5px}.reader[data-premium-media="true"][data-showcase="true"][data-reading="false"] .coverTopLogo{width:100px;flex-basis:100px;min-width:80px}}

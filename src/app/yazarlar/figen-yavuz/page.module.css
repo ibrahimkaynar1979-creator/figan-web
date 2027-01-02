@@ -1733,3 +1733,79 @@
 /* Bring the original, transparent portrait closer without replacing the art. */
 @media(min-width:900px){.world .heroImage{transform:scale(1.035)!important;transform-origin:50% 100%}}
 @media(max-width:899px){.world .heroImage{transform:scale(1.045)!important;transform-origin:50% 100%}}
+
+/* Mobile entry: compact, clearly aligned access points; keep the fixed bottom navigation. */
+.world .hero .mobileBookCover{display:none}
+@media(max-width:899px){
+ .world .topWrap{padding-inline:16px}
+ .world .header{min-height:57px}
+ .world .hero{display:flex;flex-direction:column;gap:10px;padding:0 0 20px}
+ .world .hero .rail{display:none}
+ .world .hero .art{order:0;flex:none;width:calc(100% + 32px);height:clamp(230px,calc(100svh - 535px),302px);min-height:0;margin:0 -16px -9px;isolation:isolate;overflow:hidden;z-index:0}
+ .world .heroImage{position:absolute;inset:0 auto 0 0;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center bottom;transform:scale(1.055)!important;transform-origin:50% 100%}
+ .world .topWrap::before{display:none}
+ .world .hero .art::before,.world .hero .art::after{content:"";position:absolute;z-index:0;top:0;bottom:0;width:51%;background-image:url("/figen-yavuz/aegean-blue-panorama.webp");background-repeat:no-repeat;background-size:auto 105%;opacity:.94;pointer-events:none}
+ .world .hero .art::before{left:0;background-position:left center;mask-image:linear-gradient(90deg,#000 0%,#000 37%,transparent 100%)}
+ .world .hero .art::after{left:auto;right:0;background-position:right center;mask-image:linear-gradient(270deg,#000 0%,#000 37%,transparent 100%)}
+ .world .hero .art{mask-image:linear-gradient(#000 92%,transparent)}
+ .world .hero .heroCopy{order:1;width:100%;padding:0;text-align:center}
+ .world .heroCopy .role{font-size:9px;padding:2px 11px}
+ .world .heroCopy h1{font-size:clamp(43px,10.9vw,55px);line-height:.99;margin:6px 0 2px}
+ .world .heroCopy blockquote{font-size:clamp(17px,4.1vw,21px);line-height:1.16}
+ .world .heroCopy .credentials{font-size:clamp(10px,2.7vw,12px);line-height:1.25;margin:5px 0 8px!important}
+ .world .hero .collectionBar{display:grid;grid-template-columns:47px minmax(0,1fr) 58px 32px;gap:9px;min-height:59px;padding:6px 9px;border-radius:12px;text-align:left}
+ .world .hero .collectionBar .mediaCover{width:47px;height:45px;flex-basis:47px}
+ .world .hero .collectionBar .mediaCover img{padding:1px}
+ .world .hero .collectionBar .collectionBarMark{font-size:27px;justify-self:center}
+ .world .hero .collectionBar .audioCopy small{font-size:11px}
+ .world .hero .collectionBar .audioCopy strong{font-size:14px}
+ .world .hero .collectionBar .playBtn{width:32px;height:32px}
+ .world .hero .mediaBars{order:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .world .hero .mediaBars .heroFormat{min-height:64px;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px 8px;align-items:center}
+ .world .hero .mediaBars .heroFormat .formatIcon{width:30px;height:32px;min-width:30px}
+ .world .hero .mediaBars .heroFormat .formatIcon svg{width:19px;height:19px}
+ .world .hero .mediaBars .heroFormat .formatArrow{display:none}
+ .world .hero .mediaBars .heroFormat strong{font-size:14px;line-height:1.15}
+ .world .hero .mediaBars .heroFormat small{font-size:10px;line-height:1.3}
+ .world .hero .shortcuts{order:3;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+ .world .hero .miniCards{display:contents}
+ .world .hero .bookCard,.world .hero .miniCard{display:grid;grid-template-columns:37px minmax(0,1fr) 13px;align-items:center;gap:7px;padding:8px;min-height:65px;border:1px solid #c3b594;border-radius:11px;color:#173e43!important;background:var(--fy-cream);box-shadow:var(--fy-lift);text-align:left;overflow:hidden;height:100%}
+ .world .hero .bookArt,.world .hero .featureTag{display:none}
+ .world .hero .mobileBookCover{display:block;width:37px;height:48px;object-fit:contain;filter:drop-shadow(1px 3px 2px #203d4233)}
+ .world .hero .bookCardText{display:contents;padding:0}
+ .world .hero .bookCardText h2{font:700 13px/1.16 var(--sans);margin:0;color:#173e43;align-self:center}
+ .world .hero .bookCardText p{display:none}
+ .world .hero .bookCardText .circle{display:grid;position:static;width:13px;height:15px;border:none;background:transparent;box-shadow:none;color:#49666a}
+ .world .hero .bookCardText .circle svg{width:13px;height:13px}
+ .world .hero .miniIcon{width:37px;height:37px;flex:none;border-radius:8px}
+ .world .hero .miniIcon.publisherIcon{width:37px;height:43px;background:#fbf8ee;padding:0}
+ .world .hero .miniIcon.publisherIcon img{width:100%;height:100%;object-fit:contain;transform:scale(1.15)}
+ .world .hero .miniCard .cardCopy strong{font-size:13px;line-height:1.13}
+ .world .hero .miniCard .cardCopy small{font-size:10px;line-height:1.25}
+ .world .hero .miniCard>svg{width:13px;height:13px}
+ .world .hero .newsletter{order:4;width:100%}
+ .world .hero .thumbRail{order:5;width:100%}
+ .world:not(.embeddedWorld){padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ .world .topWrap{padding-inline:12px}
+ .world .hero .art{width:calc(100% + 24px);margin-inline:-12px;height:clamp(216px,calc(100svh - 530px),268px)}
+ .world .hero .collectionBar{grid-template-columns:39px minmax(0,1fr) 51px 29px;gap:6px}
+ .world .hero .collectionBar .mediaCover{width:39px;height:39px}
+ .world .hero .collectionBar .playBtn{width:29px;height:29px}
+ .world .hero .collectionBar .collectionBarMark{font-size:23px}
+ .world .hero .shortcuts{gap:7px}
+ .world .hero .miniCard,.world .hero .bookCard{grid-template-columns:31px minmax(0,1fr) 11px;gap:5px;padding:7px}
+ .world .hero .miniIcon,.world .hero .miniIcon.publisherIcon,.world .hero .mobileBookCover{width:31px}
+ .world .hero .miniCard .cardCopy strong,.world .hero .bookCardText h2{font-size:12px}
+ .world .hero .mediaBars .heroFormat{gap:6px;padding:7px 6px}
+}
+@media(max-width:899px){
+ .world .hero .bookCardText{display:block;grid-column:2/-1;position:relative;padding:0 16px 0 0;min-width:0}
+ .world .hero .bookCardText p{display:block;font:400 10px/1.25 var(--sans);color:#53666a;max-width:none;margin:3px 0 0;text-align:left!important}
+ .world .hero .bookCardText .circle{position:absolute;right:0;bottom:50%;transform:translateY(50%)}
+ .world .hero .miniCard:has(.publisherIcon){grid-template-columns:49px minmax(0,1fr) 13px}
+ .world .hero .miniIcon.publisherIcon{width:49px}
+ .world .hero .miniIcon.publisherIcon img{object-fit:cover;transform:scale(1.08)}
+}
+@media(max-width:380px){.world .hero .miniCard:has(.publisherIcon){grid-template-columns:40px minmax(0,1fr) 11px}.world .hero .miniIcon.publisherIcon{width:40px}.world .hero .bookCardText p{font-size:9px}}
