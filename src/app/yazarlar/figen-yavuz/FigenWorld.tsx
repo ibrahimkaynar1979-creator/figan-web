@@ -114,15 +114,11 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
               <span className={styles.playBtn}><Icon name="arrow" size={19}/></span>
             </a>
           </div>
-          {book && <div className={styles.mediaBars} aria-label={tr("Dijital kitap erişimi","Digital book access")}>
-            <a className={`${styles.formatCard} ${styles.signatureGreen} ${styles.heroFormat}`} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}><span className={styles.formatIcon}><Icon name="headphones" size={22}/></span><span><strong>{tr("Şimdi dinle","Listen now")}</strong><small>{book.audio ? `22 Audio · ${formatDuration(book.audio.duration,en)} · ${book.audio.chapters} ${tr("bölüm","chapters")}`:"22 Audio"}</small></span><span className={styles.formatArrow}><Icon name="play" size={18}/></span></a>
-            <a className={`${styles.formatCard} ${styles.formatReader} ${styles.signatureGold} ${styles.heroFormat}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}><span className={styles.formatIcon}><Icon name="reader" size={22}/></span><span><strong>{tr("Şimdi oku","Read now")}</strong><small>{book.reader ? `22 Reader · ${book.reader.chapterCount} ${tr("bölüm","chapters")} · ${book.reader.format}`:"22 Reader"}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>
-          </div>}
           <div className={styles.shortcuts+" "+styles.bookLeadShortcuts} aria-label={tr("Figen Yavuz’un dünyası","Explore Figen Yavuz’s world")}>
             <a className={styles.bookCard} href={root+"/kitaplar"}>
               <div className={styles.bookArt} aria-hidden="true"/>
-              <span className={styles.featureTag}>{tr("Öne Çıkan","Featured")}</span>
-              <div className={styles.bookCardText}><h2>{tr("Kitaplarım","My books")}</h2><p data-fy-align="display">{tr("Eserler ve edebiyat","Books and literature")}</p><span className={styles.circle}><Icon name="arrow" size={17}/></span></div>
+              <span className={styles.featureTag}><span aria-hidden="true">✦</span> {tr("Öne Çıkan","Featured")}</span>
+              <div className={styles.bookCardText}><h2>{tr("Kitaplarım","My books")}</h2><p data-fy-align="display">{tr("Eserler ve edebiyat yolculuğu.","Books and literary journey.")}</p><span className={styles.circle}><Icon name="arrow" size={17}/></span></div>
             </a>
             <div className={styles.miniCards}>
               {cards.map(c=><a key={c.href} className={styles.miniCard} href={c.href}>
@@ -131,6 +127,10 @@ export default function FigenWorld({ author, initialEnglish = false, publisherHr
               </a>)}
             </div>
           </div>
+          {book && <div className={styles.mediaBars} aria-label={tr("Dijital kitap erişimi","Digital book access")}>
+            <a className={`${styles.formatCard} ${styles.signatureGreen} ${styles.heroFormat}`} href={book.audioUrl || "/dinle"} aria-label={tr("Şimdi Dinle: ","Listen now: ")+book.title}><span className={styles.formatIcon}><Icon name="headphones" size={22}/></span><span><strong>{tr("Şimdi dinle","Listen now")}</strong><small>{book.audio ? `22 Audio · ${formatDuration(book.audio.duration,en)} · ${book.audio.chapters} ${tr("bölüm","chapters")}`:"22 Audio"}</small></span><span className={styles.formatArrow}><Icon name="play" size={18}/></span></a>
+            <a className={`${styles.formatCard} ${styles.formatReader} ${styles.signatureGold} ${styles.heroFormat}`} href={book.readerUrl || "/oku"} aria-label={tr("Şimdi Oku: ","Read now: ")+book.title}><span className={styles.formatIcon}><Icon name="reader" size={22}/></span><span><strong>{tr("Şimdi oku","Read now")}</strong><small>{book.reader ? `22 Reader · ${book.reader.chapterCount} ${tr("bölüm","chapters")} · ${book.reader.format}`:"22 Reader"}</small></span><span className={styles.formatArrow}><Icon name="arrow" size={18}/></span></a>
+          </div>}
         </section>
       </div>
       <div className={styles.content}>

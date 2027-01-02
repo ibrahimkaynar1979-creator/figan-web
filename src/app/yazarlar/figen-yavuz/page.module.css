@@ -1913,3 +1913,11 @@
  .world .hero .bookLeadShortcuts .miniIcon.publisherIcon{width:44px;height:32px}
 }
 @media(max-width:380px){.world .hero .bookLeadShortcuts .miniCard{padding:6px;gap:4px}.world .hero .bookLeadShortcuts .miniCard strong{font-size:12px}.world .hero .bookLeadShortcuts .miniCard small{font-size:9.5px}.world .hero .bookLeadShortcuts .bookCardText{padding-right:28px}.world .hero .bookLeadShortcuts .bookCardText p{font-size:10px}}
+
+/* Approved book-first home shortcuts: keep collection, showcase, then formats. */
+.world .hero .bookLeadShortcuts{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+.world .hero .bookLeadShortcuts .featureTag{gap:4px}
+.world .hero .bookLeadShortcuts .featureTag span{color:#ad9365}
+.world .hero .bookLeadShortcuts .bookArt{background-position:center 28%}
+@media(min-width:900px){.world .hero .bookLeadShortcuts{grid-row:2}.world .hero .mediaBars{grid-row:3}}
+@media(max-width:899px){.world .hero .bookLeadShortcuts{order:2}.world .hero .mediaBars{order:3}}
