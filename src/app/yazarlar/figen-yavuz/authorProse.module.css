@@ -9,3 +9,7 @@
 }
 .scope article li:not(:has(a)):not(:has(button)),.scope section li:not(:has(a)):not(:has(button)){text-align:justify;hyphens:auto;overflow-wrap:break-word}
 .scope blockquote{letter-spacing:normal}
+/* Preserve justified Turkish paragraphs; constrain reading lines, not letter spacing. */
+.scope p:not([data-fy-align="display"]):not(blockquote p){text-wrap:pretty;hyphenate-limit-chars:7 3 3;word-break:normal}
+.scope [data-fy-align="display"]{hyphens:none;word-spacing:normal;overflow-wrap:normal}
+.scope article li:not(:has(a)):not(:has(button)),.scope section li:not(:has(a)):not(:has(button)){text-wrap:pretty;hyphenate-limit-chars:7 3 3}

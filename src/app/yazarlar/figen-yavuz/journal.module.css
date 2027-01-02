@@ -29,3 +29,11 @@
 .more{display:flex;justify-content:center;margin:25px 0 0}
 .more a{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:13px 20px;min-height:48px;border:1px solid #b8a77c;border-radius:11px;background:linear-gradient(130deg,#f8ebca,#d6bc86);box-shadow:0 2px 0 #b8a77c;color:var(--j-ink)!important;font:700 14px var(--j-sans);text-decoration:none}
 @media(max-width:740px){.spread{grid-template-columns:1fr;gap:25px}.featureCopy{padding:23px 18px}.featureCopy h2{font-size:clamp(35px,9vw,45px)}.index>h2{font-size:34px}.entry a{grid-template-columns:72px minmax(0,1fr) 16px;padding:10px;gap:10px}.entry h3{font-size:25px}.thumb{min-height:81px}.featureCopy blockquote{font-size:25px}.more{margin-top:22px}}
+
+/* Editorial spread: common baseline, compact excerpt and lighter index. */
+.spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,46px)}
+.featureCopy{padding:clamp(22px,3vw,36px)}.featureCopy blockquote{font-size:clamp(25px,2.4vw,33px);line-height:1.35;letter-spacing:0;text-align:justify;hyphens:auto}
+.index{gap:12px}.entries{gap:0;border-top:1px solid #b8a77c85}
+.entry{border:0;border-bottom:1px solid #b8a77c85;border-radius:0;background:transparent;box-shadow:none}
+.entry a{padding:13px 0;grid-template-columns:clamp(76px,7.5vw,98px) minmax(0,1fr) 18px}.entry .thumb{min-height:76px}.entryCopy p{text-align:justify}
+@media(max-width:740px){.spread{grid-template-columns:1fr}.entry a{grid-template-columns:70px minmax(0,1fr) 16px}.featureCopy blockquote{font-size:27px}.index{gap:8px}}

@@ -12,7 +12,7 @@ const root="/yazarlar/figen-yavuz";
 const art="/figen-yavuz/";
 const serviceRoutes=[{href:"/basili-kitap-yayini",icon:"book"},{href:"/e-kitap-yayini",icon:"reader"},{href:"/sesli-kitap",icon:"headphones"},{href:"/#surec",icon:"pen"},{href:"/yazar-sitesi",icon:"user"}] as const;
 const [early,first,writing,artistic]=biographyChapters;
-const milestones:Record<string,string>={"1993":"#yazarlik","1998":"#ilk-kitap","2016":root+"/kitaplar/figan-ayin-22siydi","2021":root+"/kitaplar/bir-sifacinin-kalp-izi","2022":root+"/kitaplar/bir-sifacinin-parmak-izi","2027":"#by-fi-collection"};
+const milestones:Record<string,string>={"1993":"#yazarlik","1998":"#ilk-kitap","2016":root+"/kitaplar/figan-ayin-22siydi","2021":root+"/kitaplar/bir-sifacinin-kalp-izi","2022":root+"/kitaplar/bir-sifacinin-parmak-izi","2026":root+"/kitaplar/bir-sifacinin-kanadi","2027":"#by-fi-collection"};
 const subheads:Record<string,Record<number,string>>={yazarlik:{1:"Göç ve yeniden başlamak",3:"İlk şiirlerim",5:"Bugünden geçmişe"},"ilk-kitap":{2:"1998 · İlk kitabım"},yolculuk:{1:"Şiirden denemeye"},sanat:{1:"Kendini bulmak",3:"Yaratım ve varoluş",5:"Sanatın doğduğu yer",6:"Karşılıklı keşif",8:"İmgeler ve yaratım"}};
 function Paragraphs({chapter,from=0,to}:{chapter:typeof early;from?:number;to?:number}){
  return <>{chapter.paragraphs.slice(from,to).map((p,i)=><div key={i+from} className={styles.paragraph}>{subheads[chapter.id]?.[i+from]&&<h3>{subheads[chapter.id][i+from]}</h3>}<p>{p}</p></div>)}</>;

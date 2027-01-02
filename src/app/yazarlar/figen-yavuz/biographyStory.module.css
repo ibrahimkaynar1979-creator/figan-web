@@ -322,3 +322,10 @@
 .books .bookShelf,.books .upcoming{min-width:0;padding:clamp(18px,2.5vw,28px);border:1px solid #c7b998;border-radius:15px;background:linear-gradient(140deg,#faf9f3,#eef2ee);box-shadow:0 3px 0 #baa98745}
 @media(max-width:900px){.story>.publisher{grid-template-columns:1fr;margin:26px 18px;padding:21px 17px;gap:22px}.story>.publisher .publisherLogo img{max-width:320px}.story>.publisher .publisherHeading .primary{max-width:100%}.story>.publisher .publisherService{min-height:52px}.books .bookShelf,.books .upcoming{padding:18px 14px}}
 
+/* Eight documented milestones and one full-width final service. */
+@media(min-width:1000px){.story .timeline{grid-template-columns:repeat(8,minmax(0,1fr))}.story .timeline li h3{font-size:clamp(18px,1.55vw,23px)}}
+@media(min-width:901px){.story>.publisher .publisherBody li:last-child{grid-column:1/-1}}
+.story .publisherService{min-height:52px;border-radius:999px!important}
+.story .openingText p:first-child,.story .artLead{font-size:clamp(23px,1.95vw,27px);line-height:1.47}
+.story .timeline li p{text-align:left!important;text-align-last:auto}
+.story .artReading p,.story .chapterText p,.story .openingText p,.story .reflectText p,.story .firstNarrative p{max-width:74ch}

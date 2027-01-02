@@ -1809,3 +1809,78 @@
  .world .hero .miniIcon.publisherIcon img{object-fit:cover;transform:scale(1.08)}
 }
 @media(max-width:380px){.world .hero .miniCard:has(.publisherIcon){grid-template-columns:40px minmax(0,1fr) 11px}.world .hero .miniIcon.publisherIcon{width:40px}.world .hero .bookCardText p{font-size:9px}}
+
+/* Premium author entry: a single hierarchy and four equal links, no repeated rails. */
+.world:not(.embeddedWorld){--paper:#f7f5ef;--ink:#173f43;--coral:#ad9365;--fy-gold:linear-gradient(135deg,#f5e8c8,#d9bd82);--fy-green:linear-gradient(135deg,#28616b,#173f43);--fy-cream:linear-gradient(135deg,#fdfbf6,#e8eeeb);--fy-dark-lift:0 2px 0 #123c40,0 4px 10px #173f4318;--fy-lift:0 2px 0 #b5a17b80,0 4px 10px #173f430d}
+.world .hero .rail,.world .hero .thumbRail,.world .hero .newsletter{display:none!important}
+.world .hero .collectionBar{display:grid!important;grid-template-columns:46px minmax(0,1fr) 64px 34px;align-items:center;gap:10px;min-height:64px;padding:9px 11px;border-radius:12px;background:var(--fy-green)!important;box-shadow:var(--fy-dark-lift)!important;text-align:left}
+.world .hero .collectionBar .audioCopy{min-width:0;display:grid;gap:3px}
+.world .hero .collectionBar .audioCopy strong{font:700 16px/1.16 var(--sans)}
+.world .hero .collectionBar .audioCopy small{font:450 11px/1.25 var(--sans)}
+.world .hero .collectionBar .collectionBarMark{display:flex!important;flex-direction:column;align-items:center;justify-content:center;justify-self:center;line-height:.85;white-space:nowrap;font-size:28px}
+.world .hero .collectionBar .collectionBarMark span{font-size:7px;letter-spacing:.09em}
+.world .hero .collectionBar .playBtn{width:32px;height:32px;justify-self:end}
+.world .hero .mediaBars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:0}
+.world .hero .mediaBars .heroFormat{min-height:64px;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px;border-radius:12px}
+.world .hero .mediaBars .heroFormat .formatArrow{display:none}
+.world .hero .mediaBars .heroFormat .formatIcon{width:34px;height:36px;min-width:34px}
+.world .hero .mediaBars .heroFormat strong{font-size:16px}
+.world .hero .mediaBars .heroFormat small{font-size:11px;line-height:1.3}
+.world .hero .shortcuts{margin:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-self:start}
+.world .hero .shortcuts .miniCard{grid-template-columns:46px minmax(0,1fr) 14px;display:grid;align-items:center;gap:9px;padding:10px;min-height:68px;border:1px solid #c8ba99;background:var(--fy-cream);border-radius:12px;box-shadow:var(--fy-lift);text-align:left}
+.world .hero .shortcuts .miniCard .miniIcon{display:grid;width:46px;height:44px;flex:none;overflow:hidden;padding:4px;border-radius:8px;background:#e6eeeb;color:#173f43;place-items:center}
+.world .hero .shortcuts .miniCard .miniIcon img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none!important}
+.world .hero .shortcuts .miniCard:has(.publisherIcon){grid-template-columns:64px minmax(0,1fr) 14px}
+.world .hero .shortcuts .miniCard .publisherIcon{width:64px;height:44px;background:#faf7ef;padding:3px}
+.world .hero .shortcuts .miniCard .publisherIcon img{object-fit:contain!important;max-width:100%;max-height:100%;transform:none!important}
+.world .hero .shortcuts .miniCard strong{font-size:14px;line-height:1.2;color:#173f43}
+.world .hero .shortcuts .miniCard small{font-size:11px;line-height:1.25;color:#526368}
+.world .hero .shortcuts .miniCard>svg{width:14px;height:14px;color:#526b6d}
+.world .content .formatCard.printFormat .formatArrow{background:var(--fy-green)!important;color:#fff8e8!important;border:1px solid #b7a57d;box-shadow:0 2px 0 #123c40}
+.world .content .formatCard.printFormat .formatArrow svg{color:#fff8e8!important}
+.world .hero .collectionBar .mediaCover{width:46px;height:46px}
+.world .hero .collectionBar .mediaCover img{object-fit:contain}
+.world .hero .formatCard:focus-visible,.world .hero .miniCard:focus-visible{outline:2px solid #173f43;outline-offset:3px}
+@media(min-width:900px){
+ .world .hero{grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);grid-template-rows:1fr auto 1fr;column-gap:clamp(24px,4.5vw,66px);row-gap:14px;padding:24px 0 42px;align-items:start;min-height:clamp(610px,75vh,760px)}
+ .world .hero .art{grid-row:1/4;min-height:570px;max-height:720px;align-self:stretch;margin:0}
+ .world .hero .heroCopy{grid-row:1;align-self:end;padding:0}
+ .world .hero .heroCopy h1{font-size:clamp(67px,6.9vw,102px)}
+ .world .hero .mediaBars{grid-column:2;grid-row:2}
+ .world .hero .shortcuts{grid-column:2;grid-row:3}
+}
+@media(max-width:899px){
+ .world .hero{gap:9px}
+ .world .hero .collectionBar{grid-template-columns:43px minmax(0,1fr) 53px 30px;gap:7px;min-height:60px;padding:7px 9px}
+ .world .hero .collectionBar .mediaCover{width:43px;height:43px}
+ .world .hero .collectionBar .collectionBarMark{font-size:24px}
+ .world .hero .collectionBar .playBtn{width:30px;height:30px}
+ .world .hero .collectionBar .audioCopy strong{font-size:14px}
+ .world .hero .collectionBar .audioCopy small{font-size:10px;line-height:1.25}
+ .world .hero .mediaBars{gap:9px}
+ .world .hero .mediaBars .heroFormat{grid-template-columns:30px minmax(0,1fr);min-height:62px;padding:8px;gap:7px}
+ .world .hero .mediaBars .heroFormat .formatIcon{width:30px;min-width:30px;height:32px}
+ .world .hero .mediaBars .heroFormat strong{font-size:14px}
+ .world .hero .mediaBars .heroFormat small{font-size:10px}
+ .world .hero .shortcuts{gap:9px}
+ .world .hero .shortcuts .miniCard{grid-template-columns:34px minmax(0,1fr) 12px;gap:6px;padding:8px;min-height:63px}
+ .world .hero .shortcuts .miniCard .miniIcon{width:34px;height:36px;padding:2px}
+ .world .hero .shortcuts .miniCard:has(.publisherIcon){grid-template-columns:48px minmax(0,1fr) 12px}
+ .world .hero .shortcuts .miniCard .publisherIcon{width:48px;height:36px;padding:2px}
+ .world .hero .shortcuts .miniCard strong{font-size:13px}
+ .world .hero .shortcuts .miniCard small{font-size:10px}
+ .world .hero .shortcuts .miniCard>svg{width:12px;height:12px}
+}
+@media(max-width:380px){
+ .world .hero .collectionBar{grid-template-columns:37px minmax(0,1fr) 45px 28px;gap:6px;padding-inline:7px}
+ .world .hero .collectionBar .mediaCover{width:37px;height:38px}
+ .world .hero .collectionBar .collectionBarMark{font-size:21px}
+ .world .hero .collectionBar .collectionBarMark span{font-size:6px}
+ .world .hero .collectionBar .audioCopy small{font-size:9.5px}
+ .world .hero .shortcuts .miniCard{padding:7px;gap:5px;grid-template-columns:31px minmax(0,1fr) 10px}
+ .world .hero .shortcuts .miniCard .miniIcon{width:31px;height:34px}
+ .world .hero .shortcuts .miniCard:has(.publisherIcon){grid-template-columns:44px minmax(0,1fr) 10px}
+ .world .hero .shortcuts .miniCard .publisherIcon{width:44px;height:34px}
+ .world .hero .shortcuts .miniCard strong{font-size:12px}
+ .world .hero .shortcuts .miniCard small{font-size:10px}
+}

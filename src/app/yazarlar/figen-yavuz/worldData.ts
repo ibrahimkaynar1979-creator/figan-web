@@ -14,7 +14,7 @@ const str=(v:unknown)=>typeof v==="string"?v.trim():"";
 function duration(n:number){const sec=Math.floor(n);return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,"0")).join(":")}
 export async function getFigenWorld(){
  const author=getAuthor("figen-yavuz")!;
- const books:AuthorBook[]=[...author.books,...publishedBooks.map(({genreEn,...b})=>({...b,subtitle:"",cover:"",language:"Türkçe"}))];
+ const books:AuthorBook[]=[...author.books,...publishedBooks.filter(b=>!author.books.some(a=>a.slug===b.slug)).map(({genreEn,...b})=>({...b,subtitle:"",cover:"",language:"Türkçe"}))];
  try{
   const records=await getPanelRepository().listBooks();
   const published=records.filter(b=>b.authorSlug==="figen-yavuz"&&b.status==="Yayında"&&/^[a-z0-9-]+$/.test(b.slug));

@@ -62,6 +62,7 @@ export const timeline = [
  {year:"2016",title:"Figan Ay'ın 22'siydi",description:"İkav Yayınları · Şiir ve deneme.",en:"Poetry and essays"},
  {year:"2021",title:"Bir Şifacının Kalp İzi",description:"Kamer Yayınları.",en:"Kamer Publishing"},
  {year:"2022",title:"Bir Şifacının Parmak İzi",description:"Kamer Yayınları.",en:"Kamer Publishing"},
+ {year:"2026",title:"Bir Şifacının Kanadı",description:"22 Yayınevi · Basılı, dijital ve sesli yayın.",en:"22 Publishing · Print, e-book and audiobook"},
  {year:"2027",title:"Arayışın Yolculuğu",description:"Yayımlanmış eser.",en:"Published work"},
  {year:"2027",title:"By Fi Collection · SYMBOL",description:"19 Şubat 2027 için duyurulan koleksiyon.",en:"Announced collection launch"}
 ];
@@ -77,6 +78,7 @@ export const publishedBooks = [
  {slug:"figan-ayin-22siydi",title:"Figan Ay'ın 22'siydi",year:"2016",genre:"Şiir ve deneme",genreEn:"Poetry and essays",publisher:"İkav Yayınları"},
  {slug:"bir-sifacinin-kalp-izi",title:"Bir Şifacının Kalp İzi",year:"2021",genre:"Kişisel gelişim ve spiritüel denemeler",genreEn:"Personal development and spiritual essays",publisher:"Kamer Yayınları"},
  {slug:"bir-sifacinin-parmak-izi",title:"Bir Şifacının Parmak İzi",year:"2022",genre:"Kişisel gelişim ve ruhçuluk üzerine denemeler",genreEn:"Essays on personal development and spiritualism",publisher:"Kamer Yayınları"},
+ {slug:"bir-sifacinin-kanadi",title:"Bir Şifacının Kanadı",year:"2026",genre:"İçsel Yolculuk",genreEn:"Inner journey",publisher:"22 Yayınevi"},
  {slug:"arayisin-yolculugu",title:"Arayışın Yolculuğu",year:"2027",genre:"",genreEn:"",publisher:""}
 ];
 export const forthcomingBooks = ["Bir Şifacının Yolu","Bir Şifacının Işığı","Bir Şifacının Aşkı","Bir Şifacının Arayışı"];

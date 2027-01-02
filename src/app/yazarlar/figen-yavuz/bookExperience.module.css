@@ -31,3 +31,12 @@
 .embed{width:100%;height:var(--bodyHeight);min-height:var(--bodyHeight);border:0;background:var(--paper);display:block;flex:1}
 @media(max-width:1020px){.experience{grid-template-columns:minmax(0,1fr);max-width:540px;gap:24px;margin:20px auto 35px}.bookBody{min-height:0}.bookContent{gap:12px;padding:10px 14px 16px}.detail{margin-top:12px}.mediaHead{height:70px}.coverStage{height:255px}.experience{--bodyHeight:780px}}
 @media(max-width:420px){.experience{gap:18px;--bodyHeight:780px}.mediaHead{height:66px;padding:11px 14px}.mediaHead h2{font-size:28px}.coverStage{height:218px}.action{font-size:12px}.actionRow{padding:10px 10px 13px}}
+/* Keep each medium independent while aligning the original covers and actions. */
+.experience{--ink:#173f43;--paper:#f7f5ef;--green:linear-gradient(135deg,#28616b,#173f43);--gold:linear-gradient(135deg,#f5e8c8,#d9bd82)}
+.experience article{border-radius:14px;box-shadow:0 2px 0 #b6a47c65,0 5px 14px #173f430a}
+.identity h3{font-size:clamp(27px,2.4vw,34px);line-height:1.05}
+.bookContent{gap:9px}
+.coverStage img{height:100%;max-width:92%}
+.action{border-radius:10px;min-height:49px}
+@media(max-width:1020px){.experience{max-width:min(100%,540px)}.coverStage{height:218px}.experience .embed{width:100%;min-width:0}}
+@media(max-width:420px){.experience{gap:16px}.action{min-height:48px;font-size:12px}}

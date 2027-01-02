@@ -40,7 +40,7 @@ export function BiographyBody({managed,books,publisherHref="/",premium=false}:{m
  </div>;
 }
 export function BookCatalog({books,english=false}:{books:AuthorBook[];english?:boolean}){
- const historical=books.filter(b=>!b.featured&&publishedBooks.some(p=>p.slug===b.slug));
+ const historical=publishedBooks.map(p=>books.find(b=>b.slug===p.slug)).filter((b):b is AuthorBook=>Boolean(b));
  return <div className={styles.catalog}><section className={styles.section}><h2>{english?"Published books":"Yayımlanmış kitaplarım"}</h2><div className={styles.bookList}>{historical.map(b=><a href={root+"/kitaplar/"+b.slug} key={b.slug} className={styles.bookRow}><time>{b.year}</time><div><h3>{b.title}</h3><p>{[english?publishedBooks.find(p=>p.slug===b.slug)?.genreEn||b.genre:b.genre,b.publisher].filter(Boolean).join(" · ")}</p></div><span aria-hidden="true">→</span></a>)}</div></section><section className={styles.section}><h2>{english?"Works in progress":"Hazırlanmakta olan eserler"}</h2><div className={styles.upcoming}>{forthcomingBooks.map(title=><article key={title}><h3>{title}</h3><p>{english?"In preparation":"Hazırlık aşamasında"}</p></article>)}</div></section></div>
 }
 export function ArtLinks({english=false,artworks=[]}:{english?:boolean;artworks?:{title:string;image:string;category:string}[]}){

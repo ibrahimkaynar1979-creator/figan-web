@@ -26,3 +26,10 @@
 .footer .links a:hover{color:#eacb8e;text-decoration:none}
 .footer .bottom a{border-radius:12px;background:#efdcb0;color:#183f43;font-weight:650;box-shadow:0 2px 0 #a78c57}
 
+.footer{padding:32px 20px 24px;background:linear-gradient(135deg,#28616b,#173f43)}
+.footer .inner{gap:23px}
+.footer .links h3{font-size:22px}
+.footer .links a{min-height:34px;font-size:13px}
+.footer .bottom{padding-top:12px}
+.footer .identity strong{font-size:clamp(32px,3vw,40px)}
+@media(max-width:540px){.footer{padding:25px 16px 20px}.footer .links{gap:12px}.footer .links a{min-height:36px!important}}
